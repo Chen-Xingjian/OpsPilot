@@ -1,0 +1,107 @@
+# Local credentials and private evaluation inputs
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+sealed/
+
+# Local environments and generated QA intermediates
+.venv/
+node_modules/
+/frontend/node_modules 2/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+qa/
+research/
+frontend/dist/
+coverage/
+htmlcov/
+
+# Local editor/runtime files; retain curated node evidence
+*.log
+*.tmp
+
+# Local cloud proof state, concrete account inputs and saved plans
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+
+# Owner-local reports, review evidence and development-kit materials
+/*.docx
+/AGENTS.md
+/HOW_TO_USE.md
+/PACKAGE_MANIFEST.json
+/.agents/
+/prompts/
+/templates/
+/docs/*
+!/docs/DEVELOPMENT.md
+!/docs/REPOSITORY_LAYOUT.md
+!/docs/TECHNICAL_VERIFICATION.md
+!/docs/architecture.md
+!/docs/architecture.png
+!/docs/cloud-plan.md
+!/docs/cloud-infrastructure.md
+!/docs/data-dictionary.md
+!/docs/local-slice.md
+!/docs/migrations.md
+!/docs/authentication.md
+!/docs/access-control.md
+!/docs/retrieval.md
+!/docs/answers.md
+!/docs/agent-workflows.md
+!/docs/mock-tickets.md
+!/docs/mcp-tools.md
+!/docs/workbench.md
+!/docs/analytics.md
+!/docs/eval-protocol.md
+!/docs/security-regressions.md
+!/docs/containers.md
+!/docs/sprint1-regressions.md
+!/docs/threat-model.md
+!/docs/adr/
+!/docs/adr/**
+/scripts/check_sqe.py
+/scripts/render_backlog.py
+/tests/kit/
+/.github/workflows/sqe-kit.yml
+
+# Public technical release/runtime contracts; owner reports stay private.
+!/docs/cloud-runtime.md
+!/docs/cloud-deployment.md
+!/docs/release.md
+!/docs/runbooks/
+!/docs/runbooks/dependency-update.md
+
+# Public observability/incident contracts; reports and captured evidence stay local.
+!/docs/operations.md
+!/docs/runbooks/incident.md
+
+# Cloud candidate protocol is engineering documentation; owner reports stay local.
+!/docs/cloud-candidate.md
+
+# Versioned evaluation tooling is public; generated analysis and owner ratings stay local.
+/evals/reports/
+!/docs/evaluation.md
+
+# Performance methodology is technical documentation; raw results remain private.
+!/docs/performance-cost.md
+
+# Technical reproduction and bounded demo claims; owner learning/evidence remains private.
+!/docs/demo.md
+!/docs/portfolio-evidence.md
+
+# Local candidate and evaluator records
+/release/*manifest.json
+/release/evaluator-handoff.md

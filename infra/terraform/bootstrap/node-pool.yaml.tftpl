@@ -1,0 +1,22 @@
+${yamlencode({
+  apiVersion = "karpenter.sh/v1"
+  kind = "NodePool"
+  metadata = { name = deployment_id }
+  spec = {
+    template = {
+      metadata = { labels = { "opspilot.io/pool" = deployment_id } }
+      spec = {
+        nodeClassRef = { group = "eks.amazonaws.com", kind = "NodeClass", name = deployment_id }
+        requirements = [
+          { key = "node.kubernetes.io/instance-type", operator = "In", values = ["m6i.large"] },
+          { key = "kubernetes.io/arch", operator = "In", values = ["amd64"] },
+          { key = "karpenter.sh/capacity-type", operator = "In", values = ["on-demand"] }
+        ]
+        expireAfter = "${run_hours}h"
+        terminationGracePeriod = "5m"
+      }
+    }
+    limits = { cpu = "2", memory = "8Gi" }
+    disruption = { consolidationPolicy = "WhenEmpty", consolidateAfter = "30s" }
+  }
+})}

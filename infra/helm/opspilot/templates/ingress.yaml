@@ -1,0 +1,30 @@
+{{- if .Values.ingress.enabled }}
+{{- if not (and .Values.api.enabled .Values.web.enabled) }}{{ fail "The ingress draft requires API and web services" }}{{ end }}
+# Render-only ALB draft. This is not verified EKS Auto Mode deployment evidence.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: opspilot
+  annotations:
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/certificate-arn: {{ required "An explicit ACM certificate ARN is required to render the cloud draft" .Values.ingress.certificateArn | quote }}
+spec:
+  ingressClassName: {{ required "An existing EKS Auto Mode IngressClass must be explicit" .Values.ingress.className | quote }}
+  rules:
+    - host: {{ required "An explicit cloud hostname is required" .Values.ingress.host | quote }}
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: opspilot-api
+                port: {number: 8000}
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: opspilot-web
+                port: {number: 8080}
+{{- end }}

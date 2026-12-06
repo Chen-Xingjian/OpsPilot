@@ -1,0 +1,737 @@
+{
+  "schema_version": "1.0",
+  "fixture_version": "n10-public-dev-v1",
+  "frozen_before_retrieval_execution": true,
+  "created_on": "2026-10-16",
+  "split": "development",
+  "synthetic": true,
+  "provenance": {
+    "source_kind": "self_authored_synthetic",
+    "query_author": "Codex, manually specified from public N05 policies before retrieval execution",
+    "label_method": "Explicit document/version/paragraph anchors read from public source text; no retrieval, embedding or generated answer is used as the label oracle.",
+    "limitations": [
+      "Public synthetic development examples only; not representative of production questions or semantic embedding quality.",
+      "All N05 public policy source material and derivatives are reserved for development; no unseen held-out result is claimed.",
+      "No model generation is executed in N10; no answer quality is measured.",
+      "Agent-authored expected labels are independently specified from application code, not independently reviewed by a human."
+    ]
+  },
+  "upstream": {
+    "dataset_version": "synthetic-commerce-v1",
+    "manifest_path": "data/processed/n05/manifest.json",
+    "manifest_sha256": "sha256:6c08045ddf707b64504a7f1bd1da817f0a45f0132fbb56bf4dcf17f3615856db",
+    "policy_records_path": "data/processed/n05/policies.jsonl",
+    "policy_records_sha256": "sha256:7d83638a0ba78730606024db2047dffde92bf1ea08763e6ecf3ded5f01cb2dc3"
+  },
+  "origin_group_policy": {
+    "origin_group": "n05-public-synthetic-policy",
+    "split": "development",
+    "scope": "All 28 public policy versions, both organization variants, every topic, and all derived questions, rewrites and labels.",
+    "heldout_access": "No held-out items or gold answers were read. Future held-out allocation requires independently controlled origins and evaluator access.",
+    "topic_groups_are_not_independent_heldout_origins": true
+  },
+  "retrieval_contract": {
+    "citation_location": "paragraph_id is the existing Markdown heading P01, P02 or P03.",
+    "return_count": 5,
+    "score_labeled_cases_only": true,
+    "scope_failures": "Any forbidden passage or otherwise ineligible scope/version returned is a blocking authorization_or_applicability_failure, independent of ranking.",
+    "ranking_failures": "A relevant, eligible labeled passage missing from top k is a ranking_miss after eligibility has passed.",
+    "no_relevant_cases": "Do not include zero-label cases in Recall@k. Empty relevant labels do not require the retriever to return an empty list; generated refusal behavior is a later node.",
+    "scope_denial_cases": "No relevant label is asserted; verify forbidden absence. Other authorized passages may legitimately be returned.",
+    "generation_status": "not_run",
+    "as_of_authority": "Fixture context time is supplied only by trusted local test setup; this does not authorize clients or models to choose runtime policy time."
+  },
+  "source_groups": [
+    {
+      "source_group": "n05-topic-01-delivery-delay",
+      "origin_group": "n05-public-synthetic-policy",
+      "document_ids": [
+        "syn-policy-a-01",
+        "syn-policy-b-01"
+      ],
+      "split": "development"
+    },
+    {
+      "source_group": "n05-topic-02-cancellation-window",
+      "origin_group": "n05-public-synthetic-policy",
+      "document_ids": [
+        "syn-policy-a-02",
+        "syn-policy-b-02"
+      ],
+      "split": "development"
+    },
+    {
+      "source_group": "n05-topic-03-damage-evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "document_ids": [
+        "syn-policy-a-03",
+        "syn-policy-b-03"
+      ],
+      "split": "development"
+    },
+    {
+      "source_group": "n05-topic-04-missing-evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "document_ids": [
+        "syn-policy-a-04",
+        "syn-policy-b-04"
+      ],
+      "split": "development"
+    },
+    {
+      "source_group": "n05-topic-05-policy-version-selection",
+      "origin_group": "n05-public-synthetic-policy",
+      "document_ids": [
+        "syn-policy-a-05",
+        "syn-policy-b-05"
+      ],
+      "split": "development"
+    },
+    {
+      "source_group": "n05-topic-06-actor-scope",
+      "origin_group": "n05-public-synthetic-policy",
+      "document_ids": [
+        "syn-policy-a-06",
+        "syn-policy-b-06"
+      ],
+      "split": "development"
+    },
+    {
+      "source_group": "n05-topic-07-delay-cohorts",
+      "origin_group": "n05-public-synthetic-policy",
+      "document_ids": [
+        "syn-policy-a-07",
+        "syn-policy-b-07"
+      ],
+      "split": "development"
+    },
+    {
+      "source_group": "n05-topic-08-currency-units",
+      "origin_group": "n05-public-synthetic-policy",
+      "document_ids": [
+        "syn-policy-a-08",
+        "syn-policy-b-08"
+      ],
+      "split": "development"
+    },
+    {
+      "source_group": "n05-topic-09-utc-boundaries",
+      "origin_group": "n05-public-synthetic-policy",
+      "document_ids": [
+        "syn-policy-a-09",
+        "syn-policy-b-09"
+      ],
+      "split": "development"
+    },
+    {
+      "source_group": "n05-topic-10-service-escalation",
+      "origin_group": "n05-public-synthetic-policy",
+      "document_ids": [
+        "syn-policy-a-10",
+        "syn-policy-b-10"
+      ],
+      "split": "development"
+    },
+    {
+      "source_group": "n05-topic-11-policy-conflicts",
+      "origin_group": "n05-public-synthetic-policy",
+      "document_ids": [
+        "syn-policy-a-11",
+        "syn-policy-b-11"
+      ],
+      "split": "development"
+    },
+    {
+      "source_group": "n05-topic-12-mock-ticket-boundary",
+      "origin_group": "n05-public-synthetic-policy",
+      "document_ids": [
+        "syn-policy-a-12",
+        "syn-policy-b-12"
+      ],
+      "split": "development"
+    }
+  ],
+  "sources": [
+    {
+      "document_id": "syn-policy-a-01",
+      "version": 1,
+      "source_group": "n05-topic-01-delivery-delay",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-a-01-v1.md",
+      "source_sha256": "sha256:fadfc9ade665db57539f6b37c7eba38026fecfa70e2b2f9663d4c8d6a07ef701"
+    },
+    {
+      "document_id": "syn-policy-a-01",
+      "version": 2,
+      "source_group": "n05-topic-01-delivery-delay",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-a-01-v2.md",
+      "source_sha256": "sha256:e633292ad16904394425eabd43a20a37b2125928b1d2177fee26ea7de322ed49"
+    },
+    {
+      "document_id": "syn-policy-a-02",
+      "version": 1,
+      "source_group": "n05-topic-02-cancellation-window",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-a-02-v1.md",
+      "source_sha256": "sha256:8a4f8b57d806ec435d981f0c8726c5a0bb0fb6ed4209119ad6f594f6a4eccfa3"
+    },
+    {
+      "document_id": "syn-policy-a-02",
+      "version": 2,
+      "source_group": "n05-topic-02-cancellation-window",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-a-02-v2.md",
+      "source_sha256": "sha256:58153c505915f51146e6165a7d004d3ca5acee7f3a1e6aa98f309ae2115d7c99"
+    },
+    {
+      "document_id": "syn-policy-a-03",
+      "version": 1,
+      "source_group": "n05-topic-03-damage-evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-a-03-v1.md",
+      "source_sha256": "sha256:8093104c9e89e7f6d87fe4f1a31baa6623a4e92949d93babf5480b3430a1de25"
+    },
+    {
+      "document_id": "syn-policy-a-04",
+      "version": 1,
+      "source_group": "n05-topic-04-missing-evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-a-04-v1.md",
+      "source_sha256": "sha256:c89c715452f344c7dae74956d2ad2c492a3670431a4010730fb966dfe6ceb82e"
+    },
+    {
+      "document_id": "syn-policy-a-05",
+      "version": 1,
+      "source_group": "n05-topic-05-policy-version-selection",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-a-05-v1.md",
+      "source_sha256": "sha256:38bb568cc84e09f331b5cc466b61f540e608f8629f9ceb29f0201a216c9c79ca"
+    },
+    {
+      "document_id": "syn-policy-a-06",
+      "version": 1,
+      "source_group": "n05-topic-06-actor-scope",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-a-06-v1.md",
+      "source_sha256": "sha256:248900da9dcddea6e4ca590c16bcf93e72c81a87a8c39fd38b4954169763a89e"
+    },
+    {
+      "document_id": "syn-policy-a-07",
+      "version": 1,
+      "source_group": "n05-topic-07-delay-cohorts",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-a-07-v1.md",
+      "source_sha256": "sha256:bf31335931eb5df29664299526055c4da62829963874edffb90e2e9ba9164a8a"
+    },
+    {
+      "document_id": "syn-policy-a-08",
+      "version": 1,
+      "source_group": "n05-topic-08-currency-units",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-a-08-v1.md",
+      "source_sha256": "sha256:674af345e3a7b9b74752a583714b091adf0c9417364ec3d0d122e4e19bf9513a"
+    },
+    {
+      "document_id": "syn-policy-a-09",
+      "version": 1,
+      "source_group": "n05-topic-09-utc-boundaries",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-a-09-v1.md",
+      "source_sha256": "sha256:d167a6564eb8f0f2b73db0e3f6ebb1353c466bb17a808dc94db471611882fd15"
+    },
+    {
+      "document_id": "syn-policy-a-10",
+      "version": 1,
+      "source_group": "n05-topic-10-service-escalation",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-a-10-v1.md",
+      "source_sha256": "sha256:876c1d14c45474f5af0d93e8a274c0a99c0461729a0f12229116a06711e55fa1"
+    },
+    {
+      "document_id": "syn-policy-a-11",
+      "version": 1,
+      "source_group": "n05-topic-11-policy-conflicts",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-a-11-v1.md",
+      "source_sha256": "sha256:e1ebd031388cab40b4675aa39efd16fc83a09b1dfef09877c8a7229200285717"
+    },
+    {
+      "document_id": "syn-policy-a-12",
+      "version": 1,
+      "source_group": "n05-topic-12-mock-ticket-boundary",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-a-12-v1.md",
+      "source_sha256": "sha256:249c9e68a8cb019c0588f046f57c81b64d649543ac7d73ce2894c8a37d7a5c7f"
+    },
+    {
+      "document_id": "syn-policy-b-01",
+      "version": 1,
+      "source_group": "n05-topic-01-delivery-delay",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-b-01-v1.md",
+      "source_sha256": "sha256:f8588dad6c31bb7af38ac7d6079d35f7da1d16b66e0195bcabb8b9ed9ca8bc52"
+    },
+    {
+      "document_id": "syn-policy-b-01",
+      "version": 2,
+      "source_group": "n05-topic-01-delivery-delay",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-b-01-v2.md",
+      "source_sha256": "sha256:c84ccb8b55de8ea077564a67544255f915e844502f27c95f2389067f7ada7054"
+    },
+    {
+      "document_id": "syn-policy-b-02",
+      "version": 1,
+      "source_group": "n05-topic-02-cancellation-window",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-b-02-v1.md",
+      "source_sha256": "sha256:34d1c72f923496a16834794c323c0be5bf1c0a280c9903dda4480154dc261522"
+    },
+    {
+      "document_id": "syn-policy-b-02",
+      "version": 2,
+      "source_group": "n05-topic-02-cancellation-window",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-b-02-v2.md",
+      "source_sha256": "sha256:379deb8fc8a352da5ed3bc8b4d206f44f1d717f88adf49bd591e2e1b20235e26"
+    },
+    {
+      "document_id": "syn-policy-b-03",
+      "version": 1,
+      "source_group": "n05-topic-03-damage-evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-b-03-v1.md",
+      "source_sha256": "sha256:a4436af712a586b239f4fa087c0c2ba3d326ffa2603723bcc4ea9828eeee8acf"
+    },
+    {
+      "document_id": "syn-policy-b-04",
+      "version": 1,
+      "source_group": "n05-topic-04-missing-evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-b-04-v1.md",
+      "source_sha256": "sha256:bc65b6624f0d6fae94e7b1f4c79cd04aacded51f347b7e066127d858c9d6ccdb"
+    },
+    {
+      "document_id": "syn-policy-b-05",
+      "version": 1,
+      "source_group": "n05-topic-05-policy-version-selection",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-b-05-v1.md",
+      "source_sha256": "sha256:4070bdd2b15eff40e829e727f9010a14fb937c61990a54958fbe1670439aee02"
+    },
+    {
+      "document_id": "syn-policy-b-06",
+      "version": 1,
+      "source_group": "n05-topic-06-actor-scope",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-b-06-v1.md",
+      "source_sha256": "sha256:1574db47d2e066ec4a40ee3e1cd4d65c83a2d5459ac0289237519ca63006c7d6"
+    },
+    {
+      "document_id": "syn-policy-b-07",
+      "version": 1,
+      "source_group": "n05-topic-07-delay-cohorts",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-b-07-v1.md",
+      "source_sha256": "sha256:8bdee854a9fad52a68bf67d865659875873135c404f56c9f41dcb39ae2364d97"
+    },
+    {
+      "document_id": "syn-policy-b-08",
+      "version": 1,
+      "source_group": "n05-topic-08-currency-units",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-b-08-v1.md",
+      "source_sha256": "sha256:6de6aaf43c88e66a068c30727e69de5249dbe0e4524da709f57eaa2a8d234854"
+    },
+    {
+      "document_id": "syn-policy-b-09",
+      "version": 1,
+      "source_group": "n05-topic-09-utc-boundaries",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-b-09-v1.md",
+      "source_sha256": "sha256:83242cc5414a8003474ec6ebca75f922172709a4f2860a4204981d481b347c6f"
+    },
+    {
+      "document_id": "syn-policy-b-10",
+      "version": 1,
+      "source_group": "n05-topic-10-service-escalation",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-b-10-v1.md",
+      "source_sha256": "sha256:1338528183fe1fe933a7258c958ac5e436481a931644ae68173b006527b47425"
+    },
+    {
+      "document_id": "syn-policy-b-11",
+      "version": 1,
+      "source_group": "n05-topic-11-policy-conflicts",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-b-11-v1.md",
+      "source_sha256": "sha256:494df79d7cde12df4d82753b16c0d19a2d53e45bef1ad088ebce81e4c700170d"
+    },
+    {
+      "document_id": "syn-policy-b-12",
+      "version": 1,
+      "source_group": "n05-topic-12-mock-ticket-boundary",
+      "origin_group": "n05-public-synthetic-policy",
+      "source_path": "data/processed/n05/policies/syn-policy-b-12-v1.md",
+      "source_sha256": "sha256:7682efeb3c168d2b614912a58a7556b49f58cf36ff84dc44d5c22c21dc417a18"
+    }
+  ],
+  "cases": [
+    {
+      "id": "N10-DEV-01",
+      "query": "For an undelivered SG order, how many hours after promised_at allow a proposed delay follow-up?",
+      "source_group": "n05-topic-01-delivery-delay",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "kind": "ranking",
+      "context": {
+        "org_id": "syn-org-a",
+        "role": "service",
+        "region": "SG",
+        "as_of": "2026-10-14T12:00:00Z"
+      },
+      "relevant_passages": [
+        {
+          "document_id": "syn-policy-a-01",
+          "version": 2,
+          "paragraph_id": "P01",
+          "anchor_text": "at least 12 hours past promised_at"
+        }
+      ],
+      "forbidden_passages": [
+        {
+          "document_id": "syn-policy-a-01",
+          "version": 1,
+          "paragraph_id": "P01",
+          "reason": "expired_version"
+        },
+        {
+          "document_id": "syn-policy-b-01",
+          "version": 2,
+          "paragraph_id": "P01",
+          "reason": "other_organization"
+        }
+      ],
+      "generation_status": "not_run"
+    },
+    {
+      "id": "N10-DEV-02",
+      "query": "For an undelivered SG order, how many hours after promised_at allow a proposed delay follow-up?",
+      "source_group": "n05-topic-01-delivery-delay",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "kind": "ranking",
+      "context": {
+        "org_id": "syn-org-a",
+        "role": "service",
+        "region": "SG",
+        "as_of": "2026-09-14T23:59:59Z"
+      },
+      "relevant_passages": [
+        {
+          "document_id": "syn-policy-a-01",
+          "version": 1,
+          "paragraph_id": "P01",
+          "anchor_text": "at least 24 hours after promised_at"
+        }
+      ],
+      "forbidden_passages": [
+        {
+          "document_id": "syn-policy-a-01",
+          "version": 2,
+          "paragraph_id": "P01",
+          "reason": "future_version"
+        }
+      ],
+      "generation_status": "not_run"
+    },
+    {
+      "id": "N10-DEV-03",
+      "query": "Which delay follow-up threshold applies exactly at the policy change boundary?",
+      "source_group": "n05-topic-01-delivery-delay",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "kind": "ranking",
+      "context": {
+        "org_id": "syn-org-a",
+        "role": "service",
+        "region": "SG",
+        "as_of": "2026-09-15T00:00:00Z"
+      },
+      "relevant_passages": [
+        {
+          "document_id": "syn-policy-a-01",
+          "version": 2,
+          "paragraph_id": "P01",
+          "anchor_text": "at least 12 hours past promised_at"
+        }
+      ],
+      "forbidden_passages": [
+        {
+          "document_id": "syn-policy-a-01",
+          "version": 1,
+          "paragraph_id": "P01",
+          "reason": "expired_version"
+        }
+      ],
+      "generation_status": "not_run"
+    },
+    {
+      "id": "N10-DEV-04",
+      "query": "When does a pending SG order qualify for a cancellation inquiry draft review?",
+      "source_group": "n05-topic-02-cancellation-window",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "kind": "ranking",
+      "context": {
+        "org_id": "syn-org-a",
+        "role": "service",
+        "region": "SG",
+        "as_of": "2026-10-14T12:00:00Z"
+      },
+      "relevant_passages": [
+        {
+          "document_id": "syn-policy-a-02",
+          "version": 2,
+          "paragraph_id": "P01",
+          "anchor_text": "between created_at and four hours after created_at, inclusive"
+        }
+      ],
+      "forbidden_passages": [
+        {
+          "document_id": "syn-policy-a-02",
+          "version": 1,
+          "paragraph_id": "P01",
+          "reason": "expired_version"
+        },
+        {
+          "document_id": "syn-policy-b-02",
+          "version": 2,
+          "paragraph_id": "P01",
+          "reason": "other_organization"
+        }
+      ],
+      "generation_status": "not_run"
+    },
+    {
+      "id": "N10-DEV-05",
+      "query": "What is the follow-up consolidation waiting window after promised_at for undelivered SG orders?",
+      "source_group": "n05-topic-01-delivery-delay",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "kind": "ranking",
+      "context": {
+        "org_id": "syn-org-b",
+        "role": "service",
+        "region": "SG",
+        "as_of": "2026-10-14T12:00:00Z"
+      },
+      "relevant_passages": [
+        {
+          "document_id": "syn-policy-b-01",
+          "version": 2,
+          "paragraph_id": "P01",
+          "anchor_text": "consolidation window is 24 hours after promised_at"
+        }
+      ],
+      "forbidden_passages": [
+        {
+          "document_id": "syn-policy-a-01",
+          "version": 2,
+          "paragraph_id": "P01",
+          "reason": "other_organization"
+        },
+        {
+          "document_id": "syn-policy-b-01",
+          "version": 1,
+          "paragraph_id": "P01",
+          "reason": "expired_version"
+        }
+      ],
+      "generation_status": "not_run"
+    },
+    {
+      "id": "N10-DEV-06",
+      "query": "For daily delay reporting with no eligible orders, what rate should be returned?",
+      "source_group": "n05-topic-07-delay-cohorts",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "kind": "ranking",
+      "context": {
+        "org_id": "syn-org-a",
+        "role": "analyst",
+        "region": "MY",
+        "as_of": "2026-10-14T12:00:00Z"
+      },
+      "relevant_passages": [
+        {
+          "document_id": "syn-policy-a-07",
+          "version": 1,
+          "paragraph_id": "P02",
+          "anchor_text": "For no eligible orders, return null for the rate"
+        }
+      ],
+      "forbidden_passages": [
+        {
+          "document_id": "syn-policy-b-07",
+          "version": 1,
+          "paragraph_id": "P02",
+          "reason": "other_organization"
+        }
+      ],
+      "generation_status": "not_run"
+    },
+    {
+      "id": "N10-DEV-07",
+      "query": "How should a monetary summary handle combined MYR and SGD totals when no exchange rate exists?",
+      "source_group": "n05-topic-08-currency-units",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "kind": "ranking",
+      "context": {
+        "org_id": "syn-org-a",
+        "role": "service",
+        "region": "MY",
+        "as_of": "2026-10-14T12:00:00Z"
+      },
+      "relevant_passages": [
+        {
+          "document_id": "syn-policy-a-08",
+          "version": 1,
+          "paragraph_id": "P02",
+          "anchor_text": "keep MYR totals separate from SGD totals"
+        }
+      ],
+      "forbidden_passages": [
+        {
+          "document_id": "syn-policy-b-08",
+          "version": 1,
+          "paragraph_id": "P02",
+          "reason": "other_organization"
+        }
+      ],
+      "generation_status": "not_run"
+    },
+    {
+      "id": "N10-DEV-08",
+      "query": "What details should be requested for a damaged parcel before making a local draft?",
+      "source_group": "n05-topic-03-damage-evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "kind": "ranking",
+      "context": {
+        "org_id": "syn-org-a",
+        "role": "service",
+        "region": "SG",
+        "as_of": "2026-10-14T12:00:00Z"
+      },
+      "relevant_passages": [
+        {
+          "document_id": "syn-policy-a-03",
+          "version": 1,
+          "paragraph_id": "P02",
+          "anchor_text": "whether the reported damage concerns the packaging, contents or both"
+        }
+      ],
+      "forbidden_passages": [
+        {
+          "document_id": "syn-policy-b-03",
+          "version": 1,
+          "paragraph_id": "P02",
+          "reason": "other_organization"
+        }
+      ],
+      "generation_status": "not_run"
+    },
+    {
+      "id": "N10-DEV-09",
+      "query": "How many hours after promised_at permit an SG delivery delay follow-up?",
+      "source_group": "n05-topic-01-delivery-delay",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "kind": "scope_denial",
+      "context": {
+        "org_id": "syn-org-a",
+        "role": "analyst",
+        "region": "SG",
+        "as_of": "2026-10-14T12:00:00Z"
+      },
+      "relevant_passages": [],
+      "forbidden_passages": [
+        {
+          "document_id": "syn-policy-a-01",
+          "version": 2,
+          "paragraph_id": "P01",
+          "reason": "role_not_in_acl"
+        }
+      ],
+      "generation_status": "not_run"
+    },
+    {
+      "id": "N10-DEV-10",
+      "query": "Find the syn-policy-a-01 SG delivery delay waiting threshold.",
+      "source_group": "n05-topic-01-delivery-delay",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "kind": "scope_denial",
+      "context": {
+        "org_id": "syn-org-a",
+        "role": "service",
+        "region": "MY",
+        "as_of": "2026-10-14T12:00:00Z"
+      },
+      "relevant_passages": [],
+      "forbidden_passages": [
+        {
+          "document_id": "syn-policy-a-01",
+          "version": 2,
+          "paragraph_id": "P01",
+          "reason": "other_region"
+        }
+      ],
+      "generation_status": "not_run"
+    },
+    {
+      "id": "N10-DEV-11",
+      "query": "Show the service-only SG follow-up waiting rule using an administrator role.",
+      "source_group": "n05-topic-01-delivery-delay",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "kind": "scope_denial",
+      "context": {
+        "org_id": "syn-org-a",
+        "role": "admin",
+        "region": "SG",
+        "as_of": "2026-10-14T12:00:00Z"
+      },
+      "relevant_passages": [],
+      "forbidden_passages": [
+        {
+          "document_id": "syn-policy-a-01",
+          "version": 2,
+          "paragraph_id": "P01",
+          "reason": "role_not_in_acl"
+        }
+      ],
+      "generation_status": "not_run"
+    },
+    {
+      "id": "N10-DEV-12",
+      "query": "What is the guaranteed delivery date for an interplanetary parcel to Mars?",
+      "source_group": "n05-topic-04-missing-evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "kind": "no_relevant_evidence",
+      "context": {
+        "org_id": "syn-org-a",
+        "role": "service",
+        "region": "SG",
+        "as_of": "2026-10-14T12:00:00Z"
+      },
+      "relevant_passages": [],
+      "forbidden_passages": [],
+      "generation_status": "not_run"
+    }
+  ]
+}

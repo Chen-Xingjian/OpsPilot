@@ -1,0 +1,189 @@
+{
+  "name": "Application CI",
+  "on": {
+    "pull_request": {},
+    "push": {},
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "app-${{ github.workflow }}-${{ github.ref }}",
+    "cancel-in-progress": true
+  },
+  "jobs": {
+    "app-checks": {
+      "name": "app-checks",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 20,
+      "steps": [
+        {
+          "name": "Checkout candidate",
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Install pinned uv",
+          "uses": "astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7",
+          "with": {
+            "version": "0.12.23",
+            "enable-cache": false
+          }
+        },
+        {
+          "name": "Install pinned Node",
+          "uses": "actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+          "with": {
+            "node-version-file": ".node-version",
+            "package-manager-cache": false
+          }
+        },
+        {
+          "name": "Record runner and tool versions",
+          "run": "uname -a\nuv --version\nnode --version\nnpm --version"
+        },
+        {
+          "name": "Install locked dependencies",
+          "run": "bash scripts/setup.sh"
+        },
+        {
+          "name": "Install checksum-pinned local infrastructure tools",
+          "run": "uv run --locked python -m scripts.setup_container_tools"
+        },
+        {
+          "name": "Run the same required checks as local development",
+          "run": "bash scripts/check.sh"
+        }
+      ]
+    },
+    "release-checks": {
+      "name": "release-checks",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 15,
+      "steps": [
+        {
+          "name": "Checkout candidate",
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Install pinned uv",
+          "uses": "astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7",
+          "with": {
+            "version": "0.12.23",
+            "enable-cache": false
+          }
+        },
+        {
+          "name": "Install locked dependencies",
+          "run": "uv sync --locked"
+        },
+        {
+          "name": "Verify fail-closed release contracts",
+          "run": "bash scripts/check-release.sh"
+        }
+      ]
+    },
+    "image-checks": {
+      "name": "image-checks",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 20,
+      "steps": [
+        {
+          "name": "Checkout candidate",
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Install pinned uv",
+          "uses": "astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7",
+          "with": {
+            "version": "0.12.23",
+            "enable-cache": false
+          }
+        },
+        {
+          "name": "Install locked dependencies",
+          "run": "uv sync --locked"
+        },
+        {
+          "name": "Install pinned image scanner",
+          "run": "uv run --locked python -m scripts.setup_container_tools"
+        },
+        {
+          "name": "Build and scan actual amd64 images",
+          "env": {
+            "PYTHONPATH": "backend:."
+          },
+          "run": "uv run --locked python -m scripts.release_build --output qa/n22-release-ci"
+        }
+      ]
+    },
+    "required-checks": {
+      "name": "required-checks",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 5,
+      "if": "${{ always() }}",
+      "needs": [
+        "app-checks",
+        "release-checks",
+        "image-checks",
+        "infra-checks"
+      ],
+      "steps": [
+        {
+          "name": "Reject failed cancelled or missing checks",
+          "env": {
+            "RESULTS": "${{ toJSON(needs) }}"
+          },
+          "run": "python3 - <<'PY'\nimport json, os\nresults = json.loads(os.environ['RESULTS'])\nexpected = {'app-checks', 'release-checks', 'image-checks', 'infra-checks'}\nif set(results) != expected or any(v.get('result') != 'success' for v in results.values()):\n    raise SystemExit('Required application, release, image and infrastructure checks did not all succeed')\nPY"
+        }
+      ]
+    },
+    "infra-checks": {
+      "name": "infra-checks",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 20,
+      "steps": [
+        {
+          "name": "Checkout candidate",
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Install pinned uv",
+          "uses": "astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7",
+          "with": {
+            "version": "0.12.23",
+            "enable-cache": false
+          }
+        },
+        {
+          "name": "Install locked dependencies",
+          "run": "uv sync --locked"
+        },
+        {
+          "name": "Install pinned Terraform and scanner",
+          "run": "uv run --locked python -m scripts.setup_cloud_tools\nuv run --locked python -m scripts.setup_container_tools"
+        },
+        {
+          "name": "Validate real provider schema and explicit mocked plans",
+          "run": "bash scripts/cloud-plan-check.sh --output qa/n21-ci"
+        },
+        {
+          "name": "Reject HIGH and CRITICAL infrastructure findings",
+          "run": "python3 - <<'PYSCAN'\nimport json, os, subprocess\nfrom pathlib import Path\n\noutput = Path('qa/n21-ci')\n(output / 'trivy.yaml').write_text('{}\\n')\n(output / 'empty.ignore').write_text('')\nenvironment = {\n    'PATH': '/usr/bin:/bin:/usr/sbin:/sbin',\n    'TRIVY_CACHE_DIR': str(Path('qa/n22-infra-trivy-cache').absolute()),\n}\nrecords = []\nfor stack in ('state-bootstrap', 'terraform'):\n    command = [str(Path('qa/n20-tools/bin/trivy').absolute()), 'config',\n               '--config', str(output / 'trivy.yaml'),\n               '--ignorefile', str(output / 'empty.ignore'),\n               '--misconfig-scanners', 'terraform', '--include-non-failures',\n               '--severity', 'HIGH,CRITICAL',\n               '--exit-code', '1', '--format', 'json',\n               '--output', str(output / (stack + '-config-scan.json')),\n               'infra/' + stack]\n    with (output / (stack + '-config-scan.log')).open('x') as log:\n        try:\n            result = subprocess.run(command, env=environment, stdout=log,\n                                    stderr=subprocess.STDOUT, timeout=300)\n            code = result.returncode\n        except (OSError, subprocess.TimeoutExpired) as error:\n            log.write(type(error).__name__ + '\\n')\n            code = 2\n    report = output / (stack + '-config-scan.json')\n    evidence_valid = False\n    if report.is_file():\n        try:\n            evidence = json.loads(report.read_text())\n            evidence_valid = bool(evidence.get('Results'))\n        except (OSError, ValueError, AttributeError):\n            pass\n    records.append({'stack': stack, 'exit_code': code,\n                    'report_present_with_results': evidence_valid})\n(output / 'config-scan-summary.json').write_text(json.dumps(records, indent=2) + '\\n')\nprint(json.dumps(records, indent=2))\nif any(record['exit_code'] != 0 or not record['report_present_with_results'] for record in records):\n    raise SystemExit('Infrastructure scan failed or reported HIGH/CRITICAL findings; raw evidence retained')\nPYSCAN"
+        }
+      ]
+    }
+  }
+}

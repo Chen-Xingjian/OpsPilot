@@ -1,0 +1,96 @@
+.workbench-page { padding-top: 48px; }
+.workbench-account { color: #31558f; font-size: 13px; text-underline-offset: 4px; }
+.workbench-boundary { padding: 14px 18px; margin-bottom: 24px; border-left: 3px solid #557dd0; background: #eaf0f8; font-size: 13px; line-height: 1.7; color: #344a65; }
+.workbench-session { padding: 30px; background: white; border: 1px solid #dce3eb; border-radius: 12px; margin-bottom: 40px; }
+.workbench-session h2 { font-size: 23px; }
+.workbench-session p, .workbench-session-summary p, .workbench-lab-note { color: #53657d; font-size: 13px; line-height: 1.8; }
+.workbench-session-summary { display: flex; gap: 20px; align-items: center; justify-content: space-between; margin: 24px 0; }
+.workbench-session-summary strong { font-size: 14px; }
+.workbench-session-summary p { margin: 6px 0 0; overflow-wrap: anywhere; }
+.workbench-layout { display: grid; grid-template-columns: minmax(260px, .8fr) minmax(0, 1.45fr); border: 1px solid #dce3eb; border-radius: 12px; background: white; margin: 24px 0 40px; overflow: hidden; }
+.workbench-form { padding: 30px 26px; background: #f0f4fa; border-right: 1px solid #dce3eb; }
+.workbench-form h2 { margin: 17px 0 12px; font-size: 25px; font-weight: 600; letter-spacing: -.7px; }
+.workbench-form > p { color: #53657d; font-size: 13px; line-height: 1.8; }
+.workbench-form form { margin-top: 26px; }
+.workbench-form label { display: block; font-size: 13px; font-weight: 600; margin: 18px 0 9px; }
+.workbench-form input, .workbench-form textarea { display: block; width: 100%; min-width: 0; border: 1px solid #b7c7dc; border-radius: 6px; background: white; color: #263b58; padding: 12px; font: inherit; font-size: 14px; line-height: 1.6; }
+.workbench-form textarea { resize: vertical; min-height: 120px; }
+.workbench-form textarea:focus-visible { outline: 3px solid #4676df; outline-offset: 5px; }
+.workbench-form .input-hint { font-size: 12px; }
+.workbench-primary { display: inline-flex; align-items: center; padding: 12px 18px; border: 1px solid #244b90; border-radius: 6px; color: white; background: #244b90; font-size: 13px; text-decoration: none; }
+.workbench-primary:hover:not(:disabled) { color: white; background: #1b3b75; border-color: #1b3b75; }
+.workbench-form .workbench-primary { width: 100%; justify-content: center; margin-top: 8px; }
+.workbench-cancel { width: 100%; justify-content: center; margin-top: 12px; font-size: 13px; }
+.workbench-output { min-width: 0; }
+.workbench-live:empty { display: none; }
+.workbench-live { background: #f6f9fd; padding: 12px 27px; color: #466185; font-size: 12px; line-height: 1.7; }
+.workbench-placeholder { padding: 48px 30px; min-height: 420px; display: flex; flex-direction: column; justify-content: center; }
+.workbench-placeholder > span { font-size: 28px; color: #557dd0; }
+.workbench-placeholder h2, .workbench-notice h2 { font-size: 22px; font-weight: 600; line-height: 1.4; }
+.workbench-placeholder p, .workbench-notice p, .workbench-sources > p, .workbench-empty p { color: #53657d; font-size: 13px; line-height: 1.8; }
+.workbench-notice { padding: 26px; border-top: 3px solid #bd8d52; background: #fffaf3; }
+.workbench-ready { font-size: 20px; font-weight: 600; margin: 26px 28px 0; }
+.workbench-facts { padding: 26px 28px; }
+.workbench-facts h3 { font-size: 18px; margin: 12px 0 0; overflow-wrap: anywhere; }
+.workbench-facts .fact-grid dt, .workbench-sources dt { font-size: 12px; }
+.workbench-facts .fact-grid dd, .workbench-sources dd { font-size: 13px; }
+.workbench-sources { padding: 26px 28px; border-top: 1px solid #e0e7f1; }
+.workbench-sources h3 { font-size: 19px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.citation-list { margin: 24px 0 30px; padding-left: 24px; }
+.citation-list li { font-size: 13px; line-height: 1.7; padding: 12px 0 12px 8px; border-bottom: 1px solid #e0e7f1; }
+.citation-list span, .citation-list small { display: block; overflow-wrap: anywhere; }
+.citation-list small { font-size: 12px; color: #53657d; margin: 5px 0; }
+.citation-list a, .back-to-citations { color: #31558f; font-size: 13px; text-underline-offset: 4px; }
+.policy-passage { margin: 26px 0 10px; padding: 24px 0; border-top: 2px solid #dce5f2; scroll-margin-top: 24px; }
+.policy-passage blockquote { margin: 20px 0; padding: 18px; background: #f3f7fc; border-left: 3px solid #b2c5e7; font-size: 14px; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; }
+.passage-location { font-size: 12px; color: #53657d; line-height: 1.7; }
+.workbench-sources .source-details summary { font-size: 12px; line-height: 1.8; }
+.back-to-citations { display: inline-block; margin-top: 24px; }
+.workbench-empty { padding: 12px 18px; background: #f3f7fc; border-radius: 6px; }
+@media (max-width: 760px) {
+  .workbench-layout { grid-template-columns: 1fr; }
+  .workbench-form { border-right: 0; border-bottom: 1px solid #dce3eb; padding: 26px 22px; }
+  .workbench-placeholder { min-height: 250px; padding: 30px 22px; }
+  .workbench-facts, .workbench-sources { padding: 24px 22px; }
+  .workbench-account { font-size: 12px; max-width: 130px; text-align: right; }
+  .workbench-session-summary { align-items: flex-start; flex-wrap: wrap; }
+  .policy-passage blockquote { padding: 14px; }
+}
+
+.workbench-secondary { display: block; width: 100%; padding: 12px 18px; border: 1px solid #31558f; border-radius: 6px; background: white; color: #244b90; font-size: 13px; line-height: 1.6; }
+.answer-option { display: flex; align-items: flex-start; gap: 10px; margin-top: 24px; }
+.workbench-form .answer-option input { width: 18px; min-width: 18px; height: 18px; margin: 2px 0 0; padding: 0; }
+.workbench-form .answer-option label { margin: 0; line-height: 1.7; }
+.answer-section { padding: 26px 28px; border-top: 1px solid #e0e7f1; overflow-wrap: anywhere; }
+.answer-section h3 { font-size: 19px; font-weight: 600; line-height: 1.5; }
+.answer-section p, .answer-section li, .answer-observed { font-size: 13px; line-height: 1.8; color: #405772; }
+.answer-section .answer-text { white-space: pre-wrap; color: #263b58; }
+.answer-finding { border-left: 3px solid #557dd0; background: #f5f8fd; }
+.answer-citations { padding-left: 22px; }
+.answer-citations a { color: #31558f; text-underline-offset: 4px; }
+.answer-section .fact-grid dt, .answer-section dt { font-size: 12px; }
+.answer-section .fact-grid dd, .answer-section dd { font-size: 13px; overflow-wrap: anywhere; }
+.answer-section .source-details summary { font-size: 12px; line-height: 1.8; }
+@media (max-width: 760px) { .answer-section { padding: 24px 22px; } }
+
+.ticket-workflow { padding: 28px; margin-bottom: 40px; border: 1px solid #dce3eb; border-radius: 12px; background: white; overflow-wrap: anywhere; }
+.ticket-workflow h2 { font-size: 23px; font-weight: 600; line-height: 1.5; }
+.ticket-workflow p, .ticket-workflow dd, .ticket-workflow li { font-size: 13px; line-height: 1.8; color: #405772; }
+.ticket-workflow dt, .ticket-workflow label { font-size: 13px; font-weight: 600; }
+.ticket-workflow dd { margin: 6px 0 18px; }
+.ticket-workflow label { display: block; margin-bottom: 9px; }
+.ticket-workflow input { display: block; width: 100%; min-width: 0; padding: 12px; border: 1px solid #b7c7dc; border-radius: 6px; font: inherit; font-size: 14px; color: #263b58; }
+.ticket-workflow button { font-size: 13px; max-width: 100%; }
+.ticket-editor, .ticket-recovery { margin: 24px 0; }
+.ticket-recovery { border-top: 1px solid #dce3eb; padding-top: 24px; }
+.ticket-preview { padding: 22px; margin-top: 24px; border: 2px solid #557dd0; border-radius: 8px; background: #f5f8fd; }
+.ticket-preview > strong { color: #244b90; font-size: 14px; }
+.ticket-preview ul { padding-left: 20px; }
+.ticket-summary { white-space: pre-wrap; }
+.ticket-committed { padding: 18px; background: #eaf5ee; border-left: 3px solid #36734b; }
+.ticket-status, .ticket-error { padding: 14px; margin: 14px 0; background: #f3f7fc; font-size: 13px; line-height: 1.8; }
+.ticket-error { background: #fff3df; border-left: 3px solid #bd8d52; }
+.ticket-run code, .ticket-committed code { color: #263b58; }
+.ticket-cancel { margin-top: 10px; }
+.ticket-boundary { border-top: 1px solid #dce3eb; padding-top: 20px; }
+@media (max-width: 760px) { .ticket-workflow { padding: 24px 22px; } .ticket-preview { padding: 16px; } }

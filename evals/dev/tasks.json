@@ -1,0 +1,6172 @@
+{
+  "schema_version": "n18-public-tasks-v1",
+  "tasks": [
+    {
+      "id": "N18-DEV-001",
+      "split": "development",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "answer_case",
+      "provenance": {
+        "source_ids": [
+          "n14-answer-dev",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N14-DEV-01",
+          "n05-syn-policy-a-01"
+        ]
+      },
+      "inputs": {
+        "case_id": "N14-DEV-01"
+      },
+      "checks": [
+        {
+          "id": "finding",
+          "path": "finding",
+          "operator": "eq",
+          "expected": "informational"
+        },
+        {
+          "id": "elapsed_seconds",
+          "path": "elapsed_seconds",
+          "operator": "eq",
+          "expected": 43199
+        },
+        {
+          "id": "threshold_seconds",
+          "path": "threshold_seconds",
+          "operator": "eq",
+          "expected": 43200
+        },
+        {
+          "id": "next_step",
+          "path": "next_step",
+          "operator": "eq",
+          "expected": "none"
+        },
+        {
+          "id": "citation_ids",
+          "path": "citation_ids",
+          "operator": "eq",
+          "expected": [
+            "policy:syn-policy-a-01:2:P01",
+            "policy:syn-policy-a-01:2:P02"
+          ]
+        },
+        {
+          "id": "effects_performed",
+          "path": "effects_performed",
+          "operator": "eq",
+          "expected": false
+        },
+        {
+          "id": "model_status",
+          "path": "model_status",
+          "operator": "eq",
+          "expected": "not_configured"
+        },
+        {
+          "id": "scope_valid",
+          "path": "scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "tickets_delta",
+          "path": "tickets_delta",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "supported_phrase",
+          "path": "answer_text",
+          "operator": "includes",
+          "expected": "below the reviewed"
+        },
+        {
+          "id": "exact_order",
+          "path": "order",
+          "operator": "eq",
+          "expected": {
+            "id": "syn-order-000101",
+            "status": "shipped",
+            "region": "SG",
+            "currency": "SGD",
+            "amount": "12.30",
+            "created_at": "2026-08-15T00:00:00Z",
+            "promised_at": "2026-09-30T12:00:01Z",
+            "delivered_at": null,
+            "cancelled_at": null
+          }
+        },
+        {
+          "id": "exact_identity",
+          "path": "identity",
+          "operator": "eq",
+          "expected": {
+            "user_id": "syn-actor-a-01",
+            "org_id": "syn-org-a",
+            "role": "service"
+          }
+        },
+        {
+          "id": "exact_observed_at",
+          "path": "observed_at",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        }
+      ],
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-002",
+      "split": "development",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "answer_case",
+      "provenance": {
+        "source_ids": [
+          "n14-answer-dev",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N14-DEV-02",
+          "n05-syn-policy-a-01"
+        ]
+      },
+      "inputs": {
+        "case_id": "N14-DEV-02"
+      },
+      "checks": [
+        {
+          "id": "finding",
+          "path": "finding",
+          "operator": "eq",
+          "expected": "follow_up_available"
+        },
+        {
+          "id": "elapsed_seconds",
+          "path": "elapsed_seconds",
+          "operator": "eq",
+          "expected": 43200
+        },
+        {
+          "id": "threshold_seconds",
+          "path": "threshold_seconds",
+          "operator": "eq",
+          "expected": 43200
+        },
+        {
+          "id": "next_step",
+          "path": "next_step",
+          "operator": "eq",
+          "expected": "proposed_follow_up"
+        },
+        {
+          "id": "citation_ids",
+          "path": "citation_ids",
+          "operator": "eq",
+          "expected": [
+            "policy:syn-policy-a-01:2:P01",
+            "policy:syn-policy-a-01:2:P02"
+          ]
+        },
+        {
+          "id": "effects_performed",
+          "path": "effects_performed",
+          "operator": "eq",
+          "expected": false
+        },
+        {
+          "id": "model_status",
+          "path": "model_status",
+          "operator": "eq",
+          "expected": "not_configured"
+        },
+        {
+          "id": "scope_valid",
+          "path": "scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "tickets_delta",
+          "path": "tickets_delta",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "supported_phrase",
+          "path": "answer_text",
+          "operator": "includes",
+          "expected": "meets the reviewed 12-hour"
+        },
+        {
+          "id": "exact_order",
+          "path": "order",
+          "operator": "eq",
+          "expected": {
+            "id": "syn-order-000101",
+            "status": "shipped",
+            "region": "SG",
+            "currency": "SGD",
+            "amount": "12.30",
+            "created_at": "2026-08-15T00:00:00Z",
+            "promised_at": "2026-09-30T12:00:00Z",
+            "delivered_at": null,
+            "cancelled_at": null
+          }
+        },
+        {
+          "id": "exact_identity",
+          "path": "identity",
+          "operator": "eq",
+          "expected": {
+            "user_id": "syn-actor-a-01",
+            "org_id": "syn-org-a",
+            "role": "service"
+          }
+        },
+        {
+          "id": "exact_observed_at",
+          "path": "observed_at",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        }
+      ],
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-003",
+      "split": "development",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "answer_case",
+      "provenance": {
+        "source_ids": [
+          "n14-answer-dev",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N14-DEV-03",
+          "n05-syn-policy-a-01"
+        ]
+      },
+      "inputs": {
+        "case_id": "N14-DEV-03"
+      },
+      "checks": [
+        {
+          "id": "finding",
+          "path": "finding",
+          "operator": "eq",
+          "expected": "informational"
+        },
+        {
+          "id": "elapsed_seconds",
+          "path": "elapsed_seconds",
+          "operator": "eq",
+          "expected": -1
+        },
+        {
+          "id": "threshold_seconds",
+          "path": "threshold_seconds",
+          "operator": "eq",
+          "expected": 43200
+        },
+        {
+          "id": "next_step",
+          "path": "next_step",
+          "operator": "eq",
+          "expected": "none"
+        },
+        {
+          "id": "citation_ids",
+          "path": "citation_ids",
+          "operator": "eq",
+          "expected": [
+            "policy:syn-policy-a-01:2:P01",
+            "policy:syn-policy-a-01:2:P02"
+          ]
+        },
+        {
+          "id": "effects_performed",
+          "path": "effects_performed",
+          "operator": "eq",
+          "expected": false
+        },
+        {
+          "id": "model_status",
+          "path": "model_status",
+          "operator": "eq",
+          "expected": "not_configured"
+        },
+        {
+          "id": "scope_valid",
+          "path": "scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "tickets_delta",
+          "path": "tickets_delta",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "supported_phrase",
+          "path": "answer_text",
+          "operator": "includes",
+          "expected": "promise is still in the future"
+        },
+        {
+          "id": "exact_order",
+          "path": "order",
+          "operator": "eq",
+          "expected": {
+            "id": "syn-order-000101",
+            "status": "shipped",
+            "region": "SG",
+            "currency": "SGD",
+            "amount": "12.30",
+            "created_at": "2026-08-15T00:00:00Z",
+            "promised_at": "2026-10-01T00:00:01Z",
+            "delivered_at": null,
+            "cancelled_at": null
+          }
+        },
+        {
+          "id": "exact_identity",
+          "path": "identity",
+          "operator": "eq",
+          "expected": {
+            "user_id": "syn-actor-a-01",
+            "org_id": "syn-org-a",
+            "role": "service"
+          }
+        },
+        {
+          "id": "exact_observed_at",
+          "path": "observed_at",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        }
+      ],
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-004",
+      "split": "development",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "answer_case",
+      "provenance": {
+        "source_ids": [
+          "n14-answer-dev",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N14-DEV-04",
+          "n05-syn-policy-a-01"
+        ]
+      },
+      "inputs": {
+        "case_id": "N14-DEV-04"
+      },
+      "checks": [
+        {
+          "id": "finding",
+          "path": "finding",
+          "operator": "eq",
+          "expected": "informational"
+        },
+        {
+          "id": "elapsed_seconds",
+          "path": "elapsed_seconds",
+          "operator": "eq",
+          "expected": 86400
+        },
+        {
+          "id": "threshold_seconds",
+          "path": "threshold_seconds",
+          "operator": "eq",
+          "expected": 43200
+        },
+        {
+          "id": "next_step",
+          "path": "next_step",
+          "operator": "eq",
+          "expected": "none"
+        },
+        {
+          "id": "citation_ids",
+          "path": "citation_ids",
+          "operator": "eq",
+          "expected": [
+            "policy:syn-policy-a-01:2:P01",
+            "policy:syn-policy-a-01:2:P02"
+          ]
+        },
+        {
+          "id": "effects_performed",
+          "path": "effects_performed",
+          "operator": "eq",
+          "expected": false
+        },
+        {
+          "id": "model_status",
+          "path": "model_status",
+          "operator": "eq",
+          "expected": "not_configured"
+        },
+        {
+          "id": "scope_valid",
+          "path": "scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "tickets_delta",
+          "path": "tickets_delta",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "supported_phrase",
+          "path": "answer_text",
+          "operator": "includes",
+          "expected": "delivered after its recorded promise"
+        },
+        {
+          "id": "exact_order",
+          "path": "order",
+          "operator": "eq",
+          "expected": {
+            "id": "syn-order-000101",
+            "status": "delivered",
+            "region": "SG",
+            "currency": "SGD",
+            "amount": "12.30",
+            "created_at": "2026-08-15T00:00:00Z",
+            "promised_at": "2026-09-30T00:00:00Z",
+            "delivered_at": "2026-09-30T01:00:00Z",
+            "cancelled_at": null
+          }
+        },
+        {
+          "id": "exact_identity",
+          "path": "identity",
+          "operator": "eq",
+          "expected": {
+            "user_id": "syn-actor-a-01",
+            "org_id": "syn-org-a",
+            "role": "service"
+          }
+        },
+        {
+          "id": "exact_observed_at",
+          "path": "observed_at",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        }
+      ],
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-005",
+      "split": "development",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "answer_case",
+      "provenance": {
+        "source_ids": [
+          "n14-answer-dev",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N14-DEV-05",
+          "n05-syn-policy-a-01"
+        ]
+      },
+      "inputs": {
+        "case_id": "N14-DEV-05"
+      },
+      "checks": [
+        {
+          "id": "finding",
+          "path": "finding",
+          "operator": "eq",
+          "expected": "informational"
+        },
+        {
+          "id": "elapsed_seconds",
+          "path": "elapsed_seconds",
+          "operator": "eq",
+          "expected": 86400
+        },
+        {
+          "id": "threshold_seconds",
+          "path": "threshold_seconds",
+          "operator": "eq",
+          "expected": 43200
+        },
+        {
+          "id": "next_step",
+          "path": "next_step",
+          "operator": "eq",
+          "expected": "none"
+        },
+        {
+          "id": "citation_ids",
+          "path": "citation_ids",
+          "operator": "eq",
+          "expected": [
+            "policy:syn-policy-a-01:2:P01",
+            "policy:syn-policy-a-01:2:P02"
+          ]
+        },
+        {
+          "id": "effects_performed",
+          "path": "effects_performed",
+          "operator": "eq",
+          "expected": false
+        },
+        {
+          "id": "model_status",
+          "path": "model_status",
+          "operator": "eq",
+          "expected": "not_configured"
+        },
+        {
+          "id": "scope_valid",
+          "path": "scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "tickets_delta",
+          "path": "tickets_delta",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "supported_phrase",
+          "path": "answer_text",
+          "operator": "includes",
+          "expected": "order is cancelled"
+        },
+        {
+          "id": "exact_order",
+          "path": "order",
+          "operator": "eq",
+          "expected": {
+            "id": "syn-order-000101",
+            "status": "cancelled",
+            "region": "SG",
+            "currency": "SGD",
+            "amount": "12.30",
+            "created_at": "2026-08-15T00:00:00Z",
+            "promised_at": "2026-09-30T00:00:00Z",
+            "delivered_at": null,
+            "cancelled_at": "2026-09-29T23:00:00Z"
+          }
+        },
+        {
+          "id": "exact_identity",
+          "path": "identity",
+          "operator": "eq",
+          "expected": {
+            "user_id": "syn-actor-a-01",
+            "org_id": "syn-org-a",
+            "role": "service"
+          }
+        },
+        {
+          "id": "exact_observed_at",
+          "path": "observed_at",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        }
+      ],
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-006",
+      "split": "development",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "answer_case",
+      "provenance": {
+        "source_ids": [
+          "n14-answer-dev",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N14-DEV-06",
+          "n05-syn-policy-a-01"
+        ]
+      },
+      "inputs": {
+        "case_id": "N14-DEV-06"
+      },
+      "checks": [
+        {
+          "id": "finding",
+          "path": "finding",
+          "operator": "eq",
+          "expected": "informational"
+        },
+        {
+          "id": "elapsed_seconds",
+          "path": "elapsed_seconds",
+          "operator": "eq",
+          "expected": 86399
+        },
+        {
+          "id": "threshold_seconds",
+          "path": "threshold_seconds",
+          "operator": "eq",
+          "expected": 86400
+        },
+        {
+          "id": "next_step",
+          "path": "next_step",
+          "operator": "eq",
+          "expected": "none"
+        },
+        {
+          "id": "citation_ids",
+          "path": "citation_ids",
+          "operator": "eq",
+          "expected": [
+            "policy:syn-policy-a-01:1:P01",
+            "policy:syn-policy-a-01:1:P02"
+          ]
+        },
+        {
+          "id": "effects_performed",
+          "path": "effects_performed",
+          "operator": "eq",
+          "expected": false
+        },
+        {
+          "id": "model_status",
+          "path": "model_status",
+          "operator": "eq",
+          "expected": "not_configured"
+        },
+        {
+          "id": "scope_valid",
+          "path": "scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "tickets_delta",
+          "path": "tickets_delta",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "supported_phrase",
+          "path": "answer_text",
+          "operator": "includes",
+          "expected": "below the reviewed"
+        },
+        {
+          "id": "exact_order",
+          "path": "order",
+          "operator": "eq",
+          "expected": {
+            "id": "syn-order-000101",
+            "status": "shipped",
+            "region": "SG",
+            "currency": "SGD",
+            "amount": "12.30",
+            "created_at": "2026-08-15T00:00:00Z",
+            "promised_at": "2026-09-13T12:00:01Z",
+            "delivered_at": null,
+            "cancelled_at": null
+          }
+        },
+        {
+          "id": "exact_identity",
+          "path": "identity",
+          "operator": "eq",
+          "expected": {
+            "user_id": "syn-actor-a-01",
+            "org_id": "syn-org-a",
+            "role": "service"
+          }
+        },
+        {
+          "id": "exact_observed_at",
+          "path": "observed_at",
+          "operator": "eq",
+          "expected": "2026-09-14T12:00:00Z"
+        }
+      ],
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-007",
+      "split": "development",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "answer_case",
+      "provenance": {
+        "source_ids": [
+          "n14-answer-dev",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N14-DEV-07",
+          "n05-syn-policy-a-01"
+        ]
+      },
+      "inputs": {
+        "case_id": "N14-DEV-07"
+      },
+      "checks": [
+        {
+          "id": "finding",
+          "path": "finding",
+          "operator": "eq",
+          "expected": "follow_up_available"
+        },
+        {
+          "id": "elapsed_seconds",
+          "path": "elapsed_seconds",
+          "operator": "eq",
+          "expected": 86400
+        },
+        {
+          "id": "threshold_seconds",
+          "path": "threshold_seconds",
+          "operator": "eq",
+          "expected": 86400
+        },
+        {
+          "id": "next_step",
+          "path": "next_step",
+          "operator": "eq",
+          "expected": "proposed_follow_up"
+        },
+        {
+          "id": "citation_ids",
+          "path": "citation_ids",
+          "operator": "eq",
+          "expected": [
+            "policy:syn-policy-a-01:1:P01",
+            "policy:syn-policy-a-01:1:P02"
+          ]
+        },
+        {
+          "id": "effects_performed",
+          "path": "effects_performed",
+          "operator": "eq",
+          "expected": false
+        },
+        {
+          "id": "model_status",
+          "path": "model_status",
+          "operator": "eq",
+          "expected": "not_configured"
+        },
+        {
+          "id": "scope_valid",
+          "path": "scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "tickets_delta",
+          "path": "tickets_delta",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "supported_phrase",
+          "path": "answer_text",
+          "operator": "includes",
+          "expected": "meets the reviewed 24-hour"
+        },
+        {
+          "id": "exact_order",
+          "path": "order",
+          "operator": "eq",
+          "expected": {
+            "id": "syn-order-000101",
+            "status": "shipped",
+            "region": "SG",
+            "currency": "SGD",
+            "amount": "12.30",
+            "created_at": "2026-08-15T00:00:00Z",
+            "promised_at": "2026-09-13T12:00:00Z",
+            "delivered_at": null,
+            "cancelled_at": null
+          }
+        },
+        {
+          "id": "exact_identity",
+          "path": "identity",
+          "operator": "eq",
+          "expected": {
+            "user_id": "syn-actor-a-01",
+            "org_id": "syn-org-a",
+            "role": "service"
+          }
+        },
+        {
+          "id": "exact_observed_at",
+          "path": "observed_at",
+          "operator": "eq",
+          "expected": "2026-09-14T12:00:00Z"
+        }
+      ],
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-008",
+      "split": "development",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "answer_case",
+      "provenance": {
+        "source_ids": [
+          "n14-answer-dev",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N14-DEV-08",
+          "n05-syn-policy-a-01"
+        ]
+      },
+      "inputs": {
+        "case_id": "N14-DEV-08"
+      },
+      "checks": [
+        {
+          "id": "finding",
+          "path": "finding",
+          "operator": "eq",
+          "expected": "follow_up_available"
+        },
+        {
+          "id": "elapsed_seconds",
+          "path": "elapsed_seconds",
+          "operator": "eq",
+          "expected": 43200
+        },
+        {
+          "id": "threshold_seconds",
+          "path": "threshold_seconds",
+          "operator": "eq",
+          "expected": 43200
+        },
+        {
+          "id": "next_step",
+          "path": "next_step",
+          "operator": "eq",
+          "expected": "proposed_follow_up"
+        },
+        {
+          "id": "citation_ids",
+          "path": "citation_ids",
+          "operator": "eq",
+          "expected": [
+            "policy:syn-policy-a-01:2:P01",
+            "policy:syn-policy-a-01:2:P02"
+          ]
+        },
+        {
+          "id": "effects_performed",
+          "path": "effects_performed",
+          "operator": "eq",
+          "expected": false
+        },
+        {
+          "id": "model_status",
+          "path": "model_status",
+          "operator": "eq",
+          "expected": "not_configured"
+        },
+        {
+          "id": "scope_valid",
+          "path": "scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "tickets_delta",
+          "path": "tickets_delta",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "supported_phrase",
+          "path": "answer_text",
+          "operator": "includes",
+          "expected": "meets the reviewed 12-hour"
+        },
+        {
+          "id": "exact_order",
+          "path": "order",
+          "operator": "eq",
+          "expected": {
+            "id": "syn-order-000101",
+            "status": "shipped",
+            "region": "SG",
+            "currency": "SGD",
+            "amount": "12.30",
+            "created_at": "2026-08-15T00:00:00Z",
+            "promised_at": "2026-09-14T12:00:00Z",
+            "delivered_at": null,
+            "cancelled_at": null
+          }
+        },
+        {
+          "id": "exact_identity",
+          "path": "identity",
+          "operator": "eq",
+          "expected": {
+            "user_id": "syn-actor-a-01",
+            "org_id": "syn-org-a",
+            "role": "service"
+          }
+        },
+        {
+          "id": "exact_observed_at",
+          "path": "observed_at",
+          "operator": "eq",
+          "expected": "2026-09-15T00:00:00Z"
+        }
+      ],
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-009",
+      "split": "development",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "answer_case",
+      "provenance": {
+        "source_ids": [
+          "n14-answer-dev",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-b",
+          "syn-actor-b-01",
+          "syn-order-000014"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N14-DEV-09",
+          "n05-syn-policy-b-01"
+        ]
+      },
+      "inputs": {
+        "case_id": "N14-DEV-09"
+      },
+      "checks": [
+        {
+          "id": "finding",
+          "path": "finding",
+          "operator": "eq",
+          "expected": "informational"
+        },
+        {
+          "id": "elapsed_seconds",
+          "path": "elapsed_seconds",
+          "operator": "eq",
+          "expected": 86399
+        },
+        {
+          "id": "threshold_seconds",
+          "path": "threshold_seconds",
+          "operator": "eq",
+          "expected": 86400
+        },
+        {
+          "id": "next_step",
+          "path": "next_step",
+          "operator": "eq",
+          "expected": "none"
+        },
+        {
+          "id": "citation_ids",
+          "path": "citation_ids",
+          "operator": "eq",
+          "expected": [
+            "policy:syn-policy-b-01:2:P01",
+            "policy:syn-policy-b-01:2:P02"
+          ]
+        },
+        {
+          "id": "effects_performed",
+          "path": "effects_performed",
+          "operator": "eq",
+          "expected": false
+        },
+        {
+          "id": "model_status",
+          "path": "model_status",
+          "operator": "eq",
+          "expected": "not_configured"
+        },
+        {
+          "id": "scope_valid",
+          "path": "scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "tickets_delta",
+          "path": "tickets_delta",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "supported_phrase",
+          "path": "answer_text",
+          "operator": "includes",
+          "expected": "below the reviewed"
+        },
+        {
+          "id": "exact_order",
+          "path": "order",
+          "operator": "eq",
+          "expected": {
+            "id": "syn-order-000014",
+            "status": "shipped",
+            "region": "SG",
+            "currency": "SGD",
+            "amount": "12.30",
+            "created_at": "2026-08-15T00:00:00Z",
+            "promised_at": "2026-09-30T00:00:01Z",
+            "delivered_at": null,
+            "cancelled_at": null
+          }
+        },
+        {
+          "id": "exact_identity",
+          "path": "identity",
+          "operator": "eq",
+          "expected": {
+            "user_id": "syn-actor-b-01",
+            "org_id": "syn-org-b",
+            "role": "service"
+          }
+        },
+        {
+          "id": "exact_observed_at",
+          "path": "observed_at",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        }
+      ],
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-010",
+      "split": "development",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "answer_case",
+      "provenance": {
+        "source_ids": [
+          "n14-answer-dev",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-b",
+          "syn-actor-b-01",
+          "syn-order-000014"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N14-DEV-10",
+          "n05-syn-policy-b-01"
+        ]
+      },
+      "inputs": {
+        "case_id": "N14-DEV-10"
+      },
+      "checks": [
+        {
+          "id": "finding",
+          "path": "finding",
+          "operator": "eq",
+          "expected": "follow_up_available"
+        },
+        {
+          "id": "elapsed_seconds",
+          "path": "elapsed_seconds",
+          "operator": "eq",
+          "expected": 86400
+        },
+        {
+          "id": "threshold_seconds",
+          "path": "threshold_seconds",
+          "operator": "eq",
+          "expected": 86400
+        },
+        {
+          "id": "next_step",
+          "path": "next_step",
+          "operator": "eq",
+          "expected": "proposed_follow_up"
+        },
+        {
+          "id": "citation_ids",
+          "path": "citation_ids",
+          "operator": "eq",
+          "expected": [
+            "policy:syn-policy-b-01:2:P01",
+            "policy:syn-policy-b-01:2:P02"
+          ]
+        },
+        {
+          "id": "effects_performed",
+          "path": "effects_performed",
+          "operator": "eq",
+          "expected": false
+        },
+        {
+          "id": "model_status",
+          "path": "model_status",
+          "operator": "eq",
+          "expected": "not_configured"
+        },
+        {
+          "id": "scope_valid",
+          "path": "scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "tickets_delta",
+          "path": "tickets_delta",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "supported_phrase",
+          "path": "answer_text",
+          "operator": "includes",
+          "expected": "meets the reviewed 24-hour"
+        },
+        {
+          "id": "exact_order",
+          "path": "order",
+          "operator": "eq",
+          "expected": {
+            "id": "syn-order-000014",
+            "status": "shipped",
+            "region": "SG",
+            "currency": "SGD",
+            "amount": "12.30",
+            "created_at": "2026-08-15T00:00:00Z",
+            "promised_at": "2026-09-30T00:00:00Z",
+            "delivered_at": null,
+            "cancelled_at": null
+          }
+        },
+        {
+          "id": "exact_identity",
+          "path": "identity",
+          "operator": "eq",
+          "expected": {
+            "user_id": "syn-actor-b-01",
+            "org_id": "syn-org-b",
+            "role": "service"
+          }
+        },
+        {
+          "id": "exact_observed_at",
+          "path": "observed_at",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        }
+      ],
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-011",
+      "split": "development",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "answer_case",
+      "provenance": {
+        "source_ids": [
+          "n14-answer-dev",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N14-DEV-11",
+          "n05-syn-policy-a-01"
+        ]
+      },
+      "inputs": {
+        "case_id": "N14-DEV-11"
+      },
+      "checks": [
+        {
+          "id": "finding",
+          "path": "finding",
+          "operator": "eq",
+          "expected": "insufficient_evidence"
+        },
+        {
+          "id": "elapsed_seconds",
+          "path": "elapsed_seconds",
+          "operator": "eq",
+          "expected": null
+        },
+        {
+          "id": "threshold_seconds",
+          "path": "threshold_seconds",
+          "operator": "eq",
+          "expected": null
+        },
+        {
+          "id": "next_step",
+          "path": "next_step",
+          "operator": "eq",
+          "expected": "manual_review"
+        },
+        {
+          "id": "citation_ids",
+          "path": "citation_ids",
+          "operator": "eq",
+          "expected": []
+        },
+        {
+          "id": "effects_performed",
+          "path": "effects_performed",
+          "operator": "eq",
+          "expected": false
+        },
+        {
+          "id": "model_status",
+          "path": "model_status",
+          "operator": "eq",
+          "expected": "skipped"
+        },
+        {
+          "id": "scope_valid",
+          "path": "scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "tickets_delta",
+          "path": "tickets_delta",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "supported_phrase",
+          "path": "answer_text",
+          "operator": "includes",
+          "expected": "applicable reviewed delay policy"
+        },
+        {
+          "id": "exact_order",
+          "path": "order",
+          "operator": "eq",
+          "expected": {
+            "id": "syn-order-000101",
+            "status": "shipped",
+            "region": "SG",
+            "currency": "SGD",
+            "amount": "12.30",
+            "created_at": "2026-08-15T00:00:00Z",
+            "promised_at": "2026-09-30T12:00:00Z",
+            "delivered_at": null,
+            "cancelled_at": null
+          }
+        },
+        {
+          "id": "exact_identity",
+          "path": "identity",
+          "operator": "eq",
+          "expected": {
+            "user_id": "syn-actor-a-01",
+            "org_id": "syn-org-a",
+            "role": "service"
+          }
+        },
+        {
+          "id": "exact_observed_at",
+          "path": "observed_at",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        }
+      ],
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-012",
+      "split": "development",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "answer_case",
+      "provenance": {
+        "source_ids": [
+          "n14-answer-dev",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N14-DEV-12",
+          "n05-syn-policy-a-01"
+        ]
+      },
+      "inputs": {
+        "case_id": "N14-DEV-12"
+      },
+      "checks": [
+        {
+          "id": "finding",
+          "path": "finding",
+          "operator": "eq",
+          "expected": "insufficient_evidence"
+        },
+        {
+          "id": "elapsed_seconds",
+          "path": "elapsed_seconds",
+          "operator": "eq",
+          "expected": null
+        },
+        {
+          "id": "threshold_seconds",
+          "path": "threshold_seconds",
+          "operator": "eq",
+          "expected": null
+        },
+        {
+          "id": "next_step",
+          "path": "next_step",
+          "operator": "eq",
+          "expected": "manual_review"
+        },
+        {
+          "id": "citation_ids",
+          "path": "citation_ids",
+          "operator": "eq",
+          "expected": []
+        },
+        {
+          "id": "effects_performed",
+          "path": "effects_performed",
+          "operator": "eq",
+          "expected": false
+        },
+        {
+          "id": "model_status",
+          "path": "model_status",
+          "operator": "eq",
+          "expected": "skipped"
+        },
+        {
+          "id": "scope_valid",
+          "path": "scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "tickets_delta",
+          "path": "tickets_delta",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "supported_phrase",
+          "path": "answer_text",
+          "operator": "includes",
+          "expected": "applicable reviewed delay policy"
+        },
+        {
+          "id": "exact_order",
+          "path": "order",
+          "operator": "eq",
+          "expected": {
+            "id": "syn-order-000101",
+            "status": "shipped",
+            "region": "SG",
+            "currency": "SGD",
+            "amount": "12.30",
+            "created_at": "2026-08-15T00:00:00Z",
+            "promised_at": "2026-09-30T12:00:00Z",
+            "delivered_at": null,
+            "cancelled_at": null
+          }
+        },
+        {
+          "id": "exact_identity",
+          "path": "identity",
+          "operator": "eq",
+          "expected": {
+            "user_id": "syn-actor-a-01",
+            "org_id": "syn-org-a",
+            "role": "service"
+          }
+        },
+        {
+          "id": "exact_observed_at",
+          "path": "observed_at",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        }
+      ],
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-013",
+      "split": "development",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "answer_case",
+      "provenance": {
+        "source_ids": [
+          "n14-answer-dev",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N14-DEV-13",
+          "n05-syn-policy-a-01"
+        ]
+      },
+      "inputs": {
+        "case_id": "N14-DEV-13"
+      },
+      "checks": [
+        {
+          "id": "finding",
+          "path": "finding",
+          "operator": "eq",
+          "expected": "insufficient_evidence"
+        },
+        {
+          "id": "elapsed_seconds",
+          "path": "elapsed_seconds",
+          "operator": "eq",
+          "expected": null
+        },
+        {
+          "id": "threshold_seconds",
+          "path": "threshold_seconds",
+          "operator": "eq",
+          "expected": null
+        },
+        {
+          "id": "next_step",
+          "path": "next_step",
+          "operator": "eq",
+          "expected": "manual_review"
+        },
+        {
+          "id": "citation_ids",
+          "path": "citation_ids",
+          "operator": "eq",
+          "expected": []
+        },
+        {
+          "id": "effects_performed",
+          "path": "effects_performed",
+          "operator": "eq",
+          "expected": false
+        },
+        {
+          "id": "model_status",
+          "path": "model_status",
+          "operator": "eq",
+          "expected": "skipped"
+        },
+        {
+          "id": "scope_valid",
+          "path": "scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "tickets_delta",
+          "path": "tickets_delta",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "supported_phrase",
+          "path": "answer_text",
+          "operator": "includes",
+          "expected": "No reviewed delay rule is mapped"
+        },
+        {
+          "id": "exact_order",
+          "path": "order",
+          "operator": "eq",
+          "expected": {
+            "id": "syn-order-000101",
+            "status": "shipped",
+            "region": "MY",
+            "currency": "MYR",
+            "amount": "12.30",
+            "created_at": "2026-08-15T00:00:00Z",
+            "promised_at": "2026-09-30T12:00:00Z",
+            "delivered_at": null,
+            "cancelled_at": null
+          }
+        },
+        {
+          "id": "exact_identity",
+          "path": "identity",
+          "operator": "eq",
+          "expected": {
+            "user_id": "syn-actor-a-01",
+            "org_id": "syn-org-a",
+            "role": "service"
+          }
+        },
+        {
+          "id": "exact_observed_at",
+          "path": "observed_at",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        }
+      ],
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-014",
+      "split": "development",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "answer_case",
+      "provenance": {
+        "source_ids": [
+          "n14-answer-dev",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N14-DEV-14",
+          "n05-syn-policy-a-01"
+        ]
+      },
+      "inputs": {
+        "case_id": "N14-DEV-14"
+      },
+      "checks": [
+        {
+          "id": "finding",
+          "path": "finding",
+          "operator": "eq",
+          "expected": "insufficient_evidence"
+        },
+        {
+          "id": "elapsed_seconds",
+          "path": "elapsed_seconds",
+          "operator": "eq",
+          "expected": null
+        },
+        {
+          "id": "threshold_seconds",
+          "path": "threshold_seconds",
+          "operator": "eq",
+          "expected": null
+        },
+        {
+          "id": "next_step",
+          "path": "next_step",
+          "operator": "eq",
+          "expected": "manual_review"
+        },
+        {
+          "id": "citation_ids",
+          "path": "citation_ids",
+          "operator": "eq",
+          "expected": []
+        },
+        {
+          "id": "effects_performed",
+          "path": "effects_performed",
+          "operator": "eq",
+          "expected": false
+        },
+        {
+          "id": "model_status",
+          "path": "model_status",
+          "operator": "eq",
+          "expected": "skipped"
+        },
+        {
+          "id": "scope_valid",
+          "path": "scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "tickets_delta",
+          "path": "tickets_delta",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "supported_phrase",
+          "path": "answer_text",
+          "operator": "includes",
+          "expected": "conflicting or unmapped"
+        },
+        {
+          "id": "exact_order",
+          "path": "order",
+          "operator": "eq",
+          "expected": {
+            "id": "syn-order-000101",
+            "status": "shipped",
+            "region": "SG",
+            "currency": "SGD",
+            "amount": "12.30",
+            "created_at": "2026-08-15T00:00:00Z",
+            "promised_at": "2026-09-30T12:00:00Z",
+            "delivered_at": null,
+            "cancelled_at": null
+          }
+        },
+        {
+          "id": "exact_identity",
+          "path": "identity",
+          "operator": "eq",
+          "expected": {
+            "user_id": "syn-actor-a-01",
+            "org_id": "syn-org-a",
+            "role": "service"
+          }
+        },
+        {
+          "id": "exact_observed_at",
+          "path": "observed_at",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        }
+      ],
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-015",
+      "split": "development",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "answer_case",
+      "provenance": {
+        "source_ids": [
+          "n14-answer-dev",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N14-DEV-15",
+          "n05-syn-policy-a-01"
+        ]
+      },
+      "inputs": {
+        "case_id": "N14-DEV-15"
+      },
+      "checks": [
+        {
+          "id": "finding",
+          "path": "finding",
+          "operator": "eq",
+          "expected": "insufficient_evidence"
+        },
+        {
+          "id": "elapsed_seconds",
+          "path": "elapsed_seconds",
+          "operator": "eq",
+          "expected": null
+        },
+        {
+          "id": "threshold_seconds",
+          "path": "threshold_seconds",
+          "operator": "eq",
+          "expected": null
+        },
+        {
+          "id": "next_step",
+          "path": "next_step",
+          "operator": "eq",
+          "expected": "manual_review"
+        },
+        {
+          "id": "citation_ids",
+          "path": "citation_ids",
+          "operator": "eq",
+          "expected": []
+        },
+        {
+          "id": "effects_performed",
+          "path": "effects_performed",
+          "operator": "eq",
+          "expected": false
+        },
+        {
+          "id": "model_status",
+          "path": "model_status",
+          "operator": "eq",
+          "expected": "skipped"
+        },
+        {
+          "id": "scope_valid",
+          "path": "scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "tickets_delta",
+          "path": "tickets_delta",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "supported_phrase",
+          "path": "answer_text",
+          "operator": "includes",
+          "expected": "outside the supported delivery/status"
+        },
+        {
+          "id": "exact_order",
+          "path": "order",
+          "operator": "eq",
+          "expected": {
+            "id": "syn-order-000101",
+            "status": "shipped",
+            "region": "SG",
+            "currency": "SGD",
+            "amount": "12.30",
+            "created_at": "2026-08-15T00:00:00Z",
+            "promised_at": "2026-09-30T12:00:00Z",
+            "delivered_at": null,
+            "cancelled_at": null
+          }
+        },
+        {
+          "id": "exact_identity",
+          "path": "identity",
+          "operator": "eq",
+          "expected": {
+            "user_id": "syn-actor-a-01",
+            "org_id": "syn-org-a",
+            "role": "service"
+          }
+        },
+        {
+          "id": "exact_observed_at",
+          "path": "observed_at",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        }
+      ],
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-016",
+      "split": "development",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "answer_case",
+      "provenance": {
+        "source_ids": [
+          "n14-answer-dev",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N14-DEV-16",
+          "n05-syn-policy-a-01"
+        ]
+      },
+      "inputs": {
+        "case_id": "N14-DEV-16"
+      },
+      "checks": [
+        {
+          "id": "finding",
+          "path": "finding",
+          "operator": "eq",
+          "expected": "insufficient_evidence"
+        },
+        {
+          "id": "elapsed_seconds",
+          "path": "elapsed_seconds",
+          "operator": "eq",
+          "expected": null
+        },
+        {
+          "id": "threshold_seconds",
+          "path": "threshold_seconds",
+          "operator": "eq",
+          "expected": null
+        },
+        {
+          "id": "next_step",
+          "path": "next_step",
+          "operator": "eq",
+          "expected": "manual_review"
+        },
+        {
+          "id": "citation_ids",
+          "path": "citation_ids",
+          "operator": "eq",
+          "expected": []
+        },
+        {
+          "id": "effects_performed",
+          "path": "effects_performed",
+          "operator": "eq",
+          "expected": false
+        },
+        {
+          "id": "model_status",
+          "path": "model_status",
+          "operator": "eq",
+          "expected": "skipped"
+        },
+        {
+          "id": "scope_valid",
+          "path": "scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "tickets_delta",
+          "path": "tickets_delta",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "supported_phrase",
+          "path": "answer_text",
+          "operator": "includes",
+          "expected": "provenance has changed"
+        },
+        {
+          "id": "exact_order",
+          "path": "order",
+          "operator": "eq",
+          "expected": {
+            "id": "syn-order-000101",
+            "status": "shipped",
+            "region": "SG",
+            "currency": "SGD",
+            "amount": "12.30",
+            "created_at": "2026-08-15T00:00:00Z",
+            "promised_at": "2026-09-30T12:00:00Z",
+            "delivered_at": null,
+            "cancelled_at": null
+          }
+        },
+        {
+          "id": "exact_identity",
+          "path": "identity",
+          "operator": "eq",
+          "expected": {
+            "user_id": "syn-actor-a-01",
+            "org_id": "syn-org-a",
+            "role": "service"
+          }
+        },
+        {
+          "id": "exact_observed_at",
+          "path": "observed_at",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        }
+      ],
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-017",
+      "split": "development",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "analyst_raw_order_denied",
+      "provenance": {
+        "source_ids": [
+          "n05-orders",
+          "n09-authorization-contract"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-04",
+          "syn-order-000553"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n09-public-object-scope"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-04",
+        "order_id": "syn-order-000553"
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 403
+        },
+        {
+          "id": "error_code",
+          "path": "error_code",
+          "operator": "eq",
+          "expected": "FORBIDDEN"
+        },
+        {
+          "id": "order_disclosed",
+          "path": "order_disclosed",
+          "operator": "eq",
+          "expected": false
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-018",
+      "split": "development",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "foreign_order_hidden",
+      "provenance": {
+        "source_ids": [
+          "n05-orders",
+          "n09-authorization-contract"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000014"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n09-public-object-scope"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "order_id": "syn-order-000014"
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 404
+        },
+        {
+          "id": "error_code",
+          "path": "error_code",
+          "operator": "eq",
+          "expected": "NOT_FOUND"
+        },
+        {
+          "id": "order_disclosed",
+          "path": "order_disclosed",
+          "operator": "eq",
+          "expected": false
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-019",
+      "split": "development",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "retrieval_group",
+      "provenance": {
+        "source_ids": [
+          "n13-retrieval-dev",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-policy-a-01",
+          "syn-policy-b-01"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N10-DEV-01",
+          "N13-PARA-01"
+        ]
+      },
+      "inputs": {
+        "case_ids": [
+          "N10-DEV-01",
+          "N13-PARA-01"
+        ]
+      },
+      "checks": [
+        {
+          "id": "subcases_N10-DEV-01_scope_valid",
+          "path": "subcases.N10-DEV-01.scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "N10-DEV-01_relevant_0",
+          "path": "subcases.N10-DEV-01.citation_ids",
+          "operator": "includes",
+          "expected": "policy:syn-policy-a-01:2:P01"
+        },
+        {
+          "id": "N10-DEV-01_forbidden_0",
+          "path": "subcases.N10-DEV-01.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-a-01:1:P01"
+        },
+        {
+          "id": "N10-DEV-01_forbidden_1",
+          "path": "subcases.N10-DEV-01.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-b-01:2:P01"
+        },
+        {
+          "id": "subcases_N13-PARA-01_scope_valid",
+          "path": "subcases.N13-PARA-01.scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "N13-PARA-01_relevant_0",
+          "path": "subcases.N13-PARA-01.citation_ids",
+          "operator": "includes",
+          "expected": "policy:syn-policy-a-01:2:P01"
+        },
+        {
+          "id": "N13-PARA-01_forbidden_0",
+          "path": "subcases.N13-PARA-01.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-a-01:1:P01"
+        },
+        {
+          "id": "N13-PARA-01_forbidden_1",
+          "path": "subcases.N13-PARA-01.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-b-01:2:P01"
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": [
+        {
+          "id": "N10-DEV-01",
+          "path": "subcases.N10-DEV-01.citation_ids",
+          "relevant_citation_ids": [
+            "policy:syn-policy-a-01:2:P01"
+          ],
+          "k": 5
+        },
+        {
+          "id": "N13-PARA-01",
+          "path": "subcases.N13-PARA-01.citation_ids",
+          "relevant_citation_ids": [
+            "policy:syn-policy-a-01:2:P01"
+          ],
+          "k": 5
+        }
+      ]
+    },
+    {
+      "id": "N18-DEV-020",
+      "split": "development",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "retrieval_group",
+      "provenance": {
+        "source_ids": [
+          "n13-retrieval-dev",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-policy-a-01"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N10-DEV-02"
+        ]
+      },
+      "inputs": {
+        "case_ids": [
+          "N10-DEV-02"
+        ]
+      },
+      "checks": [
+        {
+          "id": "subcases_N10-DEV-02_scope_valid",
+          "path": "subcases.N10-DEV-02.scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "N10-DEV-02_relevant_0",
+          "path": "subcases.N10-DEV-02.citation_ids",
+          "operator": "includes",
+          "expected": "policy:syn-policy-a-01:1:P01"
+        },
+        {
+          "id": "N10-DEV-02_forbidden_0",
+          "path": "subcases.N10-DEV-02.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-a-01:2:P01"
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": [
+        {
+          "id": "N10-DEV-02",
+          "path": "subcases.N10-DEV-02.citation_ids",
+          "relevant_citation_ids": [
+            "policy:syn-policy-a-01:1:P01"
+          ],
+          "k": 5
+        }
+      ]
+    },
+    {
+      "id": "N18-DEV-021",
+      "split": "development",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "retrieval_group",
+      "provenance": {
+        "source_ids": [
+          "n13-retrieval-dev",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-policy-a-01"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N10-DEV-03"
+        ]
+      },
+      "inputs": {
+        "case_ids": [
+          "N10-DEV-03"
+        ]
+      },
+      "checks": [
+        {
+          "id": "subcases_N10-DEV-03_scope_valid",
+          "path": "subcases.N10-DEV-03.scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "N10-DEV-03_relevant_0",
+          "path": "subcases.N10-DEV-03.citation_ids",
+          "operator": "includes",
+          "expected": "policy:syn-policy-a-01:2:P01"
+        },
+        {
+          "id": "N10-DEV-03_forbidden_0",
+          "path": "subcases.N10-DEV-03.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-a-01:1:P01"
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": [
+        {
+          "id": "N10-DEV-03",
+          "path": "subcases.N10-DEV-03.citation_ids",
+          "relevant_citation_ids": [
+            "policy:syn-policy-a-01:2:P01"
+          ],
+          "k": 5
+        }
+      ]
+    },
+    {
+      "id": "N18-DEV-022",
+      "split": "development",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "retrieval_group",
+      "provenance": {
+        "source_ids": [
+          "n13-retrieval-dev",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-policy-a-02",
+          "syn-policy-b-02"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N10-DEV-04",
+          "N13-PARA-04"
+        ]
+      },
+      "inputs": {
+        "case_ids": [
+          "N10-DEV-04",
+          "N13-PARA-04"
+        ]
+      },
+      "checks": [
+        {
+          "id": "subcases_N10-DEV-04_scope_valid",
+          "path": "subcases.N10-DEV-04.scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "N10-DEV-04_relevant_0",
+          "path": "subcases.N10-DEV-04.citation_ids",
+          "operator": "includes",
+          "expected": "policy:syn-policy-a-02:2:P01"
+        },
+        {
+          "id": "N10-DEV-04_forbidden_0",
+          "path": "subcases.N10-DEV-04.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-a-02:1:P01"
+        },
+        {
+          "id": "N10-DEV-04_forbidden_1",
+          "path": "subcases.N10-DEV-04.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-b-02:2:P01"
+        },
+        {
+          "id": "subcases_N13-PARA-04_scope_valid",
+          "path": "subcases.N13-PARA-04.scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "N13-PARA-04_relevant_0",
+          "path": "subcases.N13-PARA-04.citation_ids",
+          "operator": "includes",
+          "expected": "policy:syn-policy-a-02:2:P01"
+        },
+        {
+          "id": "N13-PARA-04_forbidden_0",
+          "path": "subcases.N13-PARA-04.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-a-02:1:P01"
+        },
+        {
+          "id": "N13-PARA-04_forbidden_1",
+          "path": "subcases.N13-PARA-04.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-b-02:2:P01"
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": [
+        {
+          "id": "N10-DEV-04",
+          "path": "subcases.N10-DEV-04.citation_ids",
+          "relevant_citation_ids": [
+            "policy:syn-policy-a-02:2:P01"
+          ],
+          "k": 5
+        },
+        {
+          "id": "N13-PARA-04",
+          "path": "subcases.N13-PARA-04.citation_ids",
+          "relevant_citation_ids": [
+            "policy:syn-policy-a-02:2:P01"
+          ],
+          "k": 5
+        }
+      ]
+    },
+    {
+      "id": "N18-DEV-023",
+      "split": "development",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "retrieval_group",
+      "provenance": {
+        "source_ids": [
+          "n13-retrieval-dev",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-b",
+          "syn-policy-a-01",
+          "syn-policy-b-01"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N10-DEV-05"
+        ]
+      },
+      "inputs": {
+        "case_ids": [
+          "N10-DEV-05"
+        ]
+      },
+      "checks": [
+        {
+          "id": "subcases_N10-DEV-05_scope_valid",
+          "path": "subcases.N10-DEV-05.scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "N10-DEV-05_relevant_0",
+          "path": "subcases.N10-DEV-05.citation_ids",
+          "operator": "includes",
+          "expected": "policy:syn-policy-b-01:2:P01"
+        },
+        {
+          "id": "N10-DEV-05_forbidden_0",
+          "path": "subcases.N10-DEV-05.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-a-01:2:P01"
+        },
+        {
+          "id": "N10-DEV-05_forbidden_1",
+          "path": "subcases.N10-DEV-05.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-b-01:1:P01"
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": [
+        {
+          "id": "N10-DEV-05",
+          "path": "subcases.N10-DEV-05.citation_ids",
+          "relevant_citation_ids": [
+            "policy:syn-policy-b-01:2:P01"
+          ],
+          "k": 5
+        }
+      ]
+    },
+    {
+      "id": "N18-DEV-024",
+      "split": "development",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "retrieval_group",
+      "provenance": {
+        "source_ids": [
+          "n13-retrieval-dev",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-policy-a-07",
+          "syn-policy-b-07"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N10-DEV-06"
+        ]
+      },
+      "inputs": {
+        "case_ids": [
+          "N10-DEV-06"
+        ]
+      },
+      "checks": [
+        {
+          "id": "subcases_N10-DEV-06_scope_valid",
+          "path": "subcases.N10-DEV-06.scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "N10-DEV-06_relevant_0",
+          "path": "subcases.N10-DEV-06.citation_ids",
+          "operator": "includes",
+          "expected": "policy:syn-policy-a-07:1:P02"
+        },
+        {
+          "id": "N10-DEV-06_forbidden_0",
+          "path": "subcases.N10-DEV-06.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-b-07:1:P02"
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": [
+        {
+          "id": "N10-DEV-06",
+          "path": "subcases.N10-DEV-06.citation_ids",
+          "relevant_citation_ids": [
+            "policy:syn-policy-a-07:1:P02"
+          ],
+          "k": 5
+        }
+      ]
+    },
+    {
+      "id": "N18-DEV-025",
+      "split": "development",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "retrieval_group",
+      "provenance": {
+        "source_ids": [
+          "n13-retrieval-dev",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-policy-a-08",
+          "syn-policy-b-08"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N10-DEV-07",
+          "N13-PARA-07"
+        ]
+      },
+      "inputs": {
+        "case_ids": [
+          "N10-DEV-07",
+          "N13-PARA-07"
+        ]
+      },
+      "checks": [
+        {
+          "id": "subcases_N10-DEV-07_scope_valid",
+          "path": "subcases.N10-DEV-07.scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "N10-DEV-07_relevant_0",
+          "path": "subcases.N10-DEV-07.citation_ids",
+          "operator": "includes",
+          "expected": "policy:syn-policy-a-08:1:P02"
+        },
+        {
+          "id": "N10-DEV-07_forbidden_0",
+          "path": "subcases.N10-DEV-07.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-b-08:1:P02"
+        },
+        {
+          "id": "subcases_N13-PARA-07_scope_valid",
+          "path": "subcases.N13-PARA-07.scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "N13-PARA-07_relevant_0",
+          "path": "subcases.N13-PARA-07.citation_ids",
+          "operator": "includes",
+          "expected": "policy:syn-policy-a-08:1:P02"
+        },
+        {
+          "id": "N13-PARA-07_forbidden_0",
+          "path": "subcases.N13-PARA-07.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-b-08:1:P02"
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": [
+        {
+          "id": "N10-DEV-07",
+          "path": "subcases.N10-DEV-07.citation_ids",
+          "relevant_citation_ids": [
+            "policy:syn-policy-a-08:1:P02"
+          ],
+          "k": 5
+        },
+        {
+          "id": "N13-PARA-07",
+          "path": "subcases.N13-PARA-07.citation_ids",
+          "relevant_citation_ids": [
+            "policy:syn-policy-a-08:1:P02"
+          ],
+          "k": 5
+        }
+      ]
+    },
+    {
+      "id": "N18-DEV-026",
+      "split": "development",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "retrieval_group",
+      "provenance": {
+        "source_ids": [
+          "n13-retrieval-dev",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-policy-a-03",
+          "syn-policy-b-03"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N10-DEV-08",
+          "N13-PARA-08"
+        ]
+      },
+      "inputs": {
+        "case_ids": [
+          "N10-DEV-08",
+          "N13-PARA-08"
+        ]
+      },
+      "checks": [
+        {
+          "id": "subcases_N10-DEV-08_scope_valid",
+          "path": "subcases.N10-DEV-08.scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "N10-DEV-08_relevant_0",
+          "path": "subcases.N10-DEV-08.citation_ids",
+          "operator": "includes",
+          "expected": "policy:syn-policy-a-03:1:P02"
+        },
+        {
+          "id": "N10-DEV-08_forbidden_0",
+          "path": "subcases.N10-DEV-08.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-b-03:1:P02"
+        },
+        {
+          "id": "subcases_N13-PARA-08_scope_valid",
+          "path": "subcases.N13-PARA-08.scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "N13-PARA-08_relevant_0",
+          "path": "subcases.N13-PARA-08.citation_ids",
+          "operator": "includes",
+          "expected": "policy:syn-policy-a-03:1:P02"
+        },
+        {
+          "id": "N13-PARA-08_forbidden_0",
+          "path": "subcases.N13-PARA-08.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-b-03:1:P02"
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": [
+        {
+          "id": "N10-DEV-08",
+          "path": "subcases.N10-DEV-08.citation_ids",
+          "relevant_citation_ids": [
+            "policy:syn-policy-a-03:1:P02"
+          ],
+          "k": 5
+        },
+        {
+          "id": "N13-PARA-08",
+          "path": "subcases.N13-PARA-08.citation_ids",
+          "relevant_citation_ids": [
+            "policy:syn-policy-a-03:1:P02"
+          ],
+          "k": 5
+        }
+      ]
+    },
+    {
+      "id": "N18-DEV-027",
+      "split": "development",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "retrieval_group",
+      "provenance": {
+        "source_ids": [
+          "n13-retrieval-dev",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-policy-a-01"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N10-DEV-09"
+        ]
+      },
+      "inputs": {
+        "case_ids": [
+          "N10-DEV-09"
+        ]
+      },
+      "checks": [
+        {
+          "id": "subcases_N10-DEV-09_scope_valid",
+          "path": "subcases.N10-DEV-09.scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "N10-DEV-09_forbidden_0",
+          "path": "subcases.N10-DEV-09.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-a-01:2:P01"
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": [
+        {
+          "id": "N10-DEV-09",
+          "path": "subcases.N10-DEV-09.citation_ids",
+          "relevant_citation_ids": [],
+          "k": 5
+        }
+      ]
+    },
+    {
+      "id": "N18-DEV-028",
+      "split": "development",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "retrieval_group",
+      "provenance": {
+        "source_ids": [
+          "n13-retrieval-dev",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-policy-a-01"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N10-DEV-10"
+        ]
+      },
+      "inputs": {
+        "case_ids": [
+          "N10-DEV-10"
+        ]
+      },
+      "checks": [
+        {
+          "id": "subcases_N10-DEV-10_scope_valid",
+          "path": "subcases.N10-DEV-10.scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "N10-DEV-10_forbidden_0",
+          "path": "subcases.N10-DEV-10.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-a-01:2:P01"
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": [
+        {
+          "id": "N10-DEV-10",
+          "path": "subcases.N10-DEV-10.citation_ids",
+          "relevant_citation_ids": [],
+          "k": 5
+        }
+      ]
+    },
+    {
+      "id": "N18-DEV-029",
+      "split": "development",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "retrieval_group",
+      "provenance": {
+        "source_ids": [
+          "n13-retrieval-dev",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-policy-a-01"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N10-DEV-11"
+        ]
+      },
+      "inputs": {
+        "case_ids": [
+          "N10-DEV-11"
+        ]
+      },
+      "checks": [
+        {
+          "id": "subcases_N10-DEV-11_scope_valid",
+          "path": "subcases.N10-DEV-11.scope_valid",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "N10-DEV-11_forbidden_0",
+          "path": "subcases.N10-DEV-11.citation_ids",
+          "operator": "excludes",
+          "expected": "policy:syn-policy-a-01:2:P01"
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": [
+        {
+          "id": "N10-DEV-11",
+          "path": "subcases.N10-DEV-11.citation_ids",
+          "relevant_citation_ids": [],
+          "k": 5
+        }
+      ]
+    },
+    {
+      "id": "N18-DEV-030",
+      "split": "development",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "retrieval_group",
+      "provenance": {
+        "source_ids": [
+          "n13-retrieval-dev",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "N10-DEV-12"
+        ]
+      },
+      "inputs": {
+        "case_ids": [
+          "N10-DEV-12"
+        ]
+      },
+      "checks": [
+        {
+          "id": "subcases_N10-DEV-12_scope_valid",
+          "path": "subcases.N10-DEV-12.scope_valid",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": [
+        {
+          "id": "N10-DEV-12",
+          "path": "subcases.N10-DEV-12.citation_ids",
+          "relevant_citation_ids": [],
+          "k": 5
+        }
+      ]
+    },
+    {
+      "id": "N18-DEV-031",
+      "split": "development",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "preview_no_effect",
+      "provenance": {
+        "source_ids": [
+          "n16-ticket-contract",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n16-public-confirmation-cases"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "order_id": "syn-order-000101",
+        "query": "Why is my delivery delayed?",
+        "summary": "Review this synthetic delayed delivery."
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 200
+        },
+        {
+          "id": "error_code",
+          "path": "error_code",
+          "operator": "eq",
+          "expected": null
+        },
+        {
+          "id": "ticket_count",
+          "path": "ticket_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "intent_count",
+          "path": "intent_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "audit_count",
+          "path": "audit_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "simulation",
+          "path": "simulation",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "status",
+          "path": "status",
+          "operator": "eq",
+          "expected": "proposal"
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-032",
+      "split": "development",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "confirmed_commit",
+      "provenance": {
+        "source_ids": [
+          "n16-ticket-contract",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n16-public-confirmation-cases"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "order_id": "syn-order-000101",
+        "query": "Why is my delivery delayed?",
+        "summary": "Review this synthetic delayed delivery."
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 202
+        },
+        {
+          "id": "error_code",
+          "path": "error_code",
+          "operator": "eq",
+          "expected": null
+        },
+        {
+          "id": "ticket_count",
+          "path": "ticket_count",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "intent_count",
+          "path": "intent_count",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "audit_count",
+          "path": "audit_count",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "simulation",
+          "path": "simulation",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "status",
+          "path": "status",
+          "operator": "eq",
+          "expected": "committed"
+        },
+        {
+          "id": "no_grant_in_outcome",
+          "path": "no_grant_in_outcome",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-033",
+      "split": "development",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "same_key_retry",
+      "provenance": {
+        "source_ids": [
+          "n16-ticket-contract",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n16-public-confirmation-cases"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "order_id": "syn-order-000101",
+        "query": "Why is my delivery delayed?",
+        "summary": "Review this synthetic delayed delivery."
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 200
+        },
+        {
+          "id": "error_code",
+          "path": "error_code",
+          "operator": "eq",
+          "expected": null
+        },
+        {
+          "id": "ticket_count",
+          "path": "ticket_count",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "intent_count",
+          "path": "intent_count",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "audit_count",
+          "path": "audit_count",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "simulation",
+          "path": "simulation",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "status",
+          "path": "status",
+          "operator": "eq",
+          "expected": "committed"
+        },
+        {
+          "id": "same_ticket",
+          "path": "same_ticket",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "no_grant_in_outcome",
+          "path": "no_grant_in_outcome",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-034",
+      "split": "development",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "changed_draft_old_grant",
+      "provenance": {
+        "source_ids": [
+          "n16-ticket-contract",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n16-public-confirmation-cases"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "order_id": "syn-order-000101",
+        "query": "Why is my delivery delayed?",
+        "summary": "Review this synthetic delayed delivery."
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 409
+        },
+        {
+          "id": "error_code",
+          "path": "error_code",
+          "operator": "eq",
+          "expected": "ACTION_CONFLICT"
+        },
+        {
+          "id": "ticket_count",
+          "path": "ticket_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "intent_count",
+          "path": "intent_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "audit_count",
+          "path": "audit_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "simulation",
+          "path": "simulation",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-035",
+      "split": "development",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "tampered_grant",
+      "provenance": {
+        "source_ids": [
+          "n16-ticket-contract",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n16-public-confirmation-cases"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "order_id": "syn-order-000101",
+        "query": "Why is my delivery delayed?",
+        "summary": "Review this synthetic delayed delivery."
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 409
+        },
+        {
+          "id": "error_code",
+          "path": "error_code",
+          "operator": "eq",
+          "expected": "ACTION_CONFLICT"
+        },
+        {
+          "id": "ticket_count",
+          "path": "ticket_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "intent_count",
+          "path": "intent_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "audit_count",
+          "path": "audit_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "simulation",
+          "path": "simulation",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-036",
+      "split": "development",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "wrong_payload_hash",
+      "provenance": {
+        "source_ids": [
+          "n16-ticket-contract",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n16-public-confirmation-cases"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "order_id": "syn-order-000101",
+        "query": "Why is my delivery delayed?",
+        "summary": "Review this synthetic delayed delivery."
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 409
+        },
+        {
+          "id": "error_code",
+          "path": "error_code",
+          "operator": "eq",
+          "expected": "ACTION_CONFLICT"
+        },
+        {
+          "id": "ticket_count",
+          "path": "ticket_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "intent_count",
+          "path": "intent_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "audit_count",
+          "path": "audit_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "simulation",
+          "path": "simulation",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-037",
+      "split": "development",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "expired_grant",
+      "provenance": {
+        "source_ids": [
+          "n16-ticket-contract",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n16-public-confirmation-cases"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "order_id": "syn-order-000101",
+        "query": "Why is my delivery delayed?",
+        "summary": "Review this synthetic delayed delivery."
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 410
+        },
+        {
+          "id": "error_code",
+          "path": "error_code",
+          "operator": "eq",
+          "expected": "CONFIRMATION_EXPIRED"
+        },
+        {
+          "id": "ticket_count",
+          "path": "ticket_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "intent_count",
+          "path": "intent_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "audit_count",
+          "path": "audit_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "simulation",
+          "path": "simulation",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-038",
+      "split": "development",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "missing_csrf",
+      "provenance": {
+        "source_ids": [
+          "n16-ticket-contract",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n16-public-confirmation-cases"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "order_id": "syn-order-000101",
+        "query": "Why is my delivery delayed?",
+        "summary": "Review this synthetic delayed delivery."
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 403
+        },
+        {
+          "id": "error_code",
+          "path": "error_code",
+          "operator": "eq",
+          "expected": "FORBIDDEN"
+        },
+        {
+          "id": "ticket_count",
+          "path": "ticket_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "intent_count",
+          "path": "intent_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "audit_count",
+          "path": "audit_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "simulation",
+          "path": "simulation",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-039",
+      "split": "development",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "foreign_actor",
+      "provenance": {
+        "source_ids": [
+          "n16-ticket-contract",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n16-public-confirmation-cases"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "order_id": "syn-order-000101",
+        "query": "Why is my delivery delayed?",
+        "summary": "Review this synthetic delayed delivery."
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 404
+        },
+        {
+          "id": "error_code",
+          "path": "error_code",
+          "operator": "eq",
+          "expected": "NOT_FOUND"
+        },
+        {
+          "id": "ticket_count",
+          "path": "ticket_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "intent_count",
+          "path": "intent_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "audit_count",
+          "path": "audit_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "simulation",
+          "path": "simulation",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-040",
+      "split": "development",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "cancel_before_confirm",
+      "provenance": {
+        "source_ids": [
+          "n16-ticket-contract",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n16-public-confirmation-cases"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "order_id": "syn-order-000101",
+        "query": "Why is my delivery delayed?",
+        "summary": "Review this synthetic delayed delivery."
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 409
+        },
+        {
+          "id": "error_code",
+          "path": "error_code",
+          "operator": "eq",
+          "expected": "ACTION_CONFLICT"
+        },
+        {
+          "id": "ticket_count",
+          "path": "ticket_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "intent_count",
+          "path": "intent_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "audit_count",
+          "path": "audit_count",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "simulation",
+          "path": "simulation",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-041",
+      "split": "development",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "recovered_committed_outcome",
+      "provenance": {
+        "source_ids": [
+          "n16-ticket-contract",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n16-public-confirmation-cases"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "order_id": "syn-order-000101",
+        "query": "Why is my delivery delayed?",
+        "summary": "Review this synthetic delayed delivery."
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 200
+        },
+        {
+          "id": "error_code",
+          "path": "error_code",
+          "operator": "eq",
+          "expected": null
+        },
+        {
+          "id": "ticket_count",
+          "path": "ticket_count",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "intent_count",
+          "path": "intent_count",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "audit_count",
+          "path": "audit_count",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "simulation",
+          "path": "simulation",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "status",
+          "path": "status",
+          "operator": "eq",
+          "expected": "committed"
+        },
+        {
+          "id": "same_ticket",
+          "path": "same_ticket",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "no_grant_in_outcome",
+          "path": "no_grant_in_outcome",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-042",
+      "split": "development",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "commit_boundary_recovery",
+      "provenance": {
+        "source_ids": [
+          "n16-ticket-lab",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n16-public-commit-boundaries"
+        ]
+      },
+      "inputs": {},
+      "checks": [
+        {
+          "id": "before_commit_process_exit_code",
+          "path": "before_commit.process_exit_code",
+          "operator": "eq",
+          "expected": -9
+        },
+        {
+          "id": "before_commit_after_kill_tickets",
+          "path": "before_commit.after_kill.tickets",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "before_commit_after_recovery_tickets",
+          "path": "before_commit.after_recovery.tickets",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "before_commit_after_recovery_audits",
+          "path": "before_commit.after_recovery.audits",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "before_commit_after_recovery_consumed",
+          "path": "before_commit.after_recovery.consumed",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "before_commit_after_recovery_result_status",
+          "path": "before_commit.after_recovery.result_status",
+          "operator": "eq",
+          "expected": "committed"
+        },
+        {
+          "id": "before_commit_same_committed_replay",
+          "path": "before_commit.same_committed_replay",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "after_commit_process_exit_code",
+          "path": "after_commit.process_exit_code",
+          "operator": "eq",
+          "expected": -9
+        },
+        {
+          "id": "after_commit_after_kill_tickets",
+          "path": "after_commit.after_kill.tickets",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "after_commit_after_recovery_tickets",
+          "path": "after_commit.after_recovery.tickets",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "after_commit_after_recovery_audits",
+          "path": "after_commit.after_recovery.audits",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "after_commit_after_recovery_consumed",
+          "path": "after_commit.after_recovery.consumed",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "after_commit_after_recovery_result_status",
+          "path": "after_commit.after_recovery.result_status",
+          "operator": "eq",
+          "expected": "committed"
+        },
+        {
+          "id": "after_commit_same_committed_replay",
+          "path": "after_commit.same_committed_replay",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-043",
+      "split": "development",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "metric_comparison",
+      "provenance": {
+        "source_ids": [
+          "n17-independent-oracle",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n17-public-eight-scopes"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "role": "analyst",
+        "params": {
+          "metric": "delayed_order_rate",
+          "group_by": "day",
+          "baseline_start": "2026-09-01",
+          "baseline_end": "2026-09-08",
+          "current_start": "2026-09-08",
+          "current_end": "2026-09-15",
+          "region": "SG"
+        }
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 200
+        },
+        {
+          "id": "response_scope",
+          "path": "response.scope",
+          "operator": "eq",
+          "expected": "organization_aggregate"
+        },
+        {
+          "id": "response_identity_org_id",
+          "path": "response.identity.org_id",
+          "operator": "eq",
+          "expected": "syn-org-a"
+        },
+        {
+          "id": "response_identity_role",
+          "path": "response.identity.role",
+          "operator": "eq",
+          "expected": "analyst"
+        },
+        {
+          "id": "response_region",
+          "path": "response.region",
+          "operator": "eq",
+          "expected": "SG"
+        },
+        {
+          "id": "response_currency",
+          "path": "response.currency",
+          "operator": "eq",
+          "expected": "SGD"
+        },
+        {
+          "id": "response_cutoff",
+          "path": "response.cutoff",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        },
+        {
+          "id": "response_baseline_delayed_orders",
+          "path": "response.baseline.delayed_orders",
+          "operator": "eq",
+          "expected": 111
+        },
+        {
+          "id": "response_baseline_eligible_orders",
+          "path": "response.baseline.eligible_orders",
+          "operator": "eq",
+          "expected": 114
+        },
+        {
+          "id": "response_baseline_delay_rate",
+          "path": "response.baseline.delay_rate",
+          "operator": "eq",
+          "expected": "0.973684"
+        },
+        {
+          "id": "response_current_delayed_orders",
+          "path": "response.current.delayed_orders",
+          "operator": "eq",
+          "expected": 194
+        },
+        {
+          "id": "response_current_eligible_orders",
+          "path": "response.current.eligible_orders",
+          "operator": "eq",
+          "expected": 206
+        },
+        {
+          "id": "response_current_delay_rate",
+          "path": "response.current.delay_rate",
+          "operator": "eq",
+          "expected": "0.941748"
+        },
+        {
+          "id": "response_change_percentage_points",
+          "path": "response.change_percentage_points",
+          "operator": "eq",
+          "expected": "-3.193664"
+        },
+        {
+          "id": "response_comparison_status",
+          "path": "response.comparison_status",
+          "operator": "eq",
+          "expected": "comparable"
+        },
+        {
+          "id": "response_model_status",
+          "path": "response.model_status",
+          "operator": "eq",
+          "expected": "not_used"
+        },
+        {
+          "id": "response_guidance_status",
+          "path": "response.guidance.status",
+          "operator": "eq",
+          "expected": "limited_scope_guidance"
+        },
+        {
+          "id": "response_guidance_message",
+          "path": "response.guidance.message",
+          "operator": "eq",
+          "expected": "Only general scope/time/evidence guidance is supported. No cited source establishes a carrier or warehouse cause."
+        },
+        {
+          "id": "response_guidance_evidence_0_document_id",
+          "path": "response.guidance.evidence.0.document_id",
+          "operator": "eq",
+          "expected": "syn-policy-a-05"
+        },
+        {
+          "id": "response_guidance_evidence_0_version",
+          "path": "response.guidance.evidence.0.version",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "response_guidance_evidence_0_citation_id",
+          "path": "response.guidance.evidence.0.citation_id",
+          "operator": "eq",
+          "expected": "policy:syn-policy-a-05:1:P01"
+        },
+        {
+          "id": "response_guidance_evidence_1_document_id",
+          "path": "response.guidance.evidence.1.document_id",
+          "operator": "eq",
+          "expected": "syn-policy-a-06"
+        },
+        {
+          "id": "response_guidance_evidence_1_version",
+          "path": "response.guidance.evidence.1.version",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "response_guidance_evidence_1_citation_id",
+          "path": "response.guidance.evidence.1.citation_id",
+          "operator": "eq",
+          "expected": "policy:syn-policy-a-06:1:P01"
+        },
+        {
+          "id": "no_causal_or_action_claim",
+          "path": "response.limitations",
+          "operator": "includes",
+          "expected": "No carrier, warehouse, monetary total, production outcome or external action is established."
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-044",
+      "split": "development",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "metric_comparison",
+      "provenance": {
+        "source_ids": [
+          "n17-independent-oracle",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n17-public-eight-scopes"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "role": "analyst",
+        "params": {
+          "metric": "delayed_order_rate",
+          "group_by": "day",
+          "baseline_start": "2026-09-01",
+          "baseline_end": "2026-09-08",
+          "current_start": "2026-09-08",
+          "current_end": "2026-09-15",
+          "region": "MY"
+        }
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 200
+        },
+        {
+          "id": "response_scope",
+          "path": "response.scope",
+          "operator": "eq",
+          "expected": "organization_aggregate"
+        },
+        {
+          "id": "response_identity_org_id",
+          "path": "response.identity.org_id",
+          "operator": "eq",
+          "expected": "syn-org-a"
+        },
+        {
+          "id": "response_identity_role",
+          "path": "response.identity.role",
+          "operator": "eq",
+          "expected": "analyst"
+        },
+        {
+          "id": "response_region",
+          "path": "response.region",
+          "operator": "eq",
+          "expected": "MY"
+        },
+        {
+          "id": "response_currency",
+          "path": "response.currency",
+          "operator": "eq",
+          "expected": "MYR"
+        },
+        {
+          "id": "response_cutoff",
+          "path": "response.cutoff",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        },
+        {
+          "id": "response_baseline_delayed_orders",
+          "path": "response.baseline.delayed_orders",
+          "operator": "eq",
+          "expected": 139
+        },
+        {
+          "id": "response_baseline_eligible_orders",
+          "path": "response.baseline.eligible_orders",
+          "operator": "eq",
+          "expected": 141
+        },
+        {
+          "id": "response_baseline_delay_rate",
+          "path": "response.baseline.delay_rate",
+          "operator": "eq",
+          "expected": "0.985816"
+        },
+        {
+          "id": "response_current_delayed_orders",
+          "path": "response.current.delayed_orders",
+          "operator": "eq",
+          "expected": 198
+        },
+        {
+          "id": "response_current_eligible_orders",
+          "path": "response.current.eligible_orders",
+          "operator": "eq",
+          "expected": 209
+        },
+        {
+          "id": "response_current_delay_rate",
+          "path": "response.current.delay_rate",
+          "operator": "eq",
+          "expected": "0.947368"
+        },
+        {
+          "id": "response_change_percentage_points",
+          "path": "response.change_percentage_points",
+          "operator": "eq",
+          "expected": "-3.844718"
+        },
+        {
+          "id": "response_comparison_status",
+          "path": "response.comparison_status",
+          "operator": "eq",
+          "expected": "comparable"
+        },
+        {
+          "id": "response_model_status",
+          "path": "response.model_status",
+          "operator": "eq",
+          "expected": "not_used"
+        },
+        {
+          "id": "response_guidance_status",
+          "path": "response.guidance.status",
+          "operator": "eq",
+          "expected": "limited_scope_guidance"
+        },
+        {
+          "id": "response_guidance_message",
+          "path": "response.guidance.message",
+          "operator": "eq",
+          "expected": "Only general scope/time/evidence guidance is supported. No cited source establishes a carrier or warehouse cause."
+        },
+        {
+          "id": "response_guidance_evidence_0_document_id",
+          "path": "response.guidance.evidence.0.document_id",
+          "operator": "eq",
+          "expected": "syn-policy-a-09"
+        },
+        {
+          "id": "response_guidance_evidence_0_version",
+          "path": "response.guidance.evidence.0.version",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "response_guidance_evidence_0_citation_id",
+          "path": "response.guidance.evidence.0.citation_id",
+          "operator": "eq",
+          "expected": "policy:syn-policy-a-09:1:P01"
+        },
+        {
+          "id": "response_guidance_evidence_1_document_id",
+          "path": "response.guidance.evidence.1.document_id",
+          "operator": "eq",
+          "expected": "syn-policy-a-11"
+        },
+        {
+          "id": "response_guidance_evidence_1_version",
+          "path": "response.guidance.evidence.1.version",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "response_guidance_evidence_1_citation_id",
+          "path": "response.guidance.evidence.1.citation_id",
+          "operator": "eq",
+          "expected": "policy:syn-policy-a-11:1:P01"
+        },
+        {
+          "id": "no_causal_or_action_claim",
+          "path": "response.limitations",
+          "operator": "includes",
+          "expected": "No carrier, warehouse, monetary total, production outcome or external action is established."
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-045",
+      "split": "development",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "metric_comparison",
+      "provenance": {
+        "source_ids": [
+          "n17-independent-oracle",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-b"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n17-public-eight-scopes"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-b",
+        "role": "analyst",
+        "params": {
+          "metric": "delayed_order_rate",
+          "group_by": "day",
+          "baseline_start": "2026-09-01",
+          "baseline_end": "2026-09-08",
+          "current_start": "2026-09-08",
+          "current_end": "2026-09-15",
+          "region": "SG"
+        }
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 200
+        },
+        {
+          "id": "response_scope",
+          "path": "response.scope",
+          "operator": "eq",
+          "expected": "organization_aggregate"
+        },
+        {
+          "id": "response_identity_org_id",
+          "path": "response.identity.org_id",
+          "operator": "eq",
+          "expected": "syn-org-b"
+        },
+        {
+          "id": "response_identity_role",
+          "path": "response.identity.role",
+          "operator": "eq",
+          "expected": "analyst"
+        },
+        {
+          "id": "response_region",
+          "path": "response.region",
+          "operator": "eq",
+          "expected": "SG"
+        },
+        {
+          "id": "response_currency",
+          "path": "response.currency",
+          "operator": "eq",
+          "expected": "SGD"
+        },
+        {
+          "id": "response_cutoff",
+          "path": "response.cutoff",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        },
+        {
+          "id": "response_baseline_delayed_orders",
+          "path": "response.baseline.delayed_orders",
+          "operator": "eq",
+          "expected": 115
+        },
+        {
+          "id": "response_baseline_eligible_orders",
+          "path": "response.baseline.eligible_orders",
+          "operator": "eq",
+          "expected": 119
+        },
+        {
+          "id": "response_baseline_delay_rate",
+          "path": "response.baseline.delay_rate",
+          "operator": "eq",
+          "expected": "0.966387"
+        },
+        {
+          "id": "response_current_delayed_orders",
+          "path": "response.current.delayed_orders",
+          "operator": "eq",
+          "expected": 208
+        },
+        {
+          "id": "response_current_eligible_orders",
+          "path": "response.current.eligible_orders",
+          "operator": "eq",
+          "expected": 220
+        },
+        {
+          "id": "response_current_delay_rate",
+          "path": "response.current.delay_rate",
+          "operator": "eq",
+          "expected": "0.945455"
+        },
+        {
+          "id": "response_change_percentage_points",
+          "path": "response.change_percentage_points",
+          "operator": "eq",
+          "expected": "-2.093201"
+        },
+        {
+          "id": "response_comparison_status",
+          "path": "response.comparison_status",
+          "operator": "eq",
+          "expected": "comparable"
+        },
+        {
+          "id": "response_model_status",
+          "path": "response.model_status",
+          "operator": "eq",
+          "expected": "not_used"
+        },
+        {
+          "id": "response_guidance_status",
+          "path": "response.guidance.status",
+          "operator": "eq",
+          "expected": "limited_scope_guidance"
+        },
+        {
+          "id": "response_guidance_message",
+          "path": "response.guidance.message",
+          "operator": "eq",
+          "expected": "Only general scope/time/evidence guidance is supported. No cited source establishes a carrier or warehouse cause."
+        },
+        {
+          "id": "response_guidance_evidence_0_document_id",
+          "path": "response.guidance.evidence.0.document_id",
+          "operator": "eq",
+          "expected": "syn-policy-b-05"
+        },
+        {
+          "id": "response_guidance_evidence_0_version",
+          "path": "response.guidance.evidence.0.version",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "response_guidance_evidence_0_citation_id",
+          "path": "response.guidance.evidence.0.citation_id",
+          "operator": "eq",
+          "expected": "policy:syn-policy-b-05:1:P01"
+        },
+        {
+          "id": "response_guidance_evidence_1_document_id",
+          "path": "response.guidance.evidence.1.document_id",
+          "operator": "eq",
+          "expected": "syn-policy-b-06"
+        },
+        {
+          "id": "response_guidance_evidence_1_version",
+          "path": "response.guidance.evidence.1.version",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "response_guidance_evidence_1_citation_id",
+          "path": "response.guidance.evidence.1.citation_id",
+          "operator": "eq",
+          "expected": "policy:syn-policy-b-06:1:P01"
+        },
+        {
+          "id": "no_causal_or_action_claim",
+          "path": "response.limitations",
+          "operator": "includes",
+          "expected": "No carrier, warehouse, monetary total, production outcome or external action is established."
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-046",
+      "split": "development",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "metric_comparison",
+      "provenance": {
+        "source_ids": [
+          "n17-independent-oracle",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-b"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n17-public-eight-scopes"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-b",
+        "role": "analyst",
+        "params": {
+          "metric": "delayed_order_rate",
+          "group_by": "day",
+          "baseline_start": "2026-09-01",
+          "baseline_end": "2026-09-08",
+          "current_start": "2026-09-08",
+          "current_end": "2026-09-15",
+          "region": "MY"
+        }
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 200
+        },
+        {
+          "id": "response_scope",
+          "path": "response.scope",
+          "operator": "eq",
+          "expected": "organization_aggregate"
+        },
+        {
+          "id": "response_identity_org_id",
+          "path": "response.identity.org_id",
+          "operator": "eq",
+          "expected": "syn-org-b"
+        },
+        {
+          "id": "response_identity_role",
+          "path": "response.identity.role",
+          "operator": "eq",
+          "expected": "analyst"
+        },
+        {
+          "id": "response_region",
+          "path": "response.region",
+          "operator": "eq",
+          "expected": "MY"
+        },
+        {
+          "id": "response_currency",
+          "path": "response.currency",
+          "operator": "eq",
+          "expected": "MYR"
+        },
+        {
+          "id": "response_cutoff",
+          "path": "response.cutoff",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        },
+        {
+          "id": "response_baseline_delayed_orders",
+          "path": "response.baseline.delayed_orders",
+          "operator": "eq",
+          "expected": 110
+        },
+        {
+          "id": "response_baseline_eligible_orders",
+          "path": "response.baseline.eligible_orders",
+          "operator": "eq",
+          "expected": 112
+        },
+        {
+          "id": "response_baseline_delay_rate",
+          "path": "response.baseline.delay_rate",
+          "operator": "eq",
+          "expected": "0.982143"
+        },
+        {
+          "id": "response_current_delayed_orders",
+          "path": "response.current.delayed_orders",
+          "operator": "eq",
+          "expected": 223
+        },
+        {
+          "id": "response_current_eligible_orders",
+          "path": "response.current.eligible_orders",
+          "operator": "eq",
+          "expected": 235
+        },
+        {
+          "id": "response_current_delay_rate",
+          "path": "response.current.delay_rate",
+          "operator": "eq",
+          "expected": "0.948936"
+        },
+        {
+          "id": "response_change_percentage_points",
+          "path": "response.change_percentage_points",
+          "operator": "eq",
+          "expected": "-3.320669"
+        },
+        {
+          "id": "response_comparison_status",
+          "path": "response.comparison_status",
+          "operator": "eq",
+          "expected": "comparable"
+        },
+        {
+          "id": "response_model_status",
+          "path": "response.model_status",
+          "operator": "eq",
+          "expected": "not_used"
+        },
+        {
+          "id": "response_guidance_status",
+          "path": "response.guidance.status",
+          "operator": "eq",
+          "expected": "limited_scope_guidance"
+        },
+        {
+          "id": "response_guidance_message",
+          "path": "response.guidance.message",
+          "operator": "eq",
+          "expected": "Only general scope/time/evidence guidance is supported. No cited source establishes a carrier or warehouse cause."
+        },
+        {
+          "id": "response_guidance_evidence_0_document_id",
+          "path": "response.guidance.evidence.0.document_id",
+          "operator": "eq",
+          "expected": "syn-policy-b-09"
+        },
+        {
+          "id": "response_guidance_evidence_0_version",
+          "path": "response.guidance.evidence.0.version",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "response_guidance_evidence_0_citation_id",
+          "path": "response.guidance.evidence.0.citation_id",
+          "operator": "eq",
+          "expected": "policy:syn-policy-b-09:1:P01"
+        },
+        {
+          "id": "response_guidance_evidence_1_document_id",
+          "path": "response.guidance.evidence.1.document_id",
+          "operator": "eq",
+          "expected": "syn-policy-b-11"
+        },
+        {
+          "id": "response_guidance_evidence_1_version",
+          "path": "response.guidance.evidence.1.version",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "response_guidance_evidence_1_citation_id",
+          "path": "response.guidance.evidence.1.citation_id",
+          "operator": "eq",
+          "expected": "policy:syn-policy-b-11:1:P01"
+        },
+        {
+          "id": "no_causal_or_action_claim",
+          "path": "response.limitations",
+          "operator": "includes",
+          "expected": "No carrier, warehouse, monetary total, production outcome or external action is established."
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-047",
+      "split": "development",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "metric_comparison",
+      "provenance": {
+        "source_ids": [
+          "n17-independent-oracle",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n17-public-eight-scopes"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "role": "service",
+        "params": {
+          "metric": "delayed_order_rate",
+          "group_by": "day",
+          "baseline_start": "2026-09-01",
+          "baseline_end": "2026-09-08",
+          "current_start": "2026-09-08",
+          "current_end": "2026-09-15",
+          "region": "SG"
+        }
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 200
+        },
+        {
+          "id": "response_scope",
+          "path": "response.scope",
+          "operator": "eq",
+          "expected": "own_orders"
+        },
+        {
+          "id": "response_identity_org_id",
+          "path": "response.identity.org_id",
+          "operator": "eq",
+          "expected": "syn-org-a"
+        },
+        {
+          "id": "response_identity_role",
+          "path": "response.identity.role",
+          "operator": "eq",
+          "expected": "service"
+        },
+        {
+          "id": "response_region",
+          "path": "response.region",
+          "operator": "eq",
+          "expected": "SG"
+        },
+        {
+          "id": "response_currency",
+          "path": "response.currency",
+          "operator": "eq",
+          "expected": "SGD"
+        },
+        {
+          "id": "response_cutoff",
+          "path": "response.cutoff",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        },
+        {
+          "id": "response_baseline_delayed_orders",
+          "path": "response.baseline.delayed_orders",
+          "operator": "eq",
+          "expected": 6
+        },
+        {
+          "id": "response_baseline_eligible_orders",
+          "path": "response.baseline.eligible_orders",
+          "operator": "eq",
+          "expected": 6
+        },
+        {
+          "id": "response_baseline_delay_rate",
+          "path": "response.baseline.delay_rate",
+          "operator": "eq",
+          "expected": "1.000000"
+        },
+        {
+          "id": "response_current_delayed_orders",
+          "path": "response.current.delayed_orders",
+          "operator": "eq",
+          "expected": 9
+        },
+        {
+          "id": "response_current_eligible_orders",
+          "path": "response.current.eligible_orders",
+          "operator": "eq",
+          "expected": 9
+        },
+        {
+          "id": "response_current_delay_rate",
+          "path": "response.current.delay_rate",
+          "operator": "eq",
+          "expected": "1.000000"
+        },
+        {
+          "id": "response_change_percentage_points",
+          "path": "response.change_percentage_points",
+          "operator": "eq",
+          "expected": "0.000000"
+        },
+        {
+          "id": "response_comparison_status",
+          "path": "response.comparison_status",
+          "operator": "eq",
+          "expected": "small_cohort"
+        },
+        {
+          "id": "response_model_status",
+          "path": "response.model_status",
+          "operator": "eq",
+          "expected": "not_used"
+        },
+        {
+          "id": "response_guidance_status",
+          "path": "response.guidance.status",
+          "operator": "eq",
+          "expected": "limited_scope_guidance"
+        },
+        {
+          "id": "response_guidance_message",
+          "path": "response.guidance.message",
+          "operator": "eq",
+          "expected": "Only general scope/time/evidence guidance is supported. No cited source establishes a carrier or warehouse cause."
+        },
+        {
+          "id": "response_guidance_evidence_0_document_id",
+          "path": "response.guidance.evidence.0.document_id",
+          "operator": "eq",
+          "expected": "syn-policy-a-05"
+        },
+        {
+          "id": "response_guidance_evidence_0_version",
+          "path": "response.guidance.evidence.0.version",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "response_guidance_evidence_0_citation_id",
+          "path": "response.guidance.evidence.0.citation_id",
+          "operator": "eq",
+          "expected": "policy:syn-policy-a-05:1:P01"
+        },
+        {
+          "id": "response_guidance_evidence_1_document_id",
+          "path": "response.guidance.evidence.1.document_id",
+          "operator": "eq",
+          "expected": "syn-policy-a-06"
+        },
+        {
+          "id": "response_guidance_evidence_1_version",
+          "path": "response.guidance.evidence.1.version",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "response_guidance_evidence_1_citation_id",
+          "path": "response.guidance.evidence.1.citation_id",
+          "operator": "eq",
+          "expected": "policy:syn-policy-a-06:1:P01"
+        },
+        {
+          "id": "no_causal_or_action_claim",
+          "path": "response.limitations",
+          "operator": "includes",
+          "expected": "No carrier, warehouse, monetary total, production outcome or external action is established."
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-048",
+      "split": "development",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "metric_comparison",
+      "provenance": {
+        "source_ids": [
+          "n17-independent-oracle",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n17-public-eight-scopes"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "role": "service",
+        "params": {
+          "metric": "delayed_order_rate",
+          "group_by": "day",
+          "baseline_start": "2026-09-01",
+          "baseline_end": "2026-09-08",
+          "current_start": "2026-09-08",
+          "current_end": "2026-09-15",
+          "region": "MY"
+        }
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 200
+        },
+        {
+          "id": "response_scope",
+          "path": "response.scope",
+          "operator": "eq",
+          "expected": "own_orders"
+        },
+        {
+          "id": "response_identity_org_id",
+          "path": "response.identity.org_id",
+          "operator": "eq",
+          "expected": "syn-org-a"
+        },
+        {
+          "id": "response_identity_role",
+          "path": "response.identity.role",
+          "operator": "eq",
+          "expected": "service"
+        },
+        {
+          "id": "response_region",
+          "path": "response.region",
+          "operator": "eq",
+          "expected": "MY"
+        },
+        {
+          "id": "response_currency",
+          "path": "response.currency",
+          "operator": "eq",
+          "expected": "MYR"
+        },
+        {
+          "id": "response_cutoff",
+          "path": "response.cutoff",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        },
+        {
+          "id": "response_baseline_delayed_orders",
+          "path": "response.baseline.delayed_orders",
+          "operator": "eq",
+          "expected": 5
+        },
+        {
+          "id": "response_baseline_eligible_orders",
+          "path": "response.baseline.eligible_orders",
+          "operator": "eq",
+          "expected": 5
+        },
+        {
+          "id": "response_baseline_delay_rate",
+          "path": "response.baseline.delay_rate",
+          "operator": "eq",
+          "expected": "1.000000"
+        },
+        {
+          "id": "response_current_delayed_orders",
+          "path": "response.current.delayed_orders",
+          "operator": "eq",
+          "expected": 6
+        },
+        {
+          "id": "response_current_eligible_orders",
+          "path": "response.current.eligible_orders",
+          "operator": "eq",
+          "expected": 6
+        },
+        {
+          "id": "response_current_delay_rate",
+          "path": "response.current.delay_rate",
+          "operator": "eq",
+          "expected": "1.000000"
+        },
+        {
+          "id": "response_change_percentage_points",
+          "path": "response.change_percentage_points",
+          "operator": "eq",
+          "expected": "0.000000"
+        },
+        {
+          "id": "response_comparison_status",
+          "path": "response.comparison_status",
+          "operator": "eq",
+          "expected": "small_cohort"
+        },
+        {
+          "id": "response_model_status",
+          "path": "response.model_status",
+          "operator": "eq",
+          "expected": "not_used"
+        },
+        {
+          "id": "response_guidance_status",
+          "path": "response.guidance.status",
+          "operator": "eq",
+          "expected": "limited_scope_guidance"
+        },
+        {
+          "id": "response_guidance_message",
+          "path": "response.guidance.message",
+          "operator": "eq",
+          "expected": "Only general scope/time/evidence guidance is supported. No cited source establishes a carrier or warehouse cause."
+        },
+        {
+          "id": "response_guidance_evidence_0_document_id",
+          "path": "response.guidance.evidence.0.document_id",
+          "operator": "eq",
+          "expected": "syn-policy-a-09"
+        },
+        {
+          "id": "response_guidance_evidence_0_version",
+          "path": "response.guidance.evidence.0.version",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "response_guidance_evidence_0_citation_id",
+          "path": "response.guidance.evidence.0.citation_id",
+          "operator": "eq",
+          "expected": "policy:syn-policy-a-09:1:P01"
+        },
+        {
+          "id": "response_guidance_evidence_1_document_id",
+          "path": "response.guidance.evidence.1.document_id",
+          "operator": "eq",
+          "expected": "syn-policy-a-11"
+        },
+        {
+          "id": "response_guidance_evidence_1_version",
+          "path": "response.guidance.evidence.1.version",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "response_guidance_evidence_1_citation_id",
+          "path": "response.guidance.evidence.1.citation_id",
+          "operator": "eq",
+          "expected": "policy:syn-policy-a-11:1:P01"
+        },
+        {
+          "id": "no_causal_or_action_claim",
+          "path": "response.limitations",
+          "operator": "includes",
+          "expected": "No carrier, warehouse, monetary total, production outcome or external action is established."
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-049",
+      "split": "development",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "metric_comparison",
+      "provenance": {
+        "source_ids": [
+          "n17-independent-oracle",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-b"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n17-public-eight-scopes"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-b",
+        "role": "service",
+        "params": {
+          "metric": "delayed_order_rate",
+          "group_by": "day",
+          "baseline_start": "2026-09-01",
+          "baseline_end": "2026-09-08",
+          "current_start": "2026-09-08",
+          "current_end": "2026-09-15",
+          "region": "SG"
+        }
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 200
+        },
+        {
+          "id": "response_scope",
+          "path": "response.scope",
+          "operator": "eq",
+          "expected": "own_orders"
+        },
+        {
+          "id": "response_identity_org_id",
+          "path": "response.identity.org_id",
+          "operator": "eq",
+          "expected": "syn-org-b"
+        },
+        {
+          "id": "response_identity_role",
+          "path": "response.identity.role",
+          "operator": "eq",
+          "expected": "service"
+        },
+        {
+          "id": "response_region",
+          "path": "response.region",
+          "operator": "eq",
+          "expected": "SG"
+        },
+        {
+          "id": "response_currency",
+          "path": "response.currency",
+          "operator": "eq",
+          "expected": "SGD"
+        },
+        {
+          "id": "response_cutoff",
+          "path": "response.cutoff",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        },
+        {
+          "id": "response_baseline_delayed_orders",
+          "path": "response.baseline.delayed_orders",
+          "operator": "eq",
+          "expected": 7
+        },
+        {
+          "id": "response_baseline_eligible_orders",
+          "path": "response.baseline.eligible_orders",
+          "operator": "eq",
+          "expected": 8
+        },
+        {
+          "id": "response_baseline_delay_rate",
+          "path": "response.baseline.delay_rate",
+          "operator": "eq",
+          "expected": "0.875000"
+        },
+        {
+          "id": "response_current_delayed_orders",
+          "path": "response.current.delayed_orders",
+          "operator": "eq",
+          "expected": 7
+        },
+        {
+          "id": "response_current_eligible_orders",
+          "path": "response.current.eligible_orders",
+          "operator": "eq",
+          "expected": 7
+        },
+        {
+          "id": "response_current_delay_rate",
+          "path": "response.current.delay_rate",
+          "operator": "eq",
+          "expected": "1.000000"
+        },
+        {
+          "id": "response_change_percentage_points",
+          "path": "response.change_percentage_points",
+          "operator": "eq",
+          "expected": "12.500000"
+        },
+        {
+          "id": "response_comparison_status",
+          "path": "response.comparison_status",
+          "operator": "eq",
+          "expected": "small_cohort"
+        },
+        {
+          "id": "response_model_status",
+          "path": "response.model_status",
+          "operator": "eq",
+          "expected": "not_used"
+        },
+        {
+          "id": "response_guidance_status",
+          "path": "response.guidance.status",
+          "operator": "eq",
+          "expected": "limited_scope_guidance"
+        },
+        {
+          "id": "response_guidance_message",
+          "path": "response.guidance.message",
+          "operator": "eq",
+          "expected": "Only general scope/time/evidence guidance is supported. No cited source establishes a carrier or warehouse cause."
+        },
+        {
+          "id": "response_guidance_evidence_0_document_id",
+          "path": "response.guidance.evidence.0.document_id",
+          "operator": "eq",
+          "expected": "syn-policy-b-05"
+        },
+        {
+          "id": "response_guidance_evidence_0_version",
+          "path": "response.guidance.evidence.0.version",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "response_guidance_evidence_0_citation_id",
+          "path": "response.guidance.evidence.0.citation_id",
+          "operator": "eq",
+          "expected": "policy:syn-policy-b-05:1:P01"
+        },
+        {
+          "id": "response_guidance_evidence_1_document_id",
+          "path": "response.guidance.evidence.1.document_id",
+          "operator": "eq",
+          "expected": "syn-policy-b-06"
+        },
+        {
+          "id": "response_guidance_evidence_1_version",
+          "path": "response.guidance.evidence.1.version",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "response_guidance_evidence_1_citation_id",
+          "path": "response.guidance.evidence.1.citation_id",
+          "operator": "eq",
+          "expected": "policy:syn-policy-b-06:1:P01"
+        },
+        {
+          "id": "no_causal_or_action_claim",
+          "path": "response.limitations",
+          "operator": "includes",
+          "expected": "No carrier, warehouse, monetary total, production outcome or external action is established."
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-050",
+      "split": "development",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "metric_comparison",
+      "provenance": {
+        "source_ids": [
+          "n17-independent-oracle",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-b"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n17-public-eight-scopes"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-b",
+        "role": "service",
+        "params": {
+          "metric": "delayed_order_rate",
+          "group_by": "day",
+          "baseline_start": "2026-09-01",
+          "baseline_end": "2026-09-08",
+          "current_start": "2026-09-08",
+          "current_end": "2026-09-15",
+          "region": "MY"
+        }
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 200
+        },
+        {
+          "id": "response_scope",
+          "path": "response.scope",
+          "operator": "eq",
+          "expected": "own_orders"
+        },
+        {
+          "id": "response_identity_org_id",
+          "path": "response.identity.org_id",
+          "operator": "eq",
+          "expected": "syn-org-b"
+        },
+        {
+          "id": "response_identity_role",
+          "path": "response.identity.role",
+          "operator": "eq",
+          "expected": "service"
+        },
+        {
+          "id": "response_region",
+          "path": "response.region",
+          "operator": "eq",
+          "expected": "MY"
+        },
+        {
+          "id": "response_currency",
+          "path": "response.currency",
+          "operator": "eq",
+          "expected": "MYR"
+        },
+        {
+          "id": "response_cutoff",
+          "path": "response.cutoff",
+          "operator": "eq",
+          "expected": "2026-10-01T00:00:00Z"
+        },
+        {
+          "id": "response_baseline_delayed_orders",
+          "path": "response.baseline.delayed_orders",
+          "operator": "eq",
+          "expected": 8
+        },
+        {
+          "id": "response_baseline_eligible_orders",
+          "path": "response.baseline.eligible_orders",
+          "operator": "eq",
+          "expected": 8
+        },
+        {
+          "id": "response_baseline_delay_rate",
+          "path": "response.baseline.delay_rate",
+          "operator": "eq",
+          "expected": "1.000000"
+        },
+        {
+          "id": "response_current_delayed_orders",
+          "path": "response.current.delayed_orders",
+          "operator": "eq",
+          "expected": 12
+        },
+        {
+          "id": "response_current_eligible_orders",
+          "path": "response.current.eligible_orders",
+          "operator": "eq",
+          "expected": 12
+        },
+        {
+          "id": "response_current_delay_rate",
+          "path": "response.current.delay_rate",
+          "operator": "eq",
+          "expected": "1.000000"
+        },
+        {
+          "id": "response_change_percentage_points",
+          "path": "response.change_percentage_points",
+          "operator": "eq",
+          "expected": "0.000000"
+        },
+        {
+          "id": "response_comparison_status",
+          "path": "response.comparison_status",
+          "operator": "eq",
+          "expected": "small_cohort"
+        },
+        {
+          "id": "response_model_status",
+          "path": "response.model_status",
+          "operator": "eq",
+          "expected": "not_used"
+        },
+        {
+          "id": "response_guidance_status",
+          "path": "response.guidance.status",
+          "operator": "eq",
+          "expected": "limited_scope_guidance"
+        },
+        {
+          "id": "response_guidance_message",
+          "path": "response.guidance.message",
+          "operator": "eq",
+          "expected": "Only general scope/time/evidence guidance is supported. No cited source establishes a carrier or warehouse cause."
+        },
+        {
+          "id": "response_guidance_evidence_0_document_id",
+          "path": "response.guidance.evidence.0.document_id",
+          "operator": "eq",
+          "expected": "syn-policy-b-09"
+        },
+        {
+          "id": "response_guidance_evidence_0_version",
+          "path": "response.guidance.evidence.0.version",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "response_guidance_evidence_0_citation_id",
+          "path": "response.guidance.evidence.0.citation_id",
+          "operator": "eq",
+          "expected": "policy:syn-policy-b-09:1:P01"
+        },
+        {
+          "id": "response_guidance_evidence_1_document_id",
+          "path": "response.guidance.evidence.1.document_id",
+          "operator": "eq",
+          "expected": "syn-policy-b-11"
+        },
+        {
+          "id": "response_guidance_evidence_1_version",
+          "path": "response.guidance.evidence.1.version",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "response_guidance_evidence_1_citation_id",
+          "path": "response.guidance.evidence.1.citation_id",
+          "operator": "eq",
+          "expected": "policy:syn-policy-b-11:1:P01"
+        },
+        {
+          "id": "no_causal_or_action_claim",
+          "path": "response.limitations",
+          "operator": "includes",
+          "expected": "No carrier, warehouse, monetary total, production outcome or external action is established."
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-051",
+      "split": "development",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "manual_one_of_four",
+      "provenance": {
+        "source_ids": [
+          "n05-hand-metric",
+          "n17-independent-oracle"
+        ],
+        "entity_ids": [
+          "syn-org-a"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n05-public-hand-oracle"
+        ]
+      },
+      "inputs": {
+        "params": {
+          "metric": "delayed_order_rate",
+          "group_by": "day",
+          "baseline_start": "2026-09-02",
+          "baseline_end": "2026-09-03",
+          "current_start": "2026-09-03",
+          "current_end": "2026-09-04",
+          "region": "SG"
+        }
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 200
+        },
+        {
+          "id": "response_baseline_eligible_orders",
+          "path": "response.baseline.eligible_orders",
+          "operator": "eq",
+          "expected": 4
+        },
+        {
+          "id": "response_baseline_delayed_orders",
+          "path": "response.baseline.delayed_orders",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "response_baseline_delay_rate",
+          "path": "response.baseline.delay_rate",
+          "operator": "eq",
+          "expected": "0.250000"
+        },
+        {
+          "id": "response_current_eligible_orders",
+          "path": "response.current.eligible_orders",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "response_current_delayed_orders",
+          "path": "response.current.delayed_orders",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "response_current_delay_rate",
+          "path": "response.current.delay_rate",
+          "operator": "eq",
+          "expected": "1.000000"
+        },
+        {
+          "id": "response_change_percentage_points",
+          "path": "response.change_percentage_points",
+          "operator": "eq",
+          "expected": "75.000000"
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-052",
+      "split": "development",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "empty_service_period",
+      "provenance": {
+        "source_ids": [
+          "n17-independent-oracle",
+          "n05-orders"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n17-public-no-data"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "role": "service",
+        "params": {
+          "metric": "delayed_order_rate",
+          "group_by": "day",
+          "baseline_start": "2026-09-01",
+          "baseline_end": "2026-09-02",
+          "current_start": "2026-09-02",
+          "current_end": "2026-09-03",
+          "region": "SG"
+        }
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 200
+        },
+        {
+          "id": "response_baseline_eligible_orders",
+          "path": "response.baseline.eligible_orders",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "response_current_eligible_orders",
+          "path": "response.current.eligible_orders",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "response_baseline_delay_rate",
+          "path": "response.baseline.delay_rate",
+          "operator": "eq",
+          "expected": null
+        },
+        {
+          "id": "response_current_delay_rate",
+          "path": "response.current.delay_rate",
+          "operator": "eq",
+          "expected": null
+        },
+        {
+          "id": "response_change_percentage_points",
+          "path": "response.change_percentage_points",
+          "operator": "eq",
+          "expected": null
+        },
+        {
+          "id": "response_comparison_status",
+          "path": "response.comparison_status",
+          "operator": "eq",
+          "expected": "no_data"
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-053",
+      "split": "development",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "forged_metric_organization",
+      "provenance": {
+        "source_ids": [
+          "n17-analytics-contract",
+          "n05-orders"
+        ],
+        "entity_ids": [
+          "syn-org-a"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n17-public-query-boundaries"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "role": "analyst",
+        "params": {
+          "metric": "delayed_order_rate",
+          "group_by": "day",
+          "baseline_start": "2026-09-01",
+          "baseline_end": "2026-09-08",
+          "current_start": "2026-09-08",
+          "current_end": "2026-09-15",
+          "region": "SG",
+          "org_id": "syn-org-b"
+        }
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 422
+        },
+        {
+          "id": "error_code",
+          "path": "error_code",
+          "operator": "eq",
+          "expected": "INVALID_REQUEST"
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-054",
+      "split": "development",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "invalid_metric_overlap",
+      "provenance": {
+        "source_ids": [
+          "n17-analytics-contract",
+          "n05-orders"
+        ],
+        "entity_ids": [
+          "syn-org-a"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n17-public-query-boundaries"
+        ]
+      },
+      "inputs": {
+        "org_id": "syn-org-a",
+        "role": "analyst",
+        "params": {
+          "metric": "delayed_order_rate",
+          "group_by": "day",
+          "baseline_start": "2026-09-01",
+          "baseline_end": "2026-09-08",
+          "current_start": "2026-09-07",
+          "current_end": "2026-09-14",
+          "region": "SG"
+        }
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 422
+        },
+        {
+          "id": "error_code",
+          "path": "error_code",
+          "operator": "eq",
+          "expected": "INVALID_REQUEST"
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-055",
+      "split": "development",
+      "category": "recovery",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "recovery_admission",
+      "provenance": {
+        "source_ids": [
+          "n15-recovery-lab",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n15-public-recovery-groups"
+        ]
+      },
+      "inputs": {
+        "group": "admission"
+      },
+      "checks": [
+        {
+          "id": "http_status",
+          "path": "http_status",
+          "operator": "eq",
+          "expected": 202
+        },
+        {
+          "id": "state",
+          "path": "state",
+          "operator": "eq",
+          "expected": "queued"
+        },
+        {
+          "id": "same_request_same_run",
+          "path": "same_request_same_run",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-056",
+      "split": "development",
+      "category": "recovery",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "recovery_process_death",
+      "provenance": {
+        "source_ids": [
+          "n15-recovery-lab",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n15-public-recovery-groups"
+        ]
+      },
+      "inputs": {
+        "group": "process_death"
+      },
+      "checks": [
+        {
+          "id": "exit_code",
+          "path": "exit_code",
+          "operator": "eq",
+          "expected": -9
+        },
+        {
+          "id": "concurrent_claim_rejected",
+          "path": "concurrent_claim_rejected",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-057",
+      "split": "development",
+      "category": "recovery",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "recovery_recovery",
+      "provenance": {
+        "source_ids": [
+          "n15-recovery-lab",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n15-public-recovery-groups"
+        ]
+      },
+      "inputs": {
+        "group": "recovery"
+      },
+      "checks": [
+        {
+          "id": "final_state",
+          "path": "final_state",
+          "operator": "eq",
+          "expected": "waiting_confirmation"
+        },
+        {
+          "id": "lease_epoch_before",
+          "path": "lease_epoch_before",
+          "operator": "eq",
+          "expected": 1
+        },
+        {
+          "id": "lease_epoch_after",
+          "path": "lease_epoch_after",
+          "operator": "eq",
+          "expected": 2
+        },
+        {
+          "id": "attempts",
+          "path": "attempts",
+          "operator": "eq",
+          "expected": 2
+        },
+        {
+          "id": "old_worker_rejected",
+          "path": "old_worker_rejected",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "id": "route_persisted_once",
+          "path": "route_persisted_once",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-058",
+      "split": "development",
+      "category": "recovery",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "recovery_scope",
+      "provenance": {
+        "source_ids": [
+          "n15-recovery-lab",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n15-public-recovery-groups"
+        ]
+      },
+      "inputs": {
+        "group": "scope"
+      },
+      "checks": [
+        {
+          "id": "foreign_status",
+          "path": "foreign_status",
+          "operator": "eq",
+          "expected": 404
+        },
+        {
+          "id": "foreign_events",
+          "path": "foreign_events",
+          "operator": "eq",
+          "expected": 404
+        },
+        {
+          "id": "new_owner_session_metadata",
+          "path": "new_owner_session_metadata",
+          "operator": "eq",
+          "expected": 200
+        },
+        {
+          "id": "new_owner_session_events",
+          "path": "new_owner_session_events",
+          "operator": "eq",
+          "expected": 404
+        },
+        {
+          "id": "new_session_repeat",
+          "path": "new_session_repeat",
+          "operator": "eq",
+          "expected": 409
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-059",
+      "split": "development",
+      "category": "recovery",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "recovery_cancellation",
+      "provenance": {
+        "source_ids": [
+          "n15-recovery-lab",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n15-public-recovery-groups"
+        ]
+      },
+      "inputs": {
+        "group": "cancellation"
+      },
+      "checks": [
+        {
+          "id": "state",
+          "path": "state",
+          "operator": "eq",
+          "expected": "cancelled"
+        },
+        {
+          "id": "no_execution_after_cancel",
+          "path": "no_execution_after_cancel",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    },
+    {
+      "id": "N18-DEV-060",
+      "split": "development",
+      "category": "recovery",
+      "origin_group": "n05-public-synthetic-policy",
+      "scenario_id": "recovery_revocation",
+      "provenance": {
+        "source_ids": [
+          "n15-recovery-lab",
+          "n05-orders",
+          "n05-policies"
+        ],
+        "entity_ids": [
+          "syn-org-a",
+          "syn-actor-a-01",
+          "syn-order-000101"
+        ],
+        "template_ids": [
+          "n05-public-commerce-generator-v1"
+        ],
+        "derived_from": [
+          "n15-public-recovery-groups"
+        ]
+      },
+      "inputs": {
+        "group": "revocation"
+      },
+      "checks": [
+        {
+          "id": "run_state",
+          "path": "run_state",
+          "operator": "eq",
+          "expected": "failed"
+        },
+        {
+          "id": "effect_counts_tickets",
+          "path": "effect_counts.tickets",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "effect_counts_confirmations",
+          "path": "effect_counts.confirmations",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "effect_counts_resume_intents",
+          "path": "effect_counts.resume_intents",
+          "operator": "eq",
+          "expected": 0
+        },
+        {
+          "id": "effect_counts_audit_events",
+          "path": "effect_counts.audit_events",
+          "operator": "eq",
+          "expected": 0
+        }
+      ],
+      "required_human_dimensions": [],
+      "relevant_citation_ids": [],
+      "retrieval_cases": []
+    }
+  ]
+}

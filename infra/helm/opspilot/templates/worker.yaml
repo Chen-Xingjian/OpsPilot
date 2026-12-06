@@ -1,0 +1,60 @@
+{{- if .Values.worker.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opspilot-worker
+spec:
+  replicas: 1
+  progressDeadlineSeconds: 180
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  selector:
+    matchLabels: {app.kubernetes.io/name: opspilot-worker}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: opspilot-worker}
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 20
+      securityContext:
+        {{- include "opspilot.podSecurity" . | nindent 8 }}
+      containers:
+        - name: worker
+          image: {{ include "opspilot.backendImage" . | quote }}
+          imagePullPolicy: Never
+          command: [python, -m, app.container, worker]
+          securityContext:
+            {{- include "opspilot.containerSecurity" . | nindent 12 }}
+          envFrom:
+            - configMapRef: {name: opspilot-runtime}
+            - secretRef: {name: opspilot-runtime}
+          resources:
+            {{- toYaml .Values.worker.resources | nindent 12 }}
+          startupProbe:
+            exec: {command: [python, -m, app.container, probe-worker]}
+            periodSeconds: 3
+            timeoutSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            exec: {command: [python, -m, app.container, probe-worker]}
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 2
+          livenessProbe:
+            exec: {command: [python, -m, app.container, probe-worker, --liveness]}
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          volumeMounts:
+            - {name: owner, mountPath: /run/opspilot/owner-token, subPath: owner-token, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: owner
+          secret:
+            secretName: {{ .Values.references.owner | quote }}
+            defaultMode: 0440
+        - {name: tmp, emptyDir: {sizeLimit: 64Mi}}
+{{- end }}

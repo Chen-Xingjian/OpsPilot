@@ -1,0 +1,84 @@
+{{- if .Values.api.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: opspilot-api
+{{- if .Values.ingress.enabled }}
+  annotations:
+    alb.ingress.kubernetes.io/backend-protocol: HTTPS
+    alb.ingress.kubernetes.io/healthcheck-protocol: HTTPS
+    alb.ingress.kubernetes.io/healthcheck-path: /api/ready
+{{- end }}
+spec:
+  type: ClusterIP
+  selector: {app.kubernetes.io/name: opspilot-api}
+  ports:
+    - {name: https, port: 8000, targetPort: https}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opspilot-api
+spec:
+  replicas: {{ .Values.api.replicas }}
+  progressDeadlineSeconds: 180
+  minReadySeconds: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  selector:
+    matchLabels: {app.kubernetes.io/name: opspilot-api}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: opspilot-api}
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 20
+      securityContext:
+        {{- include "opspilot.podSecurity" . | nindent 8 }}
+      containers:
+        - name: api
+          image: {{ include "opspilot.backendImage" . | quote }}
+          imagePullPolicy: Never
+          command: [python, -m, app.container, api]
+          securityContext:
+            {{- include "opspilot.containerSecurity" . | nindent 12 }}
+          envFrom:
+            - configMapRef: {name: opspilot-runtime}
+            - secretRef: {name: opspilot-runtime}
+          ports:
+            - {name: https, containerPort: 8000}
+          resources:
+            {{- toYaml .Values.api.resources | nindent 12 }}
+          startupProbe:
+            httpGet: {scheme: HTTPS, path: /api/health, port: https}
+            periodSeconds: 2
+            timeoutSeconds: 3
+            failureThreshold: 45
+          readinessProbe:
+            httpGet: {scheme: HTTPS, path: /api/ready, port: https}
+            periodSeconds: 3
+            timeoutSeconds: 3
+            failureThreshold: 2
+          livenessProbe:
+            httpGet: {scheme: HTTPS, path: /api/health, port: https}
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          volumeMounts:
+            - {name: owner, mountPath: /run/opspilot/owner-token, subPath: owner-token, readOnly: true}
+            - {name: tls, mountPath: /run/opspilot/tls, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: owner
+          secret:
+            secretName: {{ .Values.references.owner | quote }}
+            defaultMode: 0440
+        - name: tls
+          secret:
+            secretName: {{ .Values.references.tls | quote }}
+            defaultMode: 0440
+        - {name: tmp, emptyDir: {sizeLimit: 64Mi}}
+{{- end }}

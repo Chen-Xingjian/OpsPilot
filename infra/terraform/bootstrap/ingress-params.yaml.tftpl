@@ -1,0 +1,15 @@
+${yamlencode({
+  apiVersion = "eks.amazonaws.com/v1"
+  kind = "IngressClassParams"
+  metadata = { name = deployment_id }
+  spec = {
+    scheme = alb_scheme
+    ipAddressType = "ipv4"
+    namespaceSelector = { matchLabels = { "opspilot.io/environment" = deployment_id } }
+    subnets = { ids = alb_subnet_ids }
+    certificateARNs = [certificate_arn]
+    sslPolicy = "ELBSecurityPolicy-TLS13-1-2-2021-06"
+    inboundCIDRs = sort(tolist(alb_client_cidrs))
+    targetType = "ip"
+  }
+})}

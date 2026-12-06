@@ -1,0 +1,53 @@
+{{- if ne .Release.Namespace "argocd" }}{{ fail "Managed Argo control resources belong in argocd" }}{{ end -}}
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: opspilot
+  namespace: argocd
+spec:
+  description: Exact repository and workload namespace; privileged bootstrap is separate.
+  sourceRepos: [{{ .Values.repositoryUrl | quote }}]
+  destinations:
+    - server: {{ .Values.clusterArn | quote }}
+      namespace: opspilot
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - {group: apps, kind: Deployment}
+    - {group: "", kind: Service}
+    - {group: "", kind: ServiceAccount}
+    - {group: "", kind: ConfigMap}
+    - {group: networking.k8s.io, kind: Ingress}
+    - {group: networking.k8s.io, kind: NetworkPolicy}
+  namespaceResourceBlacklist:
+    - {group: "", kind: Secret}
+    - {group: rbac.authorization.k8s.io, kind: Role}
+    - {group: rbac.authorization.k8s.io, kind: RoleBinding}
+  orphanedResources: {warn: true}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: opspilot
+  namespace: argocd
+  annotations:
+    opspilot.io/image-source-commit: {{ .Values.imageSourceCommit | quote }}
+    opspilot.io/deployment-commit: {{ .Values.deploymentCommit | quote }}
+spec:
+  project: opspilot
+  source:
+    repoURL: {{ .Values.repositoryUrl | quote }}
+    targetRevision: {{ .Values.deploymentCommit | quote }}
+    path: infra/helm/opspilot-cloud
+    helm:
+      releaseName: opspilot-cloud
+      valueFiles: [../../gitops/environments/demo.yaml]
+      parameters:
+        - name: release.sourceCommit
+          value: {{ .Values.imageSourceCommit | quote }}
+          forceString: true
+  destination:
+    server: {{ .Values.clusterArn | quote }}
+    namespace: opspilot
+  syncPolicy:
+    syncOptions: [CreateNamespace=false, FailOnSharedResource=true]
+  revisionHistoryLimit: 3

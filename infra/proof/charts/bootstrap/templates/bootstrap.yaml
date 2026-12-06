@@ -1,0 +1,174 @@
+{{- $account := required "accountId is required" .Values.accountId -}}
+{{- if not (hasPrefix (printf "arn:aws:eks:ap-southeast-1:%s:cluster/" $account) .Values.clusterArn) -}}
+{{- fail "clusterArn must match the selected account and Singapore region" -}}
+{{- end -}}
+{{- if not (hasPrefix (printf "arn:aws:acm:ap-southeast-1:%s:certificate/" $account) .Values.certificateArn) -}}
+{{- fail "certificateArn must match the selected account and Singapore region" -}}
+{{- end -}}
+{{- if not (hasPrefix (printf "%s.dkr.ecr.ap-southeast-1.amazonaws.com/" $account) .Values.image) -}}
+{{- fail "image must belong to the selected Singapore account registry" -}}
+{{- end -}}
+{{- if ne .Values.clusterArn (printf "arn:aws:eks:ap-southeast-1:%s:cluster/%s" $account .Values.proofId) -}}
+{{- fail "clusterArn must identify this proofId" -}}
+{{- end -}}
+{{- if ne .Values.argocdCapabilityRoleArn (printf "arn:aws:iam::%s:role/%s-argocd" $account .Values.proofId) -}}
+{{- fail "argocdCapabilityRoleArn must identify this proof's capability role" -}}
+{{- end -}}
+{{- if ne .Values.nodeRoleName (printf "%s-node" .Values.proofId) -}}
+{{- fail "nodeRoleName must identify this proof's node role" -}}
+{{- end -}}
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: opspilot-proof
+  labels:
+    opspilot.io/environment: proof
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: eks.amazonaws.com/v1
+kind: NodeClass
+metadata:
+  name: {{ .Values.proofId }}
+spec:
+  role: {{ .Values.nodeRoleName | quote }}
+  subnetSelectorTerms:
+    {{- range .Values.privateSubnetIds }}
+    - id: {{ . | quote }}
+    {{- end }}
+  securityGroupSelectorTerms:
+    - id: {{ .Values.clusterSecurityGroup | quote }}
+  ephemeralStorage:
+    size: "20Gi"
+    iops: 3000
+    throughput: 125
+  advancedNetworking:
+    associatePublicIPAddress: false
+---
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: {{ .Values.proofId }}
+spec:
+  template:
+    metadata:
+      labels: { opspilot.io/pool: proof }
+    spec:
+      nodeClassRef:
+        group: eks.amazonaws.com
+        kind: NodeClass
+        name: {{ .Values.proofId }}
+      requirements:
+        - { key: node.kubernetes.io/instance-type, operator: In, values: ["m6i.large"] }
+        - { key: kubernetes.io/arch, operator: In, values: ["amd64"] }
+        - { key: karpenter.sh/capacity-type, operator: In, values: ["on-demand"] }
+      expireAfter: 24h
+      terminationGracePeriod: 5m
+  limits:
+    cpu: "2"
+    memory: 8Gi
+  disruption:
+    consolidationPolicy: WhenEmpty
+    consolidateAfter: 30s
+---
+apiVersion: eks.amazonaws.com/v1
+kind: IngressClassParams
+metadata:
+  name: {{ .Values.proofId }}
+spec:
+  scheme: internal
+  ipAddressType: ipv4
+  namespaceSelector:
+    matchLabels: { opspilot.io/environment: proof }
+  subnets:
+    ids:
+      {{- range .Values.privateSubnetIds }}
+      - {{ . | quote }}
+      {{- end }}
+  certificateARNs:
+    - {{ .Values.certificateArn | quote }}
+---
+apiVersion: networking.k8s.io/v1
+kind: IngressClass
+metadata:
+  name: {{ .Values.proofId }}
+spec:
+  controller: eks.amazonaws.com/alb
+  parameters:
+    apiGroup: eks.amazonaws.com
+    kind: IngressClassParams
+    name: {{ .Values.proofId }}
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: proof-cluster-registration
+  namespace: argocd
+  labels:
+    argocd.argoproj.io/secret-type: cluster
+stringData:
+  name: proof-cluster
+  server: {{ .Values.clusterArn | quote }}
+  project: opspilot-proof
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ .Values.proofId }}-argocd-read
+rules:
+  - apiGroups: ["*"]
+    resources: ["*"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ .Values.proofId }}-argocd-read
+subjects:
+  - kind: Group
+    name: {{ printf "eks-access-entry:%s" .Values.argocdCapabilityRoleArn | quote }}
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: {{ .Values.proofId }}-argocd-read
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: opspilot-proof
+  namespace: argocd
+spec:
+  sourceRepos: [{{ .Values.repositoryUrl | quote }}]
+  destinations:
+    - namespace: opspilot-proof
+      server: {{ .Values.clusterArn | quote }}
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - { group: apps, kind: Deployment }
+    - { group: "", kind: Service }
+    - { group: networking.k8s.io, kind: Ingress }
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: opspilot-proof-health
+  namespace: argocd
+spec:
+  project: opspilot-proof
+  source:
+    repoURL: {{ .Values.repositoryUrl | quote }}
+    targetRevision: {{ .Values.repositoryCommit | quote }}
+    path: infra/proof/charts/health
+    helm:
+      valuesObject:
+        image: {{ .Values.image | quote }}
+        hostname: {{ .Values.hostname | quote }}
+        ingressClassName: {{ .Values.proofId | quote }}
+        operatorPrivateCidrs:
+          {{- range .Values.operatorPrivateCidrs }}
+          - {{ . | quote }}
+          {{- end }}
+  destination:
+    server: {{ .Values.clusterArn | quote }}
+    namespace: opspilot-proof
+  # No automated sync/prune: an authorized operator explicitly syncs this proof.

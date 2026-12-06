@@ -1,0 +1,6 @@
+# Deliberately incomplete. Supply a verified built image, issued certificate
+# through the bootstrap class, real private DNS name and routed source CIDRs.
+image: ""
+hostname: ""
+ingressClassName: ""
+operatorPrivateCidrs: []

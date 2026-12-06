@@ -1,0 +1,20 @@
+{
+  "extends": "../../frontend/tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "node"
+    ],
+    "typeRoots": [
+      "../../frontend/node_modules/@types"
+    ],
+    "noEmit": true
+  },
+  "include": [
+    "./**/*.ts",
+    "../../frontend/playwright.config.ts",
+    "../../frontend/playwright.answers.config.ts",
+    "../../frontend/playwright.tickets.config.ts",
+    "../../frontend/playwright.analytics.config.ts",
+    "../../frontend/playwright.security.config.ts"
+  ]
+}

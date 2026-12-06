@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: opspilot-cloud-runtime
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "opspilotCloud.labels" . | nindent 4 }}
+data:
+  OPSPILOT_ENV: production
+  OPSPILOT_DEV_IDENTITY: "false"
+  OPSPILOT_CLOUD_PROFILE: n22-cloud
+  OPSPILOT_CLOUD_SOURCE_COMMIT: {{ .Values.release.sourceCommit | quote }}
+  OPSPILOT_CLOUD_TELEMETRY_ENABLED: {{ .Values.telemetry.enabled | quote }}
+  OPSPILOT_CLOUD_ACCOUNT_ID: {{ .Values.accountId | quote }}
+  OPSPILOT_CLOUD_DEPLOYMENT_ID: {{ .Values.deploymentId | quote }}
+  OPSPILOT_CLOUD_RDS_HOST: {{ .Values.database.host | quote }}
+  OPSPILOT_CLOUD_DATABASE: {{ .Values.database.name | quote }}
+  AWS_REGION: ap-southeast-1
+  AWS_DEFAULT_REGION: ap-southeast-1
+  AWS_EC2_METADATA_DISABLED: "true"
+  OPSPILOT_COGNITO_ISSUER: {{ .Values.auth.issuer | quote }}
+  OPSPILOT_COGNITO_CLIENT_ID: {{ .Values.auth.clientId | quote }}
+  OPSPILOT_COGNITO_DOMAIN: {{ .Values.auth.domain | quote }}
+  OPSPILOT_AUTH_ORIGIN: {{ .Values.auth.origin | quote }}

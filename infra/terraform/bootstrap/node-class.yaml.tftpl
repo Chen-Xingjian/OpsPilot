@@ -1,0 +1,13 @@
+${yamlencode({
+  apiVersion = "eks.amazonaws.com/v1"
+  kind = "NodeClass"
+  metadata = { name = deployment_id }
+  spec = {
+    role = node_role_name
+    subnetSelectorTerms = [for subnet in private_subnet_ids : { id = subnet }]
+    securityGroupSelectorTerms = [{ id = node_security_group_id }]
+    ephemeralStorage = { size = "20Gi", iops = 3000, throughput = 125 }
+    advancedNetworking = { associatePublicIPAddress = false }
+    networkPolicy = "DefaultDeny"
+  }
+})}

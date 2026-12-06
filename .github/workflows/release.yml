@@ -1,0 +1,67 @@
+{
+  "name": "Release candidate preparation",
+  "on": {
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "release-candidate-${{ github.repository }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "prepare-candidate": {
+      "name": "prepare-candidate",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 60,
+      "environment": "opspilot-release-candidate",
+      "steps": [
+        {
+          "name": "Require explicitly configured default-branch preparation",
+          "env": {
+            "EVENT_NAME": "${{ github.event_name }}",
+            "REF": "${{ github.ref }}",
+            "DEFAULT_BRANCH": "${{ github.event.repository.default_branch }}",
+            "ENABLED": "${{ vars.OPSPILOT_CANDIDATE_PREPARATION_ENABLED }}"
+          },
+          "run": "python3 - <<'PY'\nimport os\nif os.environ['EVENT_NAME'] != 'workflow_dispatch' or os.environ['REF'] != 'refs/heads/' + os.environ['DEFAULT_BRANCH'] or os.environ['ENABLED'] != 'true':\n    raise SystemExit('Exact-target preparation is not enabled on this default branch')\nPY"
+        },
+        {
+          "name": "Checkout candidate",
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Install pinned uv",
+          "uses": "astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7",
+          "with": {
+            "version": "0.12.23",
+            "enable-cache": false
+          }
+        },
+        {
+          "name": "Install locked dependencies",
+          "run": "uv sync --locked"
+        },
+        {
+          "name": "Install pinned scanner",
+          "run": "uv run --locked python -m scripts.setup_container_tools"
+        },
+        {
+          "name": "Rebuild and inspect this checked-out candidate",
+          "env": {
+            "PYTHONPATH": "backend:."
+          },
+          "run": "uv run --locked python -m scripts.release_build --output qa/n22-release-dispatch"
+        },
+        {
+          "name": "Report trust boundary",
+          "run": "echo 'Preparation only: no AWS identity, registry publication, GitOps mutation, or release approval.'"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Platform prerequisite only. Apply separately under reviewed cluster authority.
+# This object is outside the application AppProject's namespace/resource scope.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: amazon-vpc-cni
+  namespace: kube-system
+data:
+  enable-network-policy-controller: "true"

@@ -1,0 +1,12 @@
+${yamlencode({
+  apiVersion = "v1"
+  kind = "Namespace"
+  metadata = {
+    name = namespace
+    labels = {
+      "opspilot.io/environment" = deployment_id
+      "pod-security.kubernetes.io/enforce" = "restricted"
+      "pod-security.kubernetes.io/enforce-version" = "v${kubernetes_version}"
+    }
+  }
+})}

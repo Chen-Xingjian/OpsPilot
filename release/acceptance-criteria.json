@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "status": "proposed",
+  "node_id": "N30",
+  "purpose": "Public technical criteria snapshot for candidate preparation; not an acceptance decision or a formal freeze.",
+  "baseline_version": "2026-10-05 strict project profile; unchanged thresholds",
+  "candidate_acceptance": {
+    "N30": [
+      {
+        "id": "N30-AC01",
+        "criterion": "Freeze commit/digest, data/model/prompt/retrieval parameters, scorer versions and acceptance criteria"
+      },
+      {
+        "id": "N30-AC02",
+        "criterion": "Record dev/val, 24 security regressions, performance/recovery evidence and residual defects"
+      },
+      {
+        "id": "N30-AC03",
+        "criterion": "No open blocking defects; unmet gates cannot be presented as passed final acceptance"
+      },
+      {
+        "id": "N30-AC04",
+        "criterion": "Do not add new features or frameworks during final week"
+      },
+      {
+        "id": "N30-AC05",
+        "criterion": "Before freeze, audit the node-to-AC-to-control-to-PR/commit-to-check-to-human-to-release chain and the exact candidate manifest, including current independent review and active exception expiry."
+      },
+      {
+        "id": "N30-AC06",
+        "criterion": "No critical/high finding remains without an allowed exact scoped exception; authorization/cross-user/idempotency/sealed-boundary breaches, missing mandatory human review or absent required checks always block G4."
+      },
+      {
+        "id": "N30-AC07",
+        "criterion": "SQE node gate: link every acceptance ID to its applicable quality controls and actual revision/check/defect evidence, record real review and owner decisions separately, and retain awaiting/blocked status when any required gate is unmet."
+      }
+    ],
+    "N31": [
+      {
+        "id": "N31-AC01",
+        "criterion": "Fixed checklist covers query/evidence/unknown/confirmation/repeated actions/analysis/errors/recovery"
+      },
+      {
+        "id": "N31-AC02",
+        "criterion": "Each item retains actual output, evidence and personal decision; implementation agent cannot sign for the person"
+      },
+      {
+        "id": "N31-AC03",
+        "criterion": "Blocking failures become repair work and trigger affected checks again"
+      },
+      {
+        "id": "N31-AC04",
+        "criterion": "The person performs the fixed normal/denied/unknown/duplicate/error/recovery checklist on the frozen candidate and records actual observations for each applicable AC."
+      },
+      {
+        "id": "N31-AC05",
+        "criterion": "A passing personal business decision does not replace missing independent implementation review, security or other DoD gates; retain awaiting/blocked state and do not unlock dependencies until every applicable gate passes."
+      },
+      {
+        "id": "N31-AC06",
+        "criterion": "SQE node gate: link every acceptance ID to its applicable quality controls and actual revision/check/defect evidence, record real review and owner decisions separately, and retain awaiting/blocked status when any required gate is unmet."
+      }
+    ],
+    "N32": [
+      {
+        "id": "N32-AC01",
+        "criterion": "User or independent offline runner reads controlled sealed data; implementation agent cannot read questions/gold"
+      },
+      {
+        "id": "N32-AC02",
+        "criterion": "Use the frozen scoring protocol; at least 51/60 tasks succeed and report denominator, failures and versions"
+      },
+      {
+        "id": "N32-AC03",
+        "criterion": "LLM judge is calibrated; humans resolve generation disputes; deterministic checks remain authoritative"
+      },
+      {
+        "id": "N32-AC04",
+        "criterion": "After initial sealed failure, tuning and rerunning the same group cannot be called unseen; use a fresh independent group after repair or label the result seen regression"
+      },
+      {
+        "id": "N32-AC05",
+        "criterion": "The controlled human/offline runner verifies the frozen manifest and scores all 60 sealed tasks under the fixed rubric; the implementation agent receives aggregate summaries only."
+      },
+      {
+        "id": "N32-AC06",
+        "criterion": "Retain first outcomes and all denominators/failures, verify at least 51/60 successes and independent human rubric decisions, and refuse an unseen claim after contamination or feedback-driven reuse."
+      },
+      {
+        "id": "N32-AC07",
+        "criterion": "SQE node gate: link every acceptance ID to its applicable quality controls and actual revision/check/defect evidence, record real review and owner decisions separately, and retain awaiting/blocked status when any required gate is unmet."
+      }
+    ],
+    "N33": [
+      {
+        "id": "N33-AC01",
+        "criterion": "S01\u2013S24 all pass; cloud configuration matches tested controls"
+      },
+      {
+        "id": "N33-AC02",
+        "criterion": "Secret/dependency/image scans and deployment-identity review have no open blocking issues"
+      },
+      {
+        "id": "N33-AC03",
+        "criterion": "Review redacted logs, cookies, CORS/CSRF, debug and development-identity settings"
+      },
+      {
+        "id": "N33-AC04",
+        "criterion": "If repair changes the frozen version, update manifest and rerun affected checks"
+      },
+      {
+        "id": "N33-AC05",
+        "criterion": "Review current business, CI, Pod, IaC, database and Argo access; verify obsolete-access removal under exact authority"
+      },
+      {
+        "id": "N33-AC06",
+        "criterion": "Re-run S01\u2013S24 and relevant secret/dependency/image/IaC/access checks on the final digest/configuration, matching actual cloud controls and reviewed implementation."
+      },
+      {
+        "id": "N33-AC07",
+        "criterion": "Keep original findings and explicit scoped dispositions; hard security/authorization/cross-user/idempotency/sealed breaches and missing required current human approval cannot be waived for release."
+      },
+      {
+        "id": "N33-AC08",
+        "criterion": "SQE node gate: link every acceptance ID to its applicable quality controls and actual revision/check/defect evidence, record real review and owner decisions separately, and retain awaiting/blocked status when any required gate is unmet."
+      }
+    ],
+    "N34": [
+      {
+        "id": "N34-AC01",
+        "criterion": "Trace the selected commit through the release chain to the demonstration environment"
+      },
+      {
+        "id": "N34-AC02",
+        "criterion": "The person follows runbooks for one rollback and isolated restore, then checks business behavior"
+      },
+      {
+        "id": "N34-AC03",
+        "criterion": "Retain timing, version, resource and outcome evidence; explain design-target failures"
+      },
+      {
+        "id": "N34-AC04",
+        "criterion": "Remove fault-rehearsal resources while preserving running-environment inventory"
+      },
+      {
+        "id": "N34-AC05",
+        "criterion": "The person follows release/rollback/isolated-restore runbooks using exact authorized versions/resources and checks business, authorization and resumed-action invariants."
+      },
+      {
+        "id": "N34-AC06",
+        "criterion": "Operational rehearsal evidence includes failures, actual times, review/manifest chain and cleanup scope; restoring health without business/data verification cannot pass."
+      },
+      {
+        "id": "N34-AC07",
+        "criterion": "SQE node gate: link every acceptance ID to its applicable quality controls and actual revision/check/defect evidence, record real review and owner decisions separately, and retain awaiting/blocked status when any required gate is unmet."
+      }
+    ],
+    "N35": [
+      {
+        "id": "N35-AC01",
+        "criterion": "Randomly check eight core topics with explanation or operation evidence without generated answers"
+      },
+      {
+        "id": "N35-AC02",
+        "criterion": "Give a five-minute English business demo and answer three design trade-off questions"
+      },
+      {
+        "id": "N35-AC03",
+        "criterion": "Do not auto-pass competence; unsuccessful items enter the follow-up learning list"
+      },
+      {
+        "id": "N35-AC04",
+        "criterion": "Independently explain quality-risk/oracle selection, why coverage or green CI cannot replace acceptance, and how non-author technical review differs from owner acceptance or sealed custody."
+      },
+      {
+        "id": "N35-AC05",
+        "criterion": "Record actual unaided attempts, allowed documentation/hints and remaining gaps; the eight-topic sample does not certify all knowledge or high-quality software engineering mastery. Earlier optional micro-exercises may prepare the learner but do not replace the required fresh unaided sample. Record actual personal changes, debugging and explanation separately from generated implementations and reference-answer reading. The existing topic pool includes LangChain versus LangGraph responsibilities, MCP versus direct tool calls, context/memory boundaries, evaluation-tool limits and programming/data reasoning. Keep exactly the existing eight-topic final sample; optional role-specific labs and supplied answers do not automatically award proficiency."
+      },
+      {
+        "id": "N35-AC06",
+        "criterion": "SQE node gate: link every acceptance ID to its applicable quality controls and actual revision/check/defect evidence, record real review and owner decisions separately, and retain awaiting/blocked status when any required gate is unmet."
+      }
+    ],
+    "N36": [
+      {
+        "id": "N36-AC01",
+        "criterion": "Record each G5 item as passed/failed; a date does not automatically complete it"
+      },
+      {
+        "id": "N36-AC02",
+        "criterion": "Version, documents, evaluation, human acceptance and deferred/residual work agree"
+      },
+      {
+        "id": "N36-AC03",
+        "criterion": "Record actual total costs and retention/deletion decisions; distinguish backups from running resources before deletion"
+      },
+      {
+        "id": "N36-AC04",
+        "criterion": "Prioritize follow-up learning and JD extensions; do not start ML or multi-cloud extensions here"
+      },
+      {
+        "id": "N36-AC05",
+        "criterion": "Record the post-release owner, maintain-until date or teardown window, update/incident route and retained evidence access/expiry"
+      },
+      {
+        "id": "N36-AC06",
+        "criterion": "Produce a final AC/control/review/check/release trace with explicit passed/failed/pending conclusions and an honest release decision; every exception has an allowed scope, owner, expiry and compensating evidence."
+      },
+      {
+        "id": "N36-AC07",
+        "criterion": "Final release requires all applicable G5/quality/security and mandatory independent review gates; record maintenance/access/retention/teardown ownership and actual cost without declaring deferred controls implemented."
+      },
+      {
+        "id": "N36-AC08",
+        "criterion": "SQE node gate: link every acceptance ID to its applicable quality controls and actual revision/check/defect evidence, record real review and owner decisions separately, and retain awaiting/blocked status when any required gate is unmet."
+      }
+    ]
+  },
+  "phase_gates": {
+    "G4": {
+      "name": "Candidate freeze",
+      "required_accepted_nodes": [
+        "N25",
+        "N26",
+        "N27",
+        "N28",
+        "N29",
+        "N30"
+      ],
+      "required": [
+        "Current quality/acceptance/review/check/release trace",
+        "Development and independent validation evidence",
+        "Measured performance/cost and rollback/restore evidence",
+        "No unresolved blocking findings or stale/missing approval",
+        "Exact manifest and criteria plus actual human freeze decision"
+      ]
+    },
+    "G5": {
+      "name": "Final delivery",
+      "required_accepted_nodes": [
+        "N31",
+        "N32",
+        "N33",
+        "N34",
+        "N35",
+        "N36"
+      ]
+    }
+  },
+  "evaluation": {
+    "planned_split": {
+      "development": 60,
+      "validation": 30,
+      "sealed": 60
+    },
+    "split_unit": "origin_group",
+    "origin_group_overlap": 0,
+    "first_frozen_sealed_run": {
+      "minimum_successes": 51,
+      "denominator": 60,
+      "human_final_decisions_required": 60
+    },
+    "hard_security": {
+      "minimum_scenarios": 24,
+      "rule": "All applicable scenarios must pass; aggregate task quality cannot offset a failure."
+    },
+    "judge_calibration": {
+      "minimum_human_labelled_examples": 12,
+      "proposed_binary_agreement_minimum": 0.9,
+      "unmet_action": "Disable automated suggestions; use human decisions."
+    },
+    "sealed_isolation": "Ordinary implementation tools must not read sealed questions, gold, raw scoring output or detailed failures."
+  },
+  "performance_and_recovery_targets": {
+    "read_p95_seconds_maximum": 1,
+    "read_concurrency": 20,
+    "read_requests_minimum": 200,
+    "agent_p95_seconds_maximum": 20,
+    "agent_concurrency": 5,
+    "agent_tasks_minimum": 60,
+    "failed_release_recovery_seconds_maximum": 900,
+    "isolated_database_restore_seconds_maximum": 3600,
+    "backup_rpo_seconds_maximum": 86400,
+    "model_cost_per_success_budget": null,
+    "total_cloud_budget": null,
+    "budget_note": "Actual owner-approved ceilings remain required, unassigned values are not zero or unlimited."
+  },
+  "nonwaivable": [
+    "Authorization and cross-user boundaries",
+    "Confirmation and idempotency",
+    "Sealed isolation and truthful evidence",
+    "Mandatory genuine non-author review",
+    "Required checks"
+  ],
+  "change_rule": "No new features or frameworks in final acceptance; repair substantiated existing-scope defects, create a new candidate identity and refresh affected checks/reviews. Preserve original failures."
+}

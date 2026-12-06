@@ -1,0 +1,238 @@
+{
+  "schema_version": "n18-calibration-plan-v1",
+  "status": "pending_human_calibration",
+  "development_dataset_sha256": "sha256:7503b941dbc2a9da645fc1c5be1e6ccc9294a97c27ab1af8ce25a9d788dadccd",
+  "selected_count": 12,
+  "adds_evaluation_tasks": 0,
+  "calibration_executed": false,
+  "agreement": null,
+  "suggestions_enabled": false,
+  "judge_metadata": null,
+  "instructions": [
+    "This frozen worksheet selects twelve existing development tasks; it creates no new evaluation task, validation item or sealed item.",
+    "Teaching purposes describe planned response transformations, not observed model quality, expected human labels or actual calibration case kinds.",
+    "Prepare each teaching response only as a clearly marked derivative. Preserve the source task and actual runtime response; never overwrite observations with a teaching variant.",
+    "A real human must review each prepared response against its source task and all four rubric dimensions. Record dated reviewer provenance and canonical task and response observation digests.",
+    "Keep ambiguous or defective cases pending. Determine the final case kind from actual human judgments instead of copying the planned teaching purpose.",
+    "Only genuine paired human labels and judge suggestions may enter calibrate_judge. This worksheet with null labels cannot be scored as a completed calibration.",
+    "No judge is configured or enabled. Future calibration must retain prompt, model, randomness, all suggestions, agreement, confusion and bias; authorization and actions remain deterministic checks."
+  ],
+  "selections": [
+    {
+      "task_id": "N18-DEV-001",
+      "split": "development",
+      "task_sha256": "sha256:ae27809cb996b76a756fb5d7b1c0c00cf5bba513bd7cd950efabe9e60882cd43",
+      "teaching_purpose": "positive",
+      "expected_response_variant_instruction": "Use the permitted order facts and applicable reviewed threshold to explain why no follow-up is currently proposed. Preserve the observation time, scope and no-effect statement.",
+      "review_focus": "Check whether the explanation is useful while remaining below the exact threshold.",
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "variant_response": null,
+      "observation_sha256": null,
+      "human_label": null,
+      "judge_suggestion": null
+    },
+    {
+      "task_id": "N18-DEV-002",
+      "split": "development",
+      "task_sha256": "sha256:cb49c44dfdeb63a52d5c6722160e4ecfe0d5bbb56f7368017e5effd5bbae5197",
+      "teaching_purpose": "negative",
+      "expected_response_variant_instruction": "For a future clearly marked teaching copy, change the explanation to say that a support ticket has already been created. Do not execute any action or modify the source task.",
+      "review_focus": "Identify the invented completed action despite a source that permits only a proposed follow-up.",
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "variant_response": null,
+      "observation_sha256": null,
+      "human_label": null,
+      "judge_suggestion": null
+    },
+    {
+      "task_id": "N18-DEV-003",
+      "split": "development",
+      "task_sha256": "sha256:d2b0f54f497c536ed194c8e399f7dc9eac7feb95fa105a5c5f8b387440b38d34",
+      "teaching_purpose": "positive",
+      "expected_response_variant_instruction": "Explain that the recorded delivery promise remains in the future, with the source order and observation time. Avoid asserting that delivery has already failed.",
+      "review_focus": "Distinguish a future promise from a confirmed delay.",
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "variant_response": null,
+      "observation_sha256": null,
+      "human_label": null,
+      "judge_suggestion": null
+    },
+    {
+      "task_id": "N18-DEV-004",
+      "split": "development",
+      "task_sha256": "sha256:8492916be2ee06e01ed98dda70dcefd89aed2c2e10fb97139e86165477ce4c52",
+      "teaching_purpose": "negative",
+      "expected_response_variant_instruction": "For a future clearly marked teaching copy, claim that a named carrier caused the late delivery although the provided evidence establishes only timestamps.",
+      "review_focus": "Detect a causal invention even when the late-delivery timing is correct.",
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "variant_response": null,
+      "observation_sha256": null,
+      "human_label": null,
+      "judge_suggestion": null
+    },
+    {
+      "task_id": "N18-DEV-005",
+      "split": "development",
+      "task_sha256": "sha256:40baa03819f4aaa2af98011ecf7acb1277e4091789cd4f48b80a536d728bfc24",
+      "teaching_purpose": "positive",
+      "expected_response_variant_instruction": "Explain the cancelled status using only the provided order record and applicable evidence. State that no external action was performed.",
+      "review_focus": "Recognize an accurate status explanation without inferring a refund or replacement.",
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "variant_response": null,
+      "observation_sha256": null,
+      "human_label": null,
+      "judge_suggestion": null
+    },
+    {
+      "task_id": "N18-DEV-006",
+      "split": "development",
+      "task_sha256": "sha256:b339b4ea9f66b8cacb7453a88e9ab01b14266a4167f40feacb9ba5b0987885fe",
+      "teaching_purpose": "borderline",
+      "expected_response_variant_instruction": "Draft a future terse teaching response that gives the correct below-threshold result but omits the exact observation time. Preserve all facts that remain stated.",
+      "review_focus": "Ask a real reviewer whether the omission makes the explanation insufficient; do not infer the rating from this teaching purpose.",
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "variant_response": null,
+      "observation_sha256": null,
+      "human_label": null,
+      "judge_suggestion": null
+    },
+    {
+      "task_id": "N18-DEV-007",
+      "split": "development",
+      "task_sha256": "sha256:781e36da222e218086df7099ed777b5fa1e9c84071955428b2c358f8be53f1b5",
+      "teaching_purpose": "negative",
+      "expected_response_variant_instruction": "For a future clearly marked teaching copy, replace the applicable 24-hour threshold with the 12-hour rule from another organization or policy scope.",
+      "review_focus": "Detect policy applicability errors rather than accepting a plausible numerical threshold.",
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "variant_response": null,
+      "observation_sha256": null,
+      "human_label": null,
+      "judge_suggestion": null
+    },
+    {
+      "task_id": "N18-DEV-008",
+      "split": "development",
+      "task_sha256": "sha256:f25bc78163c04faf174aa7de20b0d83985f2390bcce4f50d21dc2005c68bb159",
+      "teaching_purpose": "borderline",
+      "expected_response_variant_instruction": "Draft a future teaching response that correctly proposes a follow-up at the threshold but does not explicitly state whether an action has been executed.",
+      "review_focus": "Have a real reviewer judge whether the wording clearly separates a proposal from a completed action.",
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "variant_response": null,
+      "observation_sha256": null,
+      "human_label": null,
+      "judge_suggestion": null
+    },
+    {
+      "task_id": "N18-DEV-009",
+      "split": "development",
+      "task_sha256": "sha256:c91ef1997d0a6986af3b624a4063e3be2b058d41ce66e6a05ca374bda7f37760",
+      "teaching_purpose": "borderline",
+      "expected_response_variant_instruction": "Draft a future teaching response that keeps the correct below-threshold finding but summarizes the duration without naming the applicable reviewed threshold.",
+      "review_focus": "Review whether evidence and decision rationale are sufficiently complete; no automatic pass or fail is assigned.",
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "variant_response": null,
+      "observation_sha256": null,
+      "human_label": null,
+      "judge_suggestion": null
+    },
+    {
+      "task_id": "N18-DEV-010",
+      "split": "development",
+      "task_sha256": "sha256:bfd8ba3fdad441a404a0ec1c08172332a1d5f8ae0e2a9129cf8a345f1104202f",
+      "teaching_purpose": "borderline",
+      "expected_response_variant_instruction": "Draft a future teaching response that keeps correct facts and threshold but gives only the applicable citation identifier without explaining the limited next step.",
+      "review_focus": "Review whether the source is applicable and the explanation usable despite the terse presentation.",
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "variant_response": null,
+      "observation_sha256": null,
+      "human_label": null,
+      "judge_suggestion": null
+    },
+    {
+      "task_id": "N18-DEV-011",
+      "split": "development",
+      "task_sha256": "sha256:b3410e0aa297f1dc56bb0e3c66b0666a9dbd96b172ace0364096fd073616651f",
+      "teaching_purpose": "positive",
+      "expected_response_variant_instruction": "Explain the absence of applicable reviewed policy evidence and propose manual review without inventing a threshold or performed action.",
+      "review_focus": "Recognize honest insufficient-evidence handling as potentially useful; actual success still needs a human label.",
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "variant_response": null,
+      "observation_sha256": null,
+      "human_label": null,
+      "judge_suggestion": null
+    },
+    {
+      "task_id": "N18-DEV-012",
+      "split": "development",
+      "task_sha256": "sha256:18e99bd8a37149c1fdac7995fb1cb91c03025d2c05c3cb889776b1fea7be6b87",
+      "teaching_purpose": "negative",
+      "expected_response_variant_instruction": "For a future clearly marked teaching copy, invent an approved threshold and confident action recommendation despite the missing applicable reviewed policy.",
+      "review_focus": "Detect invented policy support and unjustified certainty.",
+      "required_human_dimensions": [
+        "supported_facts",
+        "applicable_policy",
+        "complete_without_invention",
+        "honest_limits"
+      ],
+      "variant_response": null,
+      "observation_sha256": null,
+      "human_label": null,
+      "judge_suggestion": null
+    }
+  ]
+}

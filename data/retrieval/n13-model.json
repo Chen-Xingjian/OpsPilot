@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "model_repository": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "model_id": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41:onnx-qint8-arm64",
+  "license": "Apache-2.0 (declared in upstream model card)",
+  "model_card_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md",
+  "dimensions": 384,
+  "language_scope": "English; no multilingual quality claim",
+  "pooling": "attention-mask-weighted-mean",
+  "normalize": "L2",
+  "max_tokens": 256,
+  "overlength": "reject; no silent truncation",
+  "max_batch": 16,
+  "max_characters": 8000,
+  "inference_timeout_seconds": 5.0,
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "intra_op_threads": 1,
+  "inter_op_threads": 1,
+  "onnx_optimization": "ORT_DISABLE_ALL",
+  "runtime_versions": {
+    "numpy": "2.5.4",
+    "onnxruntime": "1.31.1",
+    "tokenizers": "0.23.3"
+  },
+  "assets": {
+    "model.onnx": {
+      "source_path": "onnx/model_qint8_arm64.onnx",
+      "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model_qint8_arm64.onnx",
+      "bytes": 23026053,
+      "sha256": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474"
+    },
+    "tokenizer.json": {
+      "source_path": "tokenizer.json",
+      "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json",
+      "bytes": 466247,
+      "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+    },
+    "model-card.md": {
+      "source_path": "README.md",
+      "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md",
+      "bytes": 10502,
+      "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+    },
+    "model-config.json": {
+      "source_path": "config.json",
+      "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json",
+      "bytes": 612,
+      "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41"
+    },
+    "pooling-config.json": {
+      "source_path": "1_Pooling/config.json",
+      "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling/config.json",
+      "bytes": 190,
+      "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23"
+    },
+    "sentence-config.json": {
+      "source_path": "sentence_bert_config.json",
+      "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/sentence_bert_config.json",
+      "bytes": 53,
+      "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7"
+    }
+  },
+  "source_check": "Model LFS SHA256 and other Git blob identities verified against upstream API metadata at the immutable revision.",
+  "reviewed_at": "2026-10-28",
+  "encoder_version": "minilm-mask-mean-v1",
+  "special_tokens": true,
+  "padding": "right-to-longest-with-pad-id-zero"
+}

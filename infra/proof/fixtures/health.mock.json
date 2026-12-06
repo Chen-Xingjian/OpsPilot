@@ -1,0 +1,8 @@
+{
+  "image": "111122223333.dkr.ecr.ap-southeast-1.amazonaws.com/mock-only@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "hostname": "health.example.invalid",
+  "ingressClassName": "opspilot-proof-mock",
+  "operatorPrivateCidrs": [
+    "10.99.0.0/24"
+  ]
+}

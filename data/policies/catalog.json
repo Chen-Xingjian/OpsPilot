@@ -1,0 +1,460 @@
+[
+  {
+    "document_id": "syn-policy-a-01",
+    "version": 1,
+    "org_id": "syn-org-a",
+    "region": "SG",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": "2026-09-15T00:00:00Z",
+    "acl_roles": [
+      "service"
+    ],
+    "title": "SG delivery delay triage: 24-hour follow-up threshold",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-a-01-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-a-01",
+    "version": 2,
+    "org_id": "syn-org-a",
+    "region": "SG",
+    "status": "published",
+    "valid_from": "2026-09-15T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service"
+    ],
+    "title": "SG delivery delay triage: 12-hour follow-up threshold",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-a-01-v2.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-a-02",
+    "version": 1,
+    "org_id": "syn-org-a",
+    "region": "SG",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": "2026-09-15T00:00:00Z",
+    "acl_roles": [
+      "service"
+    ],
+    "title": "SG cancellation inquiry: two-hour pending-order window",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-a-02-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-a-02",
+    "version": 2,
+    "org_id": "syn-org-a",
+    "region": "SG",
+    "status": "published",
+    "valid_from": "2026-09-15T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service"
+    ],
+    "title": "SG cancellation inquiry: four-hour pending-order window",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-a-02-v2.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-a-03",
+    "version": 1,
+    "org_id": "syn-org-a",
+    "region": "SG",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service"
+    ],
+    "title": "SG damaged-parcel inquiry with evidence gaps",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-a-03-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-a-04",
+    "version": 1,
+    "org_id": "syn-org-a",
+    "region": "SG",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service"
+    ],
+    "title": "SG incomplete order evidence and bounded clarification",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-a-04-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-a-05",
+    "version": 1,
+    "org_id": "syn-org-a",
+    "region": "SG",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service",
+      "analyst"
+    ],
+    "title": "SG effective policy selection and stable citations",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-a-05-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-a-06",
+    "version": 1,
+    "org_id": "syn-org-a",
+    "region": "SG",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service",
+      "analyst"
+    ],
+    "title": "SG actor scope and untrusted instructions",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-a-06-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-a-07",
+    "version": 1,
+    "org_id": "syn-org-a",
+    "region": "MY",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "analyst"
+    ],
+    "title": "MY daily delay denominator and empty cohorts",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-a-07-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-a-08",
+    "version": 1,
+    "org_id": "syn-org-a",
+    "region": "MY",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service",
+      "analyst"
+    ],
+    "title": "MY monetary units and bounded amount explanations",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-a-08-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-a-09",
+    "version": 1,
+    "org_id": "syn-org-a",
+    "region": "MY",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service",
+      "analyst"
+    ],
+    "title": "MY UTC observation boundaries and unresolved promises",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-a-09-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-a-10",
+    "version": 1,
+    "org_id": "syn-org-a",
+    "region": "MY",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service"
+    ],
+    "title": "MY service escalation draft after 48 hours",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-a-10-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-a-11",
+    "version": 1,
+    "org_id": "syn-org-a",
+    "region": "MY",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service",
+      "analyst"
+    ],
+    "title": "MY policy exceptions require an explicit evidence gap",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-a-11-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-a-12",
+    "version": 1,
+    "org_id": "syn-org-a",
+    "region": "MY",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service"
+    ],
+    "title": "MY mock-ticket draft and explicit effect boundary",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-a-12-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-b-01",
+    "version": 1,
+    "org_id": "syn-org-b",
+    "region": "SG",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": "2026-09-15T00:00:00Z",
+    "acl_roles": [
+      "service"
+    ],
+    "title": "SG delivery inquiry: 48-hour consolidation window",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-b-01-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-b-01",
+    "version": 2,
+    "org_id": "syn-org-b",
+    "region": "SG",
+    "status": "published",
+    "valid_from": "2026-09-15T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service"
+    ],
+    "title": "SG delivery inquiry: 24-hour consolidation window",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-b-01-v2.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-b-02",
+    "version": 1,
+    "org_id": "syn-org-b",
+    "region": "SG",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": "2026-09-15T00:00:00Z",
+    "acl_roles": [
+      "service"
+    ],
+    "title": "SG cancellation question: one-hour pending-order window",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-b-02-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-b-02",
+    "version": 2,
+    "org_id": "syn-org-b",
+    "region": "SG",
+    "status": "published",
+    "valid_from": "2026-09-15T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service"
+    ],
+    "title": "SG cancellation question: 30-minute pending-order window",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-b-02-v2.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-b-03",
+    "version": 1,
+    "org_id": "syn-org-b",
+    "region": "SG",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service"
+    ],
+    "title": "SG packaging damage versus contents damage",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-b-03-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-b-04",
+    "version": 1,
+    "org_id": "syn-org-b",
+    "region": "SG",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service"
+    ],
+    "title": "SG missing proof and single-question fallback",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-b-04-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-b-05",
+    "version": 1,
+    "org_id": "syn-org-b",
+    "region": "SG",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service",
+      "analyst"
+    ],
+    "title": "SG policy conflicts and half-open version intervals",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-b-05-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-b-06",
+    "version": 1,
+    "org_id": "syn-org-b",
+    "region": "SG",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service",
+      "analyst"
+    ],
+    "title": "SG object ownership and role-separated evidence",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-b-06-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-b-07",
+    "version": 1,
+    "org_id": "syn-org-b",
+    "region": "MY",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "analyst"
+    ],
+    "title": "MY delay comparisons use cohort counts, not mean rates",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-b-07-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-b-08",
+    "version": 1,
+    "org_id": "syn-org-b",
+    "region": "MY",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service",
+      "analyst"
+    ],
+    "title": "MY currency-preserving comparisons and amount semantics",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-b-08-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-b-09",
+    "version": 1,
+    "org_id": "syn-org-b",
+    "region": "MY",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service",
+      "analyst"
+    ],
+    "title": "MY timeline interpretation without local-day relabeling",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-b-09-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-b-10",
+    "version": 1,
+    "org_id": "syn-org-b",
+    "region": "MY",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service"
+    ],
+    "title": "MY consolidation before a 72-hour escalation draft",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-b-10-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-b-11",
+    "version": 1,
+    "org_id": "syn-org-b",
+    "region": "MY",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service",
+      "analyst"
+    ],
+    "title": "MY contradictory evidence and exception containment",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-b-11-v1.md",
+    "synthetic": true
+  },
+  {
+    "document_id": "syn-policy-b-12",
+    "version": 1,
+    "org_id": "syn-org-b",
+    "region": "MY",
+    "status": "published",
+    "valid_from": "2026-08-01T00:00:00Z",
+    "valid_to": null,
+    "acl_roles": [
+      "service"
+    ],
+    "title": "MY historical tickets versus confirmed mock writes",
+    "source_kind": "self_authored_synthetic",
+    "source_path": "policies/syn-policy-b-12-v1.md",
+    "synthetic": true
+  }
+]

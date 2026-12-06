@@ -1,0 +1,6 @@
+apiVersion: v2
+name: opspilot-cloud
+description: Explicit cloud runtime configuration; requires approved external prerequisites.
+type: application
+version: 0.1.0
+appVersion: n22

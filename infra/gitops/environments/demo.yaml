@@ -1,0 +1,4 @@
+# Deliberately unconfigured. No image, account, secret ARN, network or hostname
+# is selected by this file. The cloud chart rejects these absent values.
+# Replace with exact reviewed non-secret configuration in a dedicated promotion.
+{}

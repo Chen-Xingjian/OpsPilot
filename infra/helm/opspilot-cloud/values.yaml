@@ -1,0 +1,63 @@
+# Deliberately incomplete: helm template/install fails until exact reviewed values are supplied.
+{
+  "deploymentId": "",
+  "accountId": "",
+  "nodePool": "",
+  "release": {
+    "sourceCommit": "",
+    "platform": "linux/amd64"
+  },
+  "images": {
+    "backend": {
+      "repository": "",
+      "digest": ""
+    },
+    "web": {
+      "repository": "",
+      "digest": ""
+    }
+  },
+  "database": {
+    "host": "",
+    "name": ""
+  },
+  "secretArns": {
+    "api": "",
+    "worker": ""
+  },
+  "auth": {
+    "origin": "",
+    "issuer": "",
+    "clientId": "",
+    "domain": ""
+  },
+  "tls": {
+    "apiSecretName": "",
+    "webSecretName": ""
+  },
+  "rdsCaConfigMap": "",
+  "ingress": {
+    "className": "",
+    "host": "",
+    "securityGroupId": ""
+  },
+  "network": {
+    "dnsCIDR": "",
+    "albCIDRs": [],
+    "rdsCIDRs": [],
+    "apiHttpsCIDRs": [],
+    "workerHttpsCIDRs": []
+  },
+  "telemetry": {
+    "enabled": false
+  },
+  "model": {
+    "enabled": false,
+    "modelId": "",
+    "approvedDestinationRegions": [],
+    "authorizationReference": "",
+    "budgetUsd": "",
+    "estimatedCallUsd": "",
+    "maxCalls": 1
+  }
+}

@@ -1,0 +1,142 @@
+{{- range $role := list "api" "worker" }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opspilot-{{ $role }}
+  namespace: {{ $.Release.Namespace }}
+  labels:
+    {{- include "opspilotCloud.labels" $ | nindent 4 }}
+spec:
+  replicas: 1
+  revisionHistoryLimit: 2
+  progressDeadlineSeconds: 300
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: opspilot-{{ $role }}
+      app.kubernetes.io/instance: {{ $.Release.Name | quote }}
+  template:
+    metadata:
+      labels:
+        {{- include "opspilotCloud.labels" $ | nindent 8 }}
+        app.kubernetes.io/name: opspilot-{{ $role }}
+        opspilot.io/role: {{ $role }}
+      annotations:
+        opspilot.io/source-commit: {{ $.Values.release.sourceCommit | quote }}
+        opspilot.io/platform: {{ $.Values.release.platform | quote }}
+        checksum/runtime: {{ include (print $.Template.BasePath "/configmap.yaml") $ | sha256sum }}
+    spec:
+      serviceAccountName: opspilot-{{ $role }}
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      nodeSelector:
+        kubernetes.io/arch: amd64
+        opspilot.io/pool: {{ $.Values.nodePool | quote }}
+      terminationGracePeriodSeconds: 45
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: {{ $role }}
+          image: {{ printf "%s@%s" $.Values.images.backend.repository $.Values.images.backend.digest | quote }}
+          imagePullPolicy: IfNotPresent
+          command: [python, -m, app.cloud, {{ $role }}]
+          envFrom:
+            - configMapRef:
+                name: opspilot-cloud-runtime
+          env:
+            - name: OPSPILOT_CLOUD_ROLE
+              value: {{ $role }}
+            - name: OPSPILOT_CLOUD_SECRET_ARN
+              value: {{ index $.Values.secretArns $role | quote }}
+            - name: OPSPILOT_CLOUD_MODEL_ENABLED
+              value: {{ and (eq $role "api") $.Values.model.enabled | quote }}
+            {{- if and (eq $role "api") $.Values.model.enabled }}
+            - name: OPSPILOT_CLOUD_MODEL_ID
+              value: {{ $.Values.model.modelId | quote }}
+            - name: OPSPILOT_CLOUD_MODEL_REGIONS
+              value: {{ join "," $.Values.model.approvedDestinationRegions | quote }}
+            - name: OPSPILOT_CLOUD_MODEL_AUTHORIZATION_REFERENCE
+              value: {{ $.Values.model.authorizationReference | quote }}
+            - name: OPSPILOT_CLOUD_MODEL_BUDGET_USD
+              value: {{ $.Values.model.budgetUsd | quote }}
+            - name: OPSPILOT_CLOUD_MODEL_ESTIMATED_CALL_USD
+              value: {{ $.Values.model.estimatedCallUsd | quote }}
+            - name: OPSPILOT_CLOUD_MODEL_MAX_CALLS
+              value: {{ $.Values.model.maxCalls | quote }}
+            {{- end }}
+          securityContext:
+            {{- include "opspilotCloud.containerSecurity" $ | nindent 12 }}
+          resources:
+            requests: {cpu: 250m, memory: 384Mi}
+            limits: {cpu: "1", memory: 1Gi}
+          startupProbe:
+            exec:
+              command: [python, -m, app.cloud, probe-{{ $role }}]
+            periodSeconds: 10
+            timeoutSeconds: {{ if eq $role "api" }}20{{ else }}10{{ end }}
+            failureThreshold: 18
+          readinessProbe:
+            exec:
+              command: [python, -m, app.cloud, probe-{{ $role }}]
+            periodSeconds: 15
+            timeoutSeconds: {{ if eq $role "api" }}20{{ else }}10{{ end }}
+            failureThreshold: 2
+          livenessProbe:
+            {{- if eq $role "api" }}
+            httpGet: {path: /api/health, port: 8000, scheme: HTTPS}
+            {{- else }}
+            exec:
+              command: [python, -m, app.cloud, probe-worker, --liveness]
+            {{- end }}
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          {{- if eq $role "api" }}
+          ports:
+            - {name: https, containerPort: 8000}
+          {{- end }}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+            - {name: rds-ca, mountPath: /run/opspilot/rds-ca, readOnly: true}
+            {{- if eq $role "api" }}
+            - {name: tls, mountPath: /run/opspilot/cloud-tls, readOnly: true}
+            {{- end }}
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 64Mi}
+        - name: rds-ca
+          configMap:
+            name: {{ $.Values.rdsCaConfigMap | quote }}
+            items: [{key: bundle.pem, path: bundle.pem}]
+        {{- if eq $role "api" }}
+        - name: tls
+          secret:
+            secretName: {{ $.Values.tls.apiSecretName | quote }}
+            defaultMode: 288
+            items:
+              - {key: tls.crt, path: tls.crt}
+              - {key: tls.key, path: tls.key}
+        {{- end }}
+{{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: opspilot-api
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "opspilotCloud.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: opspilot-api
+    app.kubernetes.io/instance: {{ .Release.Name | quote }}
+  ports:
+    - {name: https, port: 8000, targetPort: https, protocol: TCP}

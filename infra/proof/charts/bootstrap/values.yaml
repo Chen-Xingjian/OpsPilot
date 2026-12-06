@@ -1,0 +1,14 @@
+# No cloud or Git identity below is pre-approved. Empty values fail rendering.
+proofId: ""
+accountId: ""
+clusterArn: ""
+argocdCapabilityRoleArn: ""
+nodeRoleName: ""
+clusterSecurityGroup: ""
+privateSubnetIds: []
+operatorPrivateCidrs: []
+certificateArn: ""
+hostname: ""
+image: ""
+repositoryUrl: ""
+repositoryCommit: ""

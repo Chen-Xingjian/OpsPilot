@@ -1,0 +1,61 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: opspilot-cloud-default-deny
+  namespace: {{ .Release.Namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "opspilotCloud.labels" . | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  ingress: []
+  egress: []
+{{- range $role, $port := dict "api" 8000 "web" 8443 }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: opspilot-cloud-{{ $role }}-ingress
+  namespace: {{ $.Release.Namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "opspilotCloud.labels" $ | nindent 6 }}
+      opspilot.io/role: {{ $role }}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        {{- range $.Values.network.albCIDRs }}
+        - ipBlock: {cidr: {{ . | quote }}}
+        {{- end }}
+      ports: [{protocol: TCP, port: {{ $port }}}]
+{{- end }}
+{{- range $role := list "api" "worker" }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: opspilot-cloud-{{ $role }}-egress
+  namespace: {{ $.Release.Namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "opspilotCloud.labels" $ | nindent 6 }}
+      opspilot.io/role: {{ $role }}
+  policyTypes: [Egress]
+  egress:
+    - to: [{ipBlock: {cidr: {{ $.Values.network.dnsCIDR | quote }}}}]
+      ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+    - to: [{ipBlock: {cidr: 169.254.170.23/32}}]
+      ports: [{protocol: TCP, port: 80}]
+    - to:
+        {{- range $.Values.network.rdsCIDRs }}
+        - ipBlock: {cidr: {{ . | quote }}}
+        {{- end }}
+      ports: [{protocol: TCP, port: 5432}]
+    - to:
+        {{- range index $.Values.network (printf "%sHttpsCIDRs" $role) }}
+        - ipBlock: {cidr: {{ . | quote }}}
+        {{- end }}
+      ports: [{protocol: TCP, port: 443}]
+{{- end }}

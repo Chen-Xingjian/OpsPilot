@@ -1,0 +1,20 @@
+{
+  "proofId": "opspilot-proof-mock",
+  "accountId": "111122223333",
+  "clusterArn": "arn:aws:eks:ap-southeast-1:111122223333:cluster/opspilot-proof-mock",
+  "argocdCapabilityRoleArn": "arn:aws:iam::111122223333:role/opspilot-proof-mock-argocd",
+  "nodeRoleName": "opspilot-proof-mock-node",
+  "clusterSecurityGroup": "sg-0123456789abcdef0",
+  "privateSubnetIds": [
+    "subnet-0123456789abcdef0",
+    "subnet-0123456789abcdef1"
+  ],
+  "operatorPrivateCidrs": [
+    "10.99.0.0/24"
+  ],
+  "certificateArn": "arn:aws:acm:ap-southeast-1:111122223333:certificate/11111111-2222-3333-4444-555555555555",
+  "hostname": "health.example.invalid",
+  "image": "111122223333.dkr.ecr.ap-southeast-1.amazonaws.com/mock-only@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "repositoryUrl": "https://github.com/example/mock-only",
+  "repositoryCommit": "0000000000000000000000000000000000000000"
+}

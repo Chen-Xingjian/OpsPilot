@@ -1,0 +1,5 @@
+apiVersion: v2
+name: opspilot-proof-bootstrap
+description: Operator-owned proof NodePool, private TLS ingress class and manually synced Argo application.
+type: application
+version: 0.1.0

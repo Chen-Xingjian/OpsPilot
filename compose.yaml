@@ -1,0 +1,125 @@
+# Local-only alternative. The kind rehearsal is the executed N20 deployment proof.
+# Start DB, mark its ownership, then run bootstrap before enabling API/worker/web.
+name: ${OPSPILOT_N20_COMPOSE_PROJECT:?Use a unique owned N20 project name}
+services:
+  db:
+    image: pgvector/pgvector@sha256:9d9c930220cb9bf2f956d10a8f909cf9973d9672ca0278aef2c1e6facccad2e0
+    profiles: [n20-local]
+    pull_policy: never
+    user: "999:999"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      POSTGRES_DB: ${OPSPILOT_N20_DATABASE_NAME:?Use an owned N20 database name}
+      POSTGRES_PASSWORD_FILE: /run/secrets/db-password
+      PGDATA: /var/lib/postgresql/data/pgdata
+    secrets: [db-password]
+    volumes: [db-data:/var/lib/postgresql]
+    tmpfs: ["/tmp:size=67108864", "/var/run/postgresql:size=16777216,uid=999,gid=999"]
+    networks:
+      default:
+        aliases: [opspilot-db]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U postgres -d "$$POSTGRES_DB"']
+      interval: 3s
+      timeout: 2s
+      retries: 30
+    cpus: 1
+    mem_limit: 768m
+  bootstrap:
+    image: ${OPSPILOT_N20_BACKEND_IMAGE:?Use the verified unique local backend image}
+    profiles: [n20-local]
+    pull_policy: never
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    command: [python, -m, app.container, bootstrap]
+    env_file:
+      - ${OPSPILOT_N20_RUNTIME_ENV_FILE:?Private runtime DSNs file is required}
+      - ${OPSPILOT_N20_BOOTSTRAP_ENV_FILE:?Private bootstrap DSN file is required}
+    environment:
+      OPSPILOT_CONTAINER_PROFILE: n20-local
+      OPSPILOT_N20_DATABASE_HOST: opspilot-db
+      OPSPILOT_AUTH_ORIGIN: https://127.0.0.1:8445
+      OPSPILOT_N20_OWNER_TOKEN_FILE: /run/opspilot/owner-token
+    volumes:
+      - ${OPSPILOT_N20_OWNER_TOKEN_FILE:?Private owner file is required}:/run/opspilot/owner-token:ro
+      - ${OPSPILOT_N20_BOOTSTRAP_TOKEN_DIR:?Private bootstrap tokens directory is required}:/run/opspilot/bootstrap:ro
+    tmpfs: ["/tmp:size=67108864,uid=10001,gid=10001"]
+    depends_on:
+      db: {condition: service_healthy}
+    cpus: 1
+    mem_limit: 768m
+  api:
+    image: ${OPSPILOT_N20_BACKEND_IMAGE:?Use the verified unique local backend image}
+    profiles: [n20-local]
+    pull_policy: never
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    command: [python, -m, app.container, api]
+    env_file: ["${OPSPILOT_N20_RUNTIME_ENV_FILE:?Private runtime DSNs file is required}"]
+    environment:
+      OPSPILOT_CONTAINER_PROFILE: n20-local
+      OPSPILOT_N20_DATABASE_HOST: opspilot-db
+      OPSPILOT_AUTH_ORIGIN: https://127.0.0.1:8445
+    ports: ["127.0.0.1:19000:8000"]
+    volumes:
+      - ${OPSPILOT_N20_TLS_DIR:?Private generated TLS directory is required}:/run/opspilot/tls:ro
+      - ${OPSPILOT_N20_OWNER_TOKEN_FILE:?Private owner file is required}:/run/opspilot/owner-token:ro
+    tmpfs: ["/tmp:size=67108864,uid=10001,gid=10001"]
+    healthcheck:
+      test: [CMD, python, -m, app.container, probe-api]
+      interval: 5s
+      timeout: 5s
+      retries: 6
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+    cpus: 1
+    mem_limit: 768m
+  worker:
+    image: ${OPSPILOT_N20_BACKEND_IMAGE:?Use the verified unique local backend image}
+    profiles: [n20-local]
+    pull_policy: never
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    command: [python, -m, app.container, worker]
+    volumes:
+      - ${OPSPILOT_N20_OWNER_TOKEN_FILE:?Private owner file is required}:/run/opspilot/owner-token:ro
+    env_file: ["${OPSPILOT_N20_RUNTIME_ENV_FILE:?Private runtime DSNs file is required}"]
+    environment:
+      OPSPILOT_CONTAINER_PROFILE: n20-local
+      OPSPILOT_N20_DATABASE_HOST: opspilot-db
+      OPSPILOT_AUTH_ORIGIN: https://127.0.0.1:8445
+    tmpfs: ["/tmp:size=67108864,uid=10001,gid=10001"]
+    healthcheck:
+      test: [CMD, python, -m, app.container, probe-worker]
+      interval: 5s
+      timeout: 5s
+      retries: 6
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+    cpus: 1
+    mem_limit: 768m
+  web:
+    image: ${OPSPILOT_N20_WEB_IMAGE:?Use the verified unique local static image}
+    profiles: [n20-local]
+    pull_policy: never
+    user: "101:101"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports: ["127.0.0.1:19080:8080"]
+    tmpfs: ["/tmp:size=33554432,uid=101,gid=101"]
+    cpus: 0.25
+    mem_limit: 128m
+volumes:
+  db-data: {}
+secrets:
+  db-password:
+    file: ${OPSPILOT_N20_DB_PASSWORD_FILE:?Private generated DB password file is required}

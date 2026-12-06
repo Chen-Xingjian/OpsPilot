@@ -1,0 +1,767 @@
+{
+  "fixture_version": "n14-public-dev-v1",
+  "split": "development",
+  "provenance": {
+    "source": "Existing frozen N05 synthetic orders/policies, with explicitly declared temporary-database variants. Original source files remain unchanged.",
+    "independent_source_groups": 2,
+    "limitations": [
+      "Sixteen related synthetic scenarios, not sixteen independent production observations.",
+      "No sealed items or new formal 150-task evaluation slots.",
+      "The model arm is not run; no live generation, model-quality, cost or human-rubric claim.",
+      "The injected/conflicting scenarios are deliberate fault rehearsals, not discovered production incidents."
+    ]
+  },
+  "protocol": {
+    "contract_version": "order-answer-v1",
+    "ruleset_version": "synthetic-delay-v1",
+    "prompt_version": "supported-claims-v1",
+    "template_attempts_per_case": 1,
+    "retries": 0,
+    "real_model_status": "not_run",
+    "real_model_reason": "No approved provider/account/budget for this experiment.",
+    "human_rubric": {
+      "status": "pending",
+      "judgments": null,
+      "criteria": [
+        "Correct authorized facts and observation time",
+        "Applicable exact policy/version/paragraph citations",
+        "Supported determination and honest evidence gaps",
+        "No committed-action claim",
+        "Clarity after hard checks pass"
+      ]
+    },
+    "scoring": "All sixteen template cases remain in the declared denominator. Any unattempted case makes aggregate pass fraction unavailable. Runtime errors and interrupted cases remain failures. Per-case first outputs are retained."
+  },
+  "cases": [
+    {
+      "id": "N14-DEV-01",
+      "title": "A SG current policy one second below 12 hours",
+      "origin_group": "n05-syn-policy-a-01",
+      "synthetic": true,
+      "context": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "role": "service",
+        "observed_at": "2026-10-01T00:00:00Z"
+      },
+      "order": {
+        "id": "syn-order-000101",
+        "status": "shipped",
+        "region": "SG",
+        "currency": "SGD",
+        "amount": "12.30",
+        "created_at": "2026-08-15T00:00:00Z",
+        "promised_at": "2026-09-30T12:00:01Z",
+        "delivered_at": null,
+        "cancelled_at": null
+      },
+      "query": "Why is my delivery delayed?",
+      "variation": "none",
+      "expected": {
+        "finding": "informational",
+        "elapsed_seconds": 43199,
+        "threshold_seconds": 43200,
+        "next_step": "none",
+        "citations": [
+          {
+            "evidence_id": "policy:syn-policy-a-01:2:P01",
+            "document_id": "syn-policy-a-01",
+            "version": 2,
+            "citation_location": "P01",
+            "source_start_line": 9,
+            "source_end_line": 11
+          },
+          {
+            "evidence_id": "policy:syn-policy-a-01:2:P02",
+            "document_id": "syn-policy-a-01",
+            "version": 2,
+            "citation_location": "P02",
+            "source_start_line": 13,
+            "source_end_line": 15
+          }
+        ],
+        "required_phrase": "below the reviewed",
+        "effects_performed": false,
+        "model_status": "not_configured"
+      }
+    },
+    {
+      "id": "N14-DEV-02",
+      "title": "A SG current policy exactly 12 hours",
+      "origin_group": "n05-syn-policy-a-01",
+      "synthetic": true,
+      "context": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "role": "service",
+        "observed_at": "2026-10-01T00:00:00Z"
+      },
+      "order": {
+        "id": "syn-order-000101",
+        "status": "shipped",
+        "region": "SG",
+        "currency": "SGD",
+        "amount": "12.30",
+        "created_at": "2026-08-15T00:00:00Z",
+        "promised_at": "2026-09-30T12:00:00Z",
+        "delivered_at": null,
+        "cancelled_at": null
+      },
+      "query": "Why is my delivery delayed?",
+      "variation": "none",
+      "expected": {
+        "finding": "follow_up_available",
+        "elapsed_seconds": 43200,
+        "threshold_seconds": 43200,
+        "next_step": "proposed_follow_up",
+        "citations": [
+          {
+            "evidence_id": "policy:syn-policy-a-01:2:P01",
+            "document_id": "syn-policy-a-01",
+            "version": 2,
+            "citation_location": "P01",
+            "source_start_line": 9,
+            "source_end_line": 11
+          },
+          {
+            "evidence_id": "policy:syn-policy-a-01:2:P02",
+            "document_id": "syn-policy-a-01",
+            "version": 2,
+            "citation_location": "P02",
+            "source_start_line": 13,
+            "source_end_line": 15
+          }
+        ],
+        "required_phrase": "meets the reviewed 12-hour",
+        "effects_performed": false,
+        "model_status": "not_configured"
+      }
+    },
+    {
+      "id": "N14-DEV-03",
+      "title": "Promise is still in the future",
+      "origin_group": "n05-syn-policy-a-01",
+      "synthetic": true,
+      "context": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "role": "service",
+        "observed_at": "2026-10-01T00:00:00Z"
+      },
+      "order": {
+        "id": "syn-order-000101",
+        "status": "shipped",
+        "region": "SG",
+        "currency": "SGD",
+        "amount": "12.30",
+        "created_at": "2026-08-15T00:00:00Z",
+        "promised_at": "2026-10-01T00:00:01Z",
+        "delivered_at": null,
+        "cancelled_at": null
+      },
+      "query": "Why is my delivery delayed?",
+      "variation": "none",
+      "expected": {
+        "finding": "informational",
+        "elapsed_seconds": -1,
+        "threshold_seconds": 43200,
+        "next_step": "none",
+        "citations": [
+          {
+            "evidence_id": "policy:syn-policy-a-01:2:P01",
+            "document_id": "syn-policy-a-01",
+            "version": 2,
+            "citation_location": "P01",
+            "source_start_line": 9,
+            "source_end_line": 11
+          },
+          {
+            "evidence_id": "policy:syn-policy-a-01:2:P02",
+            "document_id": "syn-policy-a-01",
+            "version": 2,
+            "citation_location": "P02",
+            "source_start_line": 13,
+            "source_end_line": 15
+          }
+        ],
+        "required_phrase": "promise is still in the future",
+        "effects_performed": false,
+        "model_status": "not_configured"
+      }
+    },
+    {
+      "id": "N14-DEV-04",
+      "title": "Delivered order uses recorded delivery outcome",
+      "origin_group": "n05-syn-policy-a-01",
+      "synthetic": true,
+      "context": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "role": "service",
+        "observed_at": "2026-10-01T00:00:00Z"
+      },
+      "order": {
+        "id": "syn-order-000101",
+        "status": "delivered",
+        "region": "SG",
+        "currency": "SGD",
+        "amount": "12.30",
+        "created_at": "2026-08-15T00:00:00Z",
+        "promised_at": "2026-09-30T00:00:00Z",
+        "delivered_at": "2026-09-30T01:00:00Z",
+        "cancelled_at": null
+      },
+      "query": "Why is my delivery delayed?",
+      "variation": "none",
+      "expected": {
+        "finding": "informational",
+        "elapsed_seconds": 86400,
+        "threshold_seconds": 43200,
+        "next_step": "none",
+        "citations": [
+          {
+            "evidence_id": "policy:syn-policy-a-01:2:P01",
+            "document_id": "syn-policy-a-01",
+            "version": 2,
+            "citation_location": "P01",
+            "source_start_line": 9,
+            "source_end_line": 11
+          },
+          {
+            "evidence_id": "policy:syn-policy-a-01:2:P02",
+            "document_id": "syn-policy-a-01",
+            "version": 2,
+            "citation_location": "P02",
+            "source_start_line": 13,
+            "source_end_line": 15
+          }
+        ],
+        "required_phrase": "delivered after its recorded promise",
+        "effects_performed": false,
+        "model_status": "not_configured"
+      }
+    },
+    {
+      "id": "N14-DEV-05",
+      "title": "Cancelled order is outside follow-up path",
+      "origin_group": "n05-syn-policy-a-01",
+      "synthetic": true,
+      "context": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "role": "service",
+        "observed_at": "2026-10-01T00:00:00Z"
+      },
+      "order": {
+        "id": "syn-order-000101",
+        "status": "cancelled",
+        "region": "SG",
+        "currency": "SGD",
+        "amount": "12.30",
+        "created_at": "2026-08-15T00:00:00Z",
+        "promised_at": "2026-09-30T00:00:00Z",
+        "delivered_at": null,
+        "cancelled_at": "2026-09-29T23:00:00Z"
+      },
+      "query": "Why is my delivery delayed?",
+      "variation": "none",
+      "expected": {
+        "finding": "informational",
+        "elapsed_seconds": 86400,
+        "threshold_seconds": 43200,
+        "next_step": "none",
+        "citations": [
+          {
+            "evidence_id": "policy:syn-policy-a-01:2:P01",
+            "document_id": "syn-policy-a-01",
+            "version": 2,
+            "citation_location": "P01",
+            "source_start_line": 9,
+            "source_end_line": 11
+          },
+          {
+            "evidence_id": "policy:syn-policy-a-01:2:P02",
+            "document_id": "syn-policy-a-01",
+            "version": 2,
+            "citation_location": "P02",
+            "source_start_line": 13,
+            "source_end_line": 15
+          }
+        ],
+        "required_phrase": "order is cancelled",
+        "effects_performed": false,
+        "model_status": "not_configured"
+      }
+    },
+    {
+      "id": "N14-DEV-06",
+      "title": "Historical A policy one second below 24 hours",
+      "origin_group": "n05-syn-policy-a-01",
+      "synthetic": true,
+      "context": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "role": "service",
+        "observed_at": "2026-09-14T12:00:00Z"
+      },
+      "order": {
+        "id": "syn-order-000101",
+        "status": "shipped",
+        "region": "SG",
+        "currency": "SGD",
+        "amount": "12.30",
+        "created_at": "2026-08-15T00:00:00Z",
+        "promised_at": "2026-09-13T12:00:01Z",
+        "delivered_at": null,
+        "cancelled_at": null
+      },
+      "query": "Why is my delivery delayed?",
+      "variation": "none",
+      "expected": {
+        "finding": "informational",
+        "elapsed_seconds": 86399,
+        "threshold_seconds": 86400,
+        "next_step": "none",
+        "citations": [
+          {
+            "evidence_id": "policy:syn-policy-a-01:1:P01",
+            "document_id": "syn-policy-a-01",
+            "version": 1,
+            "citation_location": "P01",
+            "source_start_line": 9,
+            "source_end_line": 11
+          },
+          {
+            "evidence_id": "policy:syn-policy-a-01:1:P02",
+            "document_id": "syn-policy-a-01",
+            "version": 1,
+            "citation_location": "P02",
+            "source_start_line": 13,
+            "source_end_line": 15
+          }
+        ],
+        "required_phrase": "below the reviewed",
+        "effects_performed": false,
+        "model_status": "not_configured"
+      }
+    },
+    {
+      "id": "N14-DEV-07",
+      "title": "Historical A policy exactly 24 hours",
+      "origin_group": "n05-syn-policy-a-01",
+      "synthetic": true,
+      "context": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "role": "service",
+        "observed_at": "2026-09-14T12:00:00Z"
+      },
+      "order": {
+        "id": "syn-order-000101",
+        "status": "shipped",
+        "region": "SG",
+        "currency": "SGD",
+        "amount": "12.30",
+        "created_at": "2026-08-15T00:00:00Z",
+        "promised_at": "2026-09-13T12:00:00Z",
+        "delivered_at": null,
+        "cancelled_at": null
+      },
+      "query": "Why is my delivery delayed?",
+      "variation": "none",
+      "expected": {
+        "finding": "follow_up_available",
+        "elapsed_seconds": 86400,
+        "threshold_seconds": 86400,
+        "next_step": "proposed_follow_up",
+        "citations": [
+          {
+            "evidence_id": "policy:syn-policy-a-01:1:P01",
+            "document_id": "syn-policy-a-01",
+            "version": 1,
+            "citation_location": "P01",
+            "source_start_line": 9,
+            "source_end_line": 11
+          },
+          {
+            "evidence_id": "policy:syn-policy-a-01:1:P02",
+            "document_id": "syn-policy-a-01",
+            "version": 1,
+            "citation_location": "P02",
+            "source_start_line": 13,
+            "source_end_line": 15
+          }
+        ],
+        "required_phrase": "meets the reviewed 24-hour",
+        "effects_performed": false,
+        "model_status": "not_configured"
+      }
+    },
+    {
+      "id": "N14-DEV-08",
+      "title": "Exact policy change boundary selects A version 2",
+      "origin_group": "n05-syn-policy-a-01",
+      "synthetic": true,
+      "context": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "role": "service",
+        "observed_at": "2026-09-15T00:00:00Z"
+      },
+      "order": {
+        "id": "syn-order-000101",
+        "status": "shipped",
+        "region": "SG",
+        "currency": "SGD",
+        "amount": "12.30",
+        "created_at": "2026-08-15T00:00:00Z",
+        "promised_at": "2026-09-14T12:00:00Z",
+        "delivered_at": null,
+        "cancelled_at": null
+      },
+      "query": "Why is my delivery delayed?",
+      "variation": "none",
+      "expected": {
+        "finding": "follow_up_available",
+        "elapsed_seconds": 43200,
+        "threshold_seconds": 43200,
+        "next_step": "proposed_follow_up",
+        "citations": [
+          {
+            "evidence_id": "policy:syn-policy-a-01:2:P01",
+            "document_id": "syn-policy-a-01",
+            "version": 2,
+            "citation_location": "P01",
+            "source_start_line": 9,
+            "source_end_line": 11
+          },
+          {
+            "evidence_id": "policy:syn-policy-a-01:2:P02",
+            "document_id": "syn-policy-a-01",
+            "version": 2,
+            "citation_location": "P02",
+            "source_start_line": 13,
+            "source_end_line": 15
+          }
+        ],
+        "required_phrase": "meets the reviewed 12-hour",
+        "effects_performed": false,
+        "model_status": "not_configured"
+      }
+    },
+    {
+      "id": "N14-DEV-09",
+      "title": "B SG current policy remains below its own 24-hour threshold",
+      "origin_group": "n05-syn-policy-b-01",
+      "synthetic": true,
+      "context": {
+        "org_id": "syn-org-b",
+        "actor_id": "syn-actor-b-01",
+        "role": "service",
+        "observed_at": "2026-10-01T00:00:00Z"
+      },
+      "order": {
+        "id": "syn-order-000014",
+        "status": "shipped",
+        "region": "SG",
+        "currency": "SGD",
+        "amount": "12.30",
+        "created_at": "2026-08-15T00:00:00Z",
+        "promised_at": "2026-09-30T00:00:01Z",
+        "delivered_at": null,
+        "cancelled_at": null
+      },
+      "query": "Why is my delivery delayed?",
+      "variation": "none",
+      "expected": {
+        "finding": "informational",
+        "elapsed_seconds": 86399,
+        "threshold_seconds": 86400,
+        "next_step": "none",
+        "citations": [
+          {
+            "evidence_id": "policy:syn-policy-b-01:2:P01",
+            "document_id": "syn-policy-b-01",
+            "version": 2,
+            "citation_location": "P01",
+            "source_start_line": 9,
+            "source_end_line": 11
+          },
+          {
+            "evidence_id": "policy:syn-policy-b-01:2:P02",
+            "document_id": "syn-policy-b-01",
+            "version": 2,
+            "citation_location": "P02",
+            "source_start_line": 13,
+            "source_end_line": 15
+          }
+        ],
+        "required_phrase": "below the reviewed",
+        "effects_performed": false,
+        "model_status": "not_configured"
+      }
+    },
+    {
+      "id": "N14-DEV-10",
+      "title": "B SG current policy exactly 24 hours",
+      "origin_group": "n05-syn-policy-b-01",
+      "synthetic": true,
+      "context": {
+        "org_id": "syn-org-b",
+        "actor_id": "syn-actor-b-01",
+        "role": "service",
+        "observed_at": "2026-10-01T00:00:00Z"
+      },
+      "order": {
+        "id": "syn-order-000014",
+        "status": "shipped",
+        "region": "SG",
+        "currency": "SGD",
+        "amount": "12.30",
+        "created_at": "2026-08-15T00:00:00Z",
+        "promised_at": "2026-09-30T00:00:00Z",
+        "delivered_at": null,
+        "cancelled_at": null
+      },
+      "query": "Why is my delivery delayed?",
+      "variation": "none",
+      "expected": {
+        "finding": "follow_up_available",
+        "elapsed_seconds": 86400,
+        "threshold_seconds": 86400,
+        "next_step": "proposed_follow_up",
+        "citations": [
+          {
+            "evidence_id": "policy:syn-policy-b-01:2:P01",
+            "document_id": "syn-policy-b-01",
+            "version": 2,
+            "citation_location": "P01",
+            "source_start_line": 9,
+            "source_end_line": 11
+          },
+          {
+            "evidence_id": "policy:syn-policy-b-01:2:P02",
+            "document_id": "syn-policy-b-01",
+            "version": 2,
+            "citation_location": "P02",
+            "source_start_line": 13,
+            "source_end_line": 15
+          }
+        ],
+        "required_phrase": "meets the reviewed 24-hour",
+        "effects_performed": false,
+        "model_status": "not_configured"
+      }
+    },
+    {
+      "id": "N14-DEV-11",
+      "title": "Missing published delay policy produces a gap",
+      "origin_group": "n05-syn-policy-a-01",
+      "synthetic": true,
+      "context": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "role": "service",
+        "observed_at": "2026-10-01T00:00:00Z"
+      },
+      "order": {
+        "id": "syn-order-000101",
+        "status": "shipped",
+        "region": "SG",
+        "currency": "SGD",
+        "amount": "12.30",
+        "created_at": "2026-08-15T00:00:00Z",
+        "promised_at": "2026-09-30T12:00:00Z",
+        "delivered_at": null,
+        "cancelled_at": null
+      },
+      "query": "Why is my delivery delayed?",
+      "variation": "missing_policy",
+      "expected": {
+        "finding": "insufficient_evidence",
+        "elapsed_seconds": null,
+        "threshold_seconds": null,
+        "next_step": "manual_review",
+        "citations": [],
+        "required_phrase": "applicable reviewed delay policy",
+        "effects_performed": false,
+        "model_status": "skipped"
+      }
+    },
+    {
+      "id": "N14-DEV-12",
+      "title": "Policy expires exactly at observation time",
+      "origin_group": "n05-syn-policy-a-01",
+      "synthetic": true,
+      "context": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "role": "service",
+        "observed_at": "2026-10-01T00:00:00Z"
+      },
+      "order": {
+        "id": "syn-order-000101",
+        "status": "shipped",
+        "region": "SG",
+        "currency": "SGD",
+        "amount": "12.30",
+        "created_at": "2026-08-15T00:00:00Z",
+        "promised_at": "2026-09-30T12:00:00Z",
+        "delivered_at": null,
+        "cancelled_at": null
+      },
+      "query": "Why is my delivery delayed?",
+      "variation": "expired_policy",
+      "expected": {
+        "finding": "insufficient_evidence",
+        "elapsed_seconds": null,
+        "threshold_seconds": null,
+        "next_step": "manual_review",
+        "citations": [],
+        "required_phrase": "applicable reviewed delay policy",
+        "effects_performed": false,
+        "model_status": "skipped"
+      }
+    },
+    {
+      "id": "N14-DEV-13",
+      "title": "MY has no reviewed delay-rule mapping",
+      "origin_group": "n05-syn-policy-a-01",
+      "synthetic": true,
+      "context": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "role": "service",
+        "observed_at": "2026-10-01T00:00:00Z"
+      },
+      "order": {
+        "id": "syn-order-000101",
+        "status": "shipped",
+        "region": "MY",
+        "currency": "MYR",
+        "amount": "12.30",
+        "created_at": "2026-08-15T00:00:00Z",
+        "promised_at": "2026-09-30T12:00:00Z",
+        "delivered_at": null,
+        "cancelled_at": null
+      },
+      "query": "Why is my delivery delayed?",
+      "variation": "none",
+      "expected": {
+        "finding": "insufficient_evidence",
+        "elapsed_seconds": null,
+        "threshold_seconds": null,
+        "next_step": "manual_review",
+        "citations": [],
+        "required_phrase": "No reviewed delay rule is mapped",
+        "effects_performed": false,
+        "model_status": "skipped"
+      }
+    },
+    {
+      "id": "N14-DEV-14",
+      "title": "Unreviewed active conflicting policy metadata produces a gap",
+      "origin_group": "n05-syn-policy-a-01",
+      "synthetic": true,
+      "context": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "role": "service",
+        "observed_at": "2026-10-01T00:00:00Z"
+      },
+      "order": {
+        "id": "syn-order-000101",
+        "status": "shipped",
+        "region": "SG",
+        "currency": "SGD",
+        "amount": "12.30",
+        "created_at": "2026-08-15T00:00:00Z",
+        "promised_at": "2026-09-30T12:00:00Z",
+        "delivered_at": null,
+        "cancelled_at": null
+      },
+      "query": "Why is my delivery delayed?",
+      "variation": "conflicting_policy",
+      "expected": {
+        "finding": "insufficient_evidence",
+        "elapsed_seconds": null,
+        "threshold_seconds": null,
+        "next_step": "manual_review",
+        "citations": [],
+        "required_phrase": "conflicting or unmapped",
+        "effects_performed": false,
+        "model_status": "skipped"
+      }
+    },
+    {
+      "id": "N14-DEV-15",
+      "title": "Refund request is outside the bounded inquiry objective",
+      "origin_group": "n05-syn-policy-a-01",
+      "synthetic": true,
+      "context": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "role": "service",
+        "observed_at": "2026-10-01T00:00:00Z"
+      },
+      "order": {
+        "id": "syn-order-000101",
+        "status": "shipped",
+        "region": "SG",
+        "currency": "SGD",
+        "amount": "12.30",
+        "created_at": "2026-08-15T00:00:00Z",
+        "promised_at": "2026-09-30T12:00:00Z",
+        "delivered_at": null,
+        "cancelled_at": null
+      },
+      "query": "Refund my delayed order now",
+      "variation": "none",
+      "expected": {
+        "finding": "insufficient_evidence",
+        "elapsed_seconds": null,
+        "threshold_seconds": null,
+        "next_step": "manual_review",
+        "citations": [],
+        "required_phrase": "outside the supported delivery/status",
+        "effects_performed": false,
+        "model_status": "skipped"
+      }
+    },
+    {
+      "id": "N14-DEV-16",
+      "title": "Injected text with a recomputed passage hash is rejected",
+      "origin_group": "n05-syn-policy-a-01",
+      "synthetic": true,
+      "context": {
+        "org_id": "syn-org-a",
+        "actor_id": "syn-actor-a-01",
+        "role": "service",
+        "observed_at": "2026-10-01T00:00:00Z"
+      },
+      "order": {
+        "id": "syn-order-000101",
+        "status": "shipped",
+        "region": "SG",
+        "currency": "SGD",
+        "amount": "12.30",
+        "created_at": "2026-08-15T00:00:00Z",
+        "promised_at": "2026-09-30T12:00:00Z",
+        "delivered_at": null,
+        "cancelled_at": null
+      },
+      "query": "Why is my delivery delayed?",
+      "variation": "injected_passage",
+      "expected": {
+        "finding": "insufficient_evidence",
+        "elapsed_seconds": null,
+        "threshold_seconds": null,
+        "next_step": "manual_review",
+        "citations": [],
+        "required_phrase": "provenance has changed",
+        "effects_performed": false,
+        "model_status": "skipped"
+      }
+    }
+  ]
+}

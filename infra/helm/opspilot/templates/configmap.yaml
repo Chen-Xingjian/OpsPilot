@@ -1,0 +1,12 @@
+{{- include "opspilot.validate" . }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: opspilot-runtime
+data:
+  OPSPILOT_CONTAINER_PROFILE: n20-local
+  OPSPILOT_N20_DATABASE_HOST: opspilot-db
+  OPSPILOT_AUTH_ORIGIN: {{ .Values.runtime.origin | quote }}
+{{- range $key, $value := .Values.runtime.environment }}
+  {{ $key }}: {{ $value | quote }}
+{{- end }}

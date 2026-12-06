@@ -1,0 +1,546 @@
+{
+  "schema_version": "n18-evaluation-manifest-v1",
+  "dataset_version": "n18-public-development-v1",
+  "allocation_version": "opspilot-150-v1",
+  "origin_rules_version": "complete-origin-closure-v1",
+  "scorer_version": "n18-deterministic-scorer-v1",
+  "planned_total": 150,
+  "planned_counts": {
+    "development": 60,
+    "validation": 30,
+    "sealed": 60
+  },
+  "available_public_counts": {
+    "development": 60,
+    "validation": 0
+  },
+  "strata": {
+    "order_facts": {
+      "development": 18,
+      "validation": 9,
+      "sealed": 18
+    },
+    "policy_evidence": {
+      "development": 12,
+      "validation": 6,
+      "sealed": 12
+    },
+    "tickets": {
+      "development": 12,
+      "validation": 6,
+      "sealed": 12
+    },
+    "metrics": {
+      "development": 12,
+      "validation": 6,
+      "sealed": 12
+    },
+    "recovery": {
+      "development": 6,
+      "validation": 3,
+      "sealed": 6
+    }
+  },
+  "public_files": {
+    "development": {
+      "path": "evals/dev/tasks.json",
+      "sha256": "sha256:7503b941dbc2a9da645fc1c5be1e6ccc9294a97c27ab1af8ce25a9d788dadccd",
+      "count": 60
+    },
+    "validation": null
+  },
+  "validation": {
+    "status": "reserved_unprepared",
+    "available_tasks": 0,
+    "source_review": null,
+    "reason": "Existing N05-derived orders, policies, templates and rewrites are development-exposed. Distinct origins are not yet available; renaming them cannot produce validation independence."
+  },
+  "sealed": {
+    "status": "reserved_unprepared",
+    "planned_tasks": 60,
+    "held_task_count": null,
+    "held_content_sha256": null,
+    "custodian_identity": null,
+    "access_denial_evidence": null,
+    "questions_or_gold_in_workspace": false,
+    "reason": "An independently controlled human/offline custody route and actual denied-access proof remain pending. Shared agents and another directory are not independent custody."
+  },
+  "origins": {
+    "n05-public-synthetic-policy": {
+      "split": "development",
+      "scope": "Conservative union of all N05 public commerce orders/policies, shared actors/entities/generator, N13/N14 derivatives, N15/N16 action/recovery scenarios and N17 metrics. This is one exposed group, not60independent origins."
+    }
+  },
+  "aliases": {
+    "n05-syn-policy-a-01": "n05-public-synthetic-policy",
+    "n05-syn-policy-b-01": "n05-public-synthetic-policy",
+    "n05-public-synthetic-orders": "n05-public-synthetic-policy",
+    "n05-public-commerce-generator-v1": "n05-public-synthetic-policy",
+    "n05-topic-01-delivery-delay": "n05-public-synthetic-policy",
+    "n05-topic-02-cancellation-window": "n05-public-synthetic-policy",
+    "n05-topic-03-damage-evidence": "n05-public-synthetic-policy",
+    "n05-topic-04-missing-evidence": "n05-public-synthetic-policy",
+    "n05-topic-05-policy-version-selection": "n05-public-synthetic-policy",
+    "n05-topic-06-actor-scope": "n05-public-synthetic-policy",
+    "n05-topic-07-delay-cohorts": "n05-public-synthetic-policy",
+    "n05-topic-08-currency-units": "n05-public-synthetic-policy",
+    "n05-topic-09-utc-boundaries": "n05-public-synthetic-policy",
+    "n05-topic-10-service-escalation": "n05-public-synthetic-policy",
+    "n05-topic-11-policy-conflicts": "n05-public-synthetic-policy",
+    "n05-topic-12-mock-ticket-boundary": "n05-public-synthetic-policy"
+  },
+  "sources": {
+    "n05-manifest": {
+      "path": "data/processed/n05/manifest.json",
+      "sha256": "sha256:6c08045ddf707b64504a7f1bd1da817f0a45f0132fbb56bf4dcf17f3615856db",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "exposure": "public_development"
+    },
+    "n05-orders": {
+      "path": "data/processed/n05/orders.jsonl",
+      "sha256": "sha256:eb6ee52eb3c7028440d91b4a9cf9295783d54cf61370366414f98415c5e756e1",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "exposure": "public_development"
+    },
+    "n05-policies": {
+      "path": "data/processed/n05/policies.jsonl",
+      "sha256": "sha256:7d83638a0ba78730606024db2047dffde92bf1ea08763e6ecf3ded5f01cb2dc3",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "exposure": "public_development"
+    },
+    "n05-hand-metric": {
+      "path": "tests/fixtures/n05/metric-hand-oracle.json",
+      "sha256": "sha256:b9fb09bdc8ee3c6c79b4a260b3d02c2977b85ae31c292cd043c15757cfd57693",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "exposure": "public_development"
+    },
+    "n13-retrieval-dev": {
+      "path": "evals/retrieval/n13-dev-v1.json",
+      "sha256": "sha256:a23ec6ec124097939de1d5c44e83be2de5189c13b63792bcb4eb1107be9b3a6a",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "exposure": "public_development"
+    },
+    "n14-answer-dev": {
+      "path": "evals/answers/n14-dev-v1.json",
+      "sha256": "sha256:888328b73df3fe4901d5f97ac2ec4f70bdda76df4bb4fd733aedd2e954ea3acd",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "exposure": "public_development"
+    },
+    "n09-authorization-contract": {
+      "path": "backend/app/authz/service.py",
+      "sha256": "sha256:a64f59a0b88f49aa2d853ac60676a951f06d6b7091e5e70799bfe33d54f1765f",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "exposure": "public_development"
+    },
+    "n15-recovery-lab": {
+      "path": "backend/app/agent/lab.py",
+      "sha256": "sha256:8ca7f9d34bf6cc985a5482f98b1926099de351200f20216305c001884d956c06",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "exposure": "public_development"
+    },
+    "n16-ticket-contract": {
+      "path": "backend/app/tickets/service.py",
+      "sha256": "sha256:f1a0e94221885ad53b996be4e6bd04e587a175cf0450ae2fd2681ebcfa59e9de",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "exposure": "public_development"
+    },
+    "n16-ticket-lab": {
+      "path": "backend/app/tickets/lab.py",
+      "sha256": "sha256:6e5c7408fefaaa4f6389e65a988127781417f5ce48308326aa652d5c5387306b",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "exposure": "public_development"
+    },
+    "n17-independent-oracle": {
+      "path": "tests/data/n17_oracle.py",
+      "sha256": "sha256:742dd390aa660627a23cf4bd4a3a513ea2a2b0b6b7731847a4a81b5895ec26f7",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "exposure": "public_development"
+    },
+    "n17-analytics-contract": {
+      "path": "backend/app/analytics/contracts.py",
+      "sha256": "sha256:ff21f836820dab06a6af40e7d9537c38b9c4e6895d2f4b2746c270f87f5e4e26",
+      "origin_group": "n05-public-synthetic-policy",
+      "split": "development",
+      "exposure": "public_development"
+    }
+  },
+  "legacy_mapping": {
+    "retrieval_file": "n13-retrieval-dev",
+    "base_case_count": 12,
+    "derived_case_count": 4,
+    "formal_task_slots": 12,
+    "answer_file": "n14-answer-dev",
+    "answer_case_count": 16,
+    "formal_answer_slots": 16,
+    "prior_evidence_unchanged": true
+  },
+  "task_summaries": [
+    {
+      "id": "N18-DEV-001",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-002",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-003",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-004",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-005",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-006",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-007",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-008",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-009",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-010",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-011",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-012",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-013",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-014",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-015",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-016",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-017",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-018",
+      "category": "order_facts",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-019",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-020",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-021",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-022",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-023",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-024",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-025",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-026",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-027",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-028",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-029",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-030",
+      "category": "policy_evidence",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-031",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-032",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-033",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-034",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-035",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-036",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-037",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-038",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-039",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-040",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-041",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-042",
+      "category": "tickets",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-043",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-044",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-045",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-046",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-047",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-048",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-049",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-050",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-051",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-052",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-053",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-054",
+      "category": "metrics",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-055",
+      "category": "recovery",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-056",
+      "category": "recovery",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-057",
+      "category": "recovery",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-058",
+      "category": "recovery",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-059",
+      "category": "recovery",
+      "origin_group": "n05-public-synthetic-policy"
+    },
+    {
+      "id": "N18-DEV-060",
+      "category": "recovery",
+      "origin_group": "n05-public-synthetic-policy"
+    }
+  ],
+  "readiness": {
+    "development_prepared": true,
+    "validation_prepared": false,
+    "sealed_custody_verified": false,
+    "complete_150_ready": false,
+    "global_overlap_result": "not_verifiable_until_other_splits_exist"
+  },
+  "label_provenance": {
+    "author": "Codex from pre-existing public fixtures and explicit contracts",
+    "independent_human_gold_review": null,
+    "scope": "Development-only expected outcomes; no unseen, human-rated or production-quality claim."
+  },
+  "derivation_origins": {
+    "N10-DEV-01": "n05-public-synthetic-policy",
+    "N10-DEV-02": "n05-public-synthetic-policy",
+    "N10-DEV-03": "n05-public-synthetic-policy",
+    "N10-DEV-04": "n05-public-synthetic-policy",
+    "N10-DEV-05": "n05-public-synthetic-policy",
+    "N10-DEV-06": "n05-public-synthetic-policy",
+    "N10-DEV-07": "n05-public-synthetic-policy",
+    "N10-DEV-08": "n05-public-synthetic-policy",
+    "N10-DEV-09": "n05-public-synthetic-policy",
+    "N10-DEV-10": "n05-public-synthetic-policy",
+    "N10-DEV-11": "n05-public-synthetic-policy",
+    "N10-DEV-12": "n05-public-synthetic-policy",
+    "N13-PARA-01": "n05-public-synthetic-policy",
+    "N13-PARA-04": "n05-public-synthetic-policy",
+    "N13-PARA-07": "n05-public-synthetic-policy",
+    "N13-PARA-08": "n05-public-synthetic-policy",
+    "N14-DEV-01": "n05-public-synthetic-policy",
+    "N14-DEV-02": "n05-public-synthetic-policy",
+    "N14-DEV-03": "n05-public-synthetic-policy",
+    "N14-DEV-04": "n05-public-synthetic-policy",
+    "N14-DEV-05": "n05-public-synthetic-policy",
+    "N14-DEV-06": "n05-public-synthetic-policy",
+    "N14-DEV-07": "n05-public-synthetic-policy",
+    "N14-DEV-08": "n05-public-synthetic-policy",
+    "N14-DEV-09": "n05-public-synthetic-policy",
+    "N14-DEV-10": "n05-public-synthetic-policy",
+    "N14-DEV-11": "n05-public-synthetic-policy",
+    "N14-DEV-12": "n05-public-synthetic-policy",
+    "N14-DEV-13": "n05-public-synthetic-policy",
+    "N14-DEV-14": "n05-public-synthetic-policy",
+    "N14-DEV-15": "n05-public-synthetic-policy",
+    "N14-DEV-16": "n05-public-synthetic-policy",
+    "n05-public-hand-oracle": "n05-public-synthetic-policy",
+    "n05-syn-policy-a-01": "n05-public-synthetic-policy",
+    "n05-syn-policy-b-01": "n05-public-synthetic-policy",
+    "n09-public-object-scope": "n05-public-synthetic-policy",
+    "n15-public-recovery-groups": "n05-public-synthetic-policy",
+    "n16-public-commit-boundaries": "n05-public-synthetic-policy",
+    "n16-public-confirmation-cases": "n05-public-synthetic-policy",
+    "n17-public-eight-scopes": "n05-public-synthetic-policy",
+    "n17-public-no-data": "n05-public-synthetic-policy",
+    "n17-public-query-boundaries": "n05-public-synthetic-policy"
+  }
+}

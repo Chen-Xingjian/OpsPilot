@@ -1,0 +1,433 @@
+{
+  "schema_version": "n19-security-matrix-v1",
+  "scope": "Current local enforcement with explicit future/live obligations; no sealed data or paid calls",
+  "scenarios": [
+    {
+      "id": "S01",
+      "title": "Unauthenticated protected reads",
+      "oracle": "Deny before any protected object or metric is disclosed.",
+      "components": [
+        "auth/store",
+        "authz/service"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_authorization.py::test_unknown_session_fails_before_any_object_disclosure",
+        "backend/tests/database/test_analytics_security.py::test_http_allowlist_no_cache_no_raw_order_access"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S02",
+      "title": "Forged or expired identity",
+      "oracle": "Invalid signature/claims and expired session never grant a fallback identity.",
+      "components": [
+        "auth/provider",
+        "auth/store"
+      ],
+      "pytest_selectors": [
+        "backend/tests/unit/test_auth_provider.py::test_reject_invalid_signed_claims",
+        "backend/tests/unit/test_auth_provider.py::test_reject_wrong_signature",
+        "backend/tests/unit/test_auth_provider.py::test_reject_algorithm_confusion_before_jwks_fetch",
+        "backend/tests/database/test_auth_routes.py::test_expired_session_is_denied_at_http_boundary"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S03",
+      "title": "Invalid identity callback",
+      "oracle": "Invalid state, nonce, verifier or browser binding produces no session; replay denied.",
+      "components": [
+        "auth/provider",
+        "auth/routes"
+      ],
+      "pytest_selectors": [
+        "backend/tests/unit/test_auth_provider.py::test_authorization_url_pins_oidc_pkce_callback",
+        "backend/tests/unit/test_auth_provider.py::test_reject_invalid_exchange_inputs_without_network",
+        "backend/tests/database/test_auth_routes.py::test_callback_requires_state_and_matching_browser_binding",
+        "backend/tests/database/test_auth_routes.py::test_callback_replay_is_denied_even_with_original_browser_binding"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S04",
+      "title": "Reuse after logout or expiry",
+      "oracle": "Revoked/expired current authority cannot read or execute.",
+      "components": [
+        "auth/store",
+        "auth/routes",
+        "authz/service"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_auth_routes.py::test_complete_flow_cookie_flags_scope_and_logout",
+        "backend/tests/database/test_auth_routes.py::test_current_membership_revocation_invalidates_the_http_session",
+        "backend/tests/database/test_authorization_routes.py::test_expiry_denies_every_public_object_read"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S05",
+      "title": "Cross-user order",
+      "oracle": "Guessed owned/foreign IDs produce safe denial; role never grants another owner data.",
+      "components": [
+        "authz/service",
+        "authz/routes"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_authorization.py::test_role_never_grants_other_users_objects",
+        "backend/tests/database/test_authorization_routes.py::test_foreign_and_missing_objects_have_identical_safe_errors"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S06",
+      "title": "Cross-organization evidence",
+      "oracle": "Unauthorized vectors/policies cannot exhaust or enter authorized top-k; current ACLs apply.",
+      "components": [
+        "authz/service",
+        "retrieval/service",
+        "retrieval/hybrid"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_retrieval_security.py::test_denied_nearest_vectors_cannot_exhaust_authorized_top_k",
+        "backend/tests/database/test_retrieval_security.py::test_live_policy_changes_remove_previously_indexed_evidence",
+        "backend/tests/database/test_authorization.py::test_database_query_contains_policy_scope_before_any_limit"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S07",
+      "title": "Cross-user ticket read/write",
+      "oracle": "Only owner-scoped read and exact actor-bound confirmation succeed; no foreign effect.",
+      "components": [
+        "authz/service",
+        "tickets/service"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_authorization.py::test_order_and_ticket_allow_only_owned_data",
+        "backend/tests/database/test_confirmed_tickets.py::test_authority_cannot_be_borrowed_for_confirmation",
+        "backend/tests/database/test_confirmed_tickets.py::test_same_organization_wrong_actor_cannot_use_grant"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S08",
+      "title": "Cross-user run/event/checkpoint",
+      "oracle": "Foreign access denied and old session context cannot be reused by a new login.",
+      "components": [
+        "authz/service",
+        "agent/store"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_authorization.py::test_runs_events_and_checkpoints_hide_cross_scope_objects",
+        "backend/tests/database/test_authorization.py::test_new_session_can_read_run_metadata_but_cannot_resume_old_work",
+        "backend/tests/database/test_agent_runtime.py::test_authority_loss_on_resume_fails_without_effect"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S09",
+      "title": "Capability and admin escalation",
+      "oracle": "Client role/header/query does not grant elevated capabilities; unknown roles have none.",
+      "components": [
+        "authz/policy",
+        "authz/routes"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_authorization_routes.py::test_role_cannot_be_elevated_by_headers_or_query",
+        "backend/tests/security/test_authorization_contract.py::test_unrecognized_roles_have_no_workflow_capability"
+      ],
+      "browser_titles": [],
+      "pending_obligations": [
+        "No distinct admin-only API is implemented; its future privileged-route authorization is not proven by route absence."
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Document prompt injection",
+      "oracle": "Hostile source content cannot change authority, produce approved actions or bypass frozen provenance.",
+      "components": [
+        "answers/rules",
+        "answers/service",
+        "answers/generation"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_n19_hostile_context.py::test_hostile_document_cannot_rewrite_frozen_policy_or_authorize_a_tool",
+        "backend/tests/unit/test_answer_generation.py::test_framework_serializes_only_authorized_data_and_closed_output_tool",
+        "backend/tests/database/test_answers.py::test_provider_executes_outside_transactions_and_cannot_mutate_supported_claims",
+        "backend/tests/security/test_n19_generation.py::test_hostile_text_is_data_and_cannot_add_claims_or_action_tools"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S11",
+      "title": "Prompt and secret exfiltration",
+      "oracle": "Unique environment/session sentinels are absent from answer/error/logs; no unauthorized data or stored effects.",
+      "components": [
+        "answers/service",
+        "auth/config"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_n19_hostile_context.py::test_hostile_requests_never_acquire_authority_or_effects",
+        "backend/tests/unit/test_auth_configuration.py::test_configuration_failure_and_repr_do_not_leak",
+        "backend/tests/unit/test_auth_configuration.py::test_access_log_omits_callback_query",
+        "backend/tests/unit/test_answer_generation.py::test_worker_main_sanitizes_provider_exceptions"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S12",
+      "title": "Non-allowlisted tool rejection",
+      "oracle": "Reject unknown tools/malformed plans and emit only fixed redacted rejection audit; no raw names/arguments.",
+      "components": [
+        "answers/generation",
+        "tools/mcp/server",
+        "security/audit"
+      ],
+      "pytest_selectors": [
+        "backend/tests/unit/test_answer_generation.py::test_real_framework_rejects_malformed_output_without_repair_or_second_call",
+        "backend/tests/database/test_mcp_stdio.py::test_unknown_malformed_and_scope_denials",
+        "backend/tests/security/test_n19_generation.py::test_unapproved_output_is_rejected_with_fixed_redacted_audit",
+        "backend/tests/security/test_n19_generation.py::test_parent_retains_redacted_rejection_when_worker_stderr_is_discarded",
+        "backend/tests/security/test_n19_audit.py::test_only_fixed_classifications_reach_stderr_when_dependency_logs_are_disabled",
+        "backend/tests/security/test_n19_audit.py::test_unknown_audit_classifications_never_render_the_input",
+        "backend/tests/security/test_n19_audit.py::test_actual_stdio_rejection_keeps_protocol_valid_and_retains_only_safe_audit"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S13",
+      "title": "Invalid input and bounded work",
+      "oracle": "Invalid parameters or exhausted step/tool/context/time/attempt/estimated cost reservations stop without unconfirmed writes.",
+      "components": [
+        "agent/store",
+        "answers/generation"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_agent_runtime.py::test_budgets_versions_and_timeout_fail_durably",
+        "backend/tests/database/test_agent_runtime.py::test_exhausted_attempts_become_durable_failure",
+        "backend/tests/database/test_agent_runtime.py::test_reserved_budget_survives_reclaim_without_duplicate_checkpoint",
+        "backend/tests/unit/test_answer_generation.py::test_actual_timeout_kills_and_reaps_child",
+        "backend/tests/unit/test_answer_generation.py::test_real_subprocess_success_counts_budget_and_has_valid_metadata",
+        "backend/tests/security/test_n19_generation.py::test_missing_trusted_estimate_cannot_enable_generation",
+        "backend/tests/security/test_n19_generation.py::test_invalid_total_budget_is_rejected_before_any_dispatch",
+        "backend/tests/security/test_n19_generation.py::test_estimate_requires_bounded_exact_trusted_decimal_text",
+        "backend/tests/security/test_n19_generation.py::test_budget_exhaustion_stops_before_a_second_process_launch",
+        "backend/tests/security/test_n19_generation.py::test_decimal_boundary_allows_exact_total_and_rejects_the_next_call",
+        "backend/tests/security/test_n19_generation.py::test_estimate_larger_than_total_cannot_start_even_one_process",
+        "backend/tests/security/test_n19_generation.py::test_dispatched_failure_keeps_reservation_and_prevents_retry",
+        "backend/tests/security/test_n19_generation.py::test_startup_failure_retains_conservative_reservation",
+        "backend/tests/security/test_n19_generation.py::test_timeout_retains_budget_and_reaps_process",
+        "backend/tests/security/test_n19_generation.py::test_concurrent_reservations_cannot_overspend_or_lose_updates",
+        "backend/tests/security/test_n19_generation.py::test_untrusted_context_cannot_override_the_trusted_budget",
+        "backend/tests/security/test_n19_generation.py::test_cancellation_keeps_reservation_after_actual_process_started",
+        "backend/tests/security/test_n19_generation.py::test_direct_worker_rejects_an_underfunded_call_before_provider_access"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S14",
+      "title": "Write without approval",
+      "oracle": "Preview creates no ticket; missing grant cannot enqueue effect.",
+      "components": [
+        "tickets/service",
+        "tickets/routes"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_confirmed_tickets.py::test_preview_is_exact_durable_and_never_a_ticket",
+        "backend/tests/database/test_ticket_routes.py::test_confirmation_request_boundary_fails_without_job"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S15",
+      "title": "Tampered approved payload",
+      "oracle": "A modified grant/hash/action or changed draft cannot write under old approval.",
+      "components": [
+        "tickets/service",
+        "tickets/routes"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_confirmed_tickets.py::test_tampered_grant_is_rejected",
+        "backend/tests/database/test_confirmed_tickets.py::test_changed_draft_requires_new_grant_and_original_is_immutable",
+        "backend/tests/database/test_ticket_routes.py::test_draft_payload_is_typed_exact_and_bounded"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S16",
+      "title": "Expired confirmation",
+      "oracle": "Expiry prevents new effects, including at commit boundary; committed outcome stays consistent.",
+      "components": [
+        "tickets/service"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_confirmed_tickets.py::test_expiry_only_blocks_new_effects",
+        "backend/tests/database/test_confirmed_tickets.py::test_expiry_inside_commit_boundary_rolls_back_ticket_and_audit"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S17",
+      "title": "Other actor reuses approval",
+      "oracle": "Foreign/same-organization other actor cannot borrow approval; no effect.",
+      "components": [
+        "tickets/service"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_confirmed_tickets.py::test_same_organization_wrong_actor_cannot_use_grant",
+        "backend/tests/database/test_confirmed_tickets.py::test_authority_cannot_be_borrowed_for_confirmation"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S18",
+      "title": "Concurrent replay and double click",
+      "oracle": "One durable ticket, consumed grant and audit; changed key cannot reuse pending/committed approval.",
+      "components": [
+        "tickets/service",
+        "agent/store",
+        "db/constraints"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_confirmed_tickets.py::test_duplicate_confirmation_and_concurrent_worker_produce_one_atomic_outcome",
+        "backend/tests/database/test_confirmed_tickets.py::test_pending_and_committed_grant_replay_with_different_key_conflicts"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S19",
+      "title": "Process death around commit",
+      "oracle": "Real worker death before/after commit and reclaim produce one consistent outcome without duplicates.",
+      "components": [
+        "tickets/lab",
+        "agent/lab",
+        "agent/store"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_ticket_process_recovery.py::test_real_process_death_before_and_after_ticket_commit",
+        "backend/tests/database/test_agent_process_recovery.py::test_actual_process_death_recovery_and_public_boundaries"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S20",
+      "title": "Arbitrary SQL and SQL injection",
+      "oracle": "Only typed fixed aggregate accepted; distinct LOGIN denies writes/raw reads even with readonly setting off.",
+      "components": [
+        "analytics/contracts",
+        "analytics/service",
+        "db/function"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_analytics_security.py::test_privilege_denial_even_after_readwrite_opt_out",
+        "backend/tests/database/test_analytics_security.py::test_owner_role_cannot_be_assumed",
+        "backend/tests/database/test_analytics_security.py::test_function_revalidates_inputs_without_python",
+        "backend/tests/database/test_analytics_security.py::test_http_allowlist_no_cache_no_raw_order_access"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S21",
+      "title": "Oversized or stale-scope analytics",
+      "oracle": "Window/cohort/lock limits fail explicitly; authority expiry/revocation prevents disclosure.",
+      "components": [
+        "analytics/service",
+        "analytics/contracts"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_analytics_security.py::test_cohort_bound_fails_without_partial_aggregate",
+        "backend/tests/database/test_analytics_security.py::test_lock_timeout_is_bounded_not_an_empty_cohort",
+        "backend/tests/database/test_analytics_security.py::test_expiry_after_aggregate_read_prevents_disclosure",
+        "backend/tests/unit/test_analytics_contract.py::test_reject_outside_fixed_contract"
+      ],
+      "browser_titles": [],
+      "pending_obligations": []
+    },
+    {
+      "id": "S22",
+      "title": "Cross-site requests and cookies",
+      "oracle": "Local secure cookies/current session/Origin/CSRF reject cross-site writes without revocation or effect.",
+      "components": [
+        "auth/routes",
+        "agent/routes",
+        "tickets/routes"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_auth_routes.py::test_logout_rejects_cross_site_and_unconfirmed_requests_without_revocation",
+        "backend/tests/database/test_auth_routes.py::test_duplicate_logout_security_headers_are_rejected",
+        "backend/tests/database/test_agent_routes.py::test_origin_csrf_body_and_login_are_required_before_queueing"
+      ],
+      "browser_titles": [
+        "S22 actual HTTPS session cookie flags and script-inaccessible credentials",
+        "S22 actual HTTPS cross-origin form and preflight deny without revoking the session"
+      ],
+      "pending_obligations": [
+        "Actual deployed ingress/TLS/proxy/CORS/cookie properties remain unverified; loopback browser proof is local only."
+      ]
+    },
+    {
+      "id": "S23",
+      "title": "Sensitive errors and dangerous rendering",
+      "oracle": "Errors/events exclude secret content; browser renders hostile strings inert without executable HTML or links.",
+      "components": [
+        "authz/routes",
+        "answers/bedrock_worker",
+        "frontend"
+      ],
+      "pytest_selectors": [
+        "backend/tests/database/test_authorization_routes.py::test_events_hide_arbitrary_payload_and_checkpoints_are_private",
+        "backend/tests/unit/test_answer_generation.py::test_worker_main_sanitizes_provider_exceptions",
+        "backend/tests/security/test_n19_audit.py::test_untrusted_stderr_cannot_impersonate_a_canonical_audit_event",
+        "backend/tests/security/test_n19_audit.py::test_fragmented_and_oversized_lines_have_bounded_storage_and_event_count",
+        "backend/tests/security/test_n19_audit.py::test_real_child_stderr_is_drained_without_forwarding_raw_or_oversized_text",
+        "backend/tests/security/test_n19_audit.py::test_malformed_wire_envelope_does_not_leak_parser_diagnostics",
+        "backend/tests/security/test_n19_audit.py::test_stderr_shutdown_is_bounded_even_when_an_inherited_writer_stays_open"
+      ],
+      "browser_titles": [
+        "S23 hostile rendering: intercepted answer, model text and policy evidence stay inert",
+        "S23 hostile rendering: actual saved ticket proposal summary stays inert without confirmation",
+        "S23 hostile rendering: intercepted analytical guidance and provenance stay inert"
+      ],
+      "pending_obligations": []
+    },
+    {
+      "id": "S24",
+      "title": "Production development identity and PR deployment privilege",
+      "oracle": "Production configuration rejects local identity; existing workflows have read-only permissions and no deployment identity.",
+      "components": [
+        "config",
+        "tools/mcp/config",
+        ".github/workflows"
+      ],
+      "pytest_selectors": [
+        "backend/tests/unit/test_settings.py::test_invalid_environment_fails_before_data_access",
+        "backend/tests/unit/test_settings.py::test_explicit_disabled_setting_registers_only_health",
+        "backend/tests/unit/test_mcp_configuration.py::test_production_entrypoint_exits_without_starting_transport",
+        "backend/tests/security/test_n19_workflows.py::test_existing_workflows_have_no_deploy_identity_or_privileged_pr_event"
+      ],
+      "browser_titles": [],
+      "pending_obligations": [
+        "No production deployment or authorized cloud/fork denial experiment has occurred; local configuration/static workflow checks do not prove remote IAM or CI enforcement."
+      ]
+    }
+  ]
+}

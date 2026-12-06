@@ -1,0 +1,12 @@
+${yamlencode({
+  apiVersion = "networking.k8s.io/v1"
+  kind = "IngressClass"
+  metadata = {
+    name = deployment_id
+    annotations = { "ingressclass.kubernetes.io/is-default-class" = "false" }
+  }
+  spec = {
+    controller = "eks.amazonaws.com/alb"
+    parameters = { apiGroup = "eks.amazonaws.com", kind = "IngressClassParams", name = deployment_id }
+  }
+})}

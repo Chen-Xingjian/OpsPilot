@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "id": "sprint1-business-regressions-v1",
+  "scope": "N12 freezes twelve risk-based scenario groups for the existing N07-N11 authorized order and policy-evidence workflow. It reuses existing tests and does not add a generated-answer feature.",
+  "limitations": [
+    "Scenario groups, executed test instances, automatic checks, genuine human technical review, owner acceptance and independent learning are separate measures. Twelve groups do not imply complete coverage.",
+    "Database tests use actual local PostgreSQL/pgvector with synthetic rows. Retrieval security tests deliberately replace the embedding function with known vectors to test authorization independently of ranking quality.",
+    "Real browser journeys use actual local HTTPS, application sessions, authorization, PostgreSQL and source files, but the identity provider is a labelled synthetic local provider. They do not prove live Cognito configuration.",
+    "Browser fault scenarios explicitly intercept network responses or stall requests. They prove rendered state, deadlines and safe content handling, not the corresponding backend fault mechanism.",
+    "The product returns evidence with generation_status=not_run. These checks do not measure language-model answer quality, trained semantic retrieval, production performance or a sealed evaluation.",
+    "Existing test bodies supply independently stated expected values, deliberate forbidden fixtures, actual source-file bytes, status codes and deadlines. The matrix records those oracles before execution; it must not be edited to match a failed result.",
+    "No automatic result supplies human acceptance, a non-author human review, personal competence or a production readiness decision. Original failures and any retry history remain evidence."
+  ],
+  "mutation_probe": {
+    "case_id": "S1-03",
+    "source": "backend/app/authz/service.py",
+    "function": "AuthorizationService._order",
+    "remove_exact_line": "                    m.orders.c.owner_user_id == identity.user_id,\n",
+    "pytest_selector": "backend/tests/database/test_authorization.py::test_role_never_grants_other_users_objects[order-peer-a-service-a]",
+    "expected_failure": "The existing pytest.raises(AuthzError) assertion must fail because a same-organization foreign-owned order is incorrectly returned. A collection, import, fixture or infrastructure error is not successful defect detection.",
+    "isolation": "Run in a temporary source copy with an owned local test database. The working implementation and the existing test body must remain byte-identical. Record baseline pass, intentional assertion failure, restored-source pass and source hashes separately."
+  },
+  "cases": [
+    {
+      "id": "S1-01",
+      "title": "Owned order returns traceable source evidence and a keyboard-usable result",
+      "category": "normal",
+      "risk": "An apparently successful page shows a wrong order, invented citation, leaked private fields or a result that cannot be reached by keyboard or at a narrow viewport.",
+      "setup": "Use the existing synthetic service actor. The browser signs in through the local provider and requests syn-order-000101 with the fixed delivery question. The database fixture independently specifies order-service-a, amount 123.45 and permitted document IDs.",
+      "oracle": "The HTTP response is 200, reads identity/order/passages in one transaction, includes only the owned order and allowed passages, sets no-store and generation_status=not_run, and omits private session/ownership fields. The first live-browser citation is syn-policy-a-01 version 2 paragraph P01 at independently specified source lines 9-11; its source hash and exact line content equal the original frozen file bytes. Keyboard navigation reaches the citation and focuses its original passage. At 320 pixels the document does not overflow horizontally.",
+      "oracle_basis": "Fixed synthetic order and policy identifiers and money value; an independently read original source file and SHA-256 digest; observed transaction count, focus and viewport geometry. The frozen fixture must have P01 at line 9 and P02 at line 13. Content is compared with fixed source lines 9-11, never with a slice chosen by response-supplied line numbers.",
+      "pytest_selectors": [
+        "backend/tests/database/test_order_evidence.py::test_order_and_passages_share_one_authorization_transaction"
+      ],
+      "browser_titles": [
+        "signs in and follows a keyboard-operated citation to matching original source",
+        "selected desktop and 320-pixel reflow checks with sanitized visual evidence"
+      ],
+      "evidence_tags": ["real_database", "real_local_browser", "original_source_oracle", "keyboard", "selected_reflow"],
+      "coverage_limitation": "Synthetic identity, orders and documents; selected keyboard/reflow checks are not a complete accessibility audit. Returning cited evidence is not generating an answer."
+    },
+    {
+      "id": "S1-02",
+      "title": "The authorized order determines region and the effective policy version",
+      "category": "normal",
+      "risk": "A stale order region or an expired/future policy version supplies an apparently valid but inapplicable source passage.",
+      "setup": "The browser requests the owned Malaysia order syn-order-000035. Database fixtures change the currently authorized order to MY and independently place policy versions on either side of a fixed effective-time boundary.",
+      "oracle": "All Malaysia order passages have region MY. The current database row determines that region. Exactly one matching document version is returned before and after the boundary: version 1 before, version 2 at its valid_from instant, with the corresponding source hash and no cross-version join. valid_to is exclusive; open-ended validity remains effective.",
+      "oracle_basis": "Literal MY expectation, fixed version numbers and known timestamps/hashes set by the fixture independently of the retrieval SQL.",
+      "pytest_selectors": [
+        "backend/tests/database/test_order_evidence.py::test_order_region_is_read_from_current_authorized_database_row",
+        "backend/tests/database/test_retrieval_security.py::test_region_and_half_open_policy_interval_precede_vector_ranking",
+        "backend/tests/database/test_retrieval_security.py::test_document_version_switches_at_boundary_without_cross_version_join"
+      ],
+      "browser_titles": [
+        "derives the policy region from the authorized Malaysia order"
+      ],
+      "evidence_tags": ["real_database", "real_local_browser", "version_boundary", "known_vector_fixture"],
+      "coverage_limitation": "Historical time injection is an internal test capability, not a user-controlled workbench parameter. Known vectors isolate applicability from semantic retrieval quality."
+    },
+    {
+      "id": "S1-03",
+      "title": "Foreign-owned, cross-organization and unknown orders are unavailable",
+      "category": "authorization",
+      "risk": "An identifier allows another user's order to be read or distinguishes a hidden order from a nonexistent one.",
+      "setup": "Use one service actor against same-organization peer, other-organization and nonexistent orders. In workbench endpoint tests remove the retrieval index first to establish that order denial occurs before retrieval. The isolated deliberate-defect probe removes only the order owner predicate.",
+      "oracle": "All three targets return 404, with only code/message/request_id and no data or passage. The general order endpoint returns the same public error content after removing the unique request ID. The page announces Order unavailable and has no citation link. The unchanged same-organization service-actor test requires AuthzError; the deliberate owner-predicate defect must make that specific assertion fail.",
+      "oracle_basis": "Fixture ownership and organization assignments known before the call; literal 404; identical fixed public errors; pytest.raises(AuthzError) rather than an expectation calculated using the authorization predicate.",
+      "pytest_selectors": [
+        "backend/tests/database/test_authorization.py::test_role_never_grants_other_users_objects[order-peer-a-service-a]",
+        "backend/tests/database/test_authorization.py::test_role_never_grants_other_users_objects[order-peer-a-admin-a]",
+        "backend/tests/database/test_authorization.py::test_role_never_grants_other_users_objects[order-service-b-service-a]",
+        "backend/tests/database/test_authorization.py::test_role_never_grants_other_users_objects[order-missing-service-a]",
+        "backend/tests/database/test_authorization_routes.py::test_foreign_and_missing_objects_have_identical_safe_errors[orders/order-]",
+        "backend/tests/database/test_order_evidence.py::test_unauthorized_order_never_reaches_retrieval[service-a-order-peer-a-404]",
+        "backend/tests/database/test_order_evidence.py::test_unauthorized_order_never_reaches_retrieval[service-a-order-service-b-404]",
+        "backend/tests/database/test_order_evidence.py::test_unauthorized_order_never_reaches_retrieval[service-a-nonexistent-404]"
+      ],
+      "browser_titles": [
+        "returns the same safe unavailable state for another owner in the same organization",
+        "returns the same safe unavailable state for another organization",
+        "returns the same safe unavailable state for an unknown order"
+      ],
+      "evidence_tags": ["real_database", "real_local_browser", "denial_before_retrieval", "mutation_oracle"],
+      "coverage_limitation": "Selected raw-order and evidence boundaries only; this is not a complete authorization audit of every future workflow or a claim of timing indistinguishability."
+    },
+    {
+      "id": "S1-04",
+      "title": "Current role cannot be elevated by request headers or query parameters",
+      "category": "authorization",
+      "risk": "The analyst role or forged client identity is treated as permission to read raw order data.",
+      "setup": "Sign in as the synthetic analyst and request its own order. Send forged X-Role, X-User-Id and X-Org-Id headers and role/scope query parameters using the existing HTTP fixture.",
+      "oracle": "Even an owned analyst order returns 403, the browser announces Access not permitted and no citation appears. Forged headers do not change server-side role; unsupported query authority is rejected with 422 and no order body. Retrieval with the analyst session returns exactly analyst-current and shared-current despite forged admin headers.",
+      "oracle_basis": "The fixture's persisted analyst membership, literal 403/422 and an independently enumerated exact allowed-document set.",
+      "pytest_selectors": [
+        "backend/tests/database/test_order_evidence.py::test_unauthorized_order_never_reaches_retrieval[analyst-a-order-analyst-a-403]",
+        "backend/tests/database/test_authorization_routes.py::test_role_cannot_be_elevated_by_headers_or_query",
+        "backend/tests/database/test_retrieval_security.py::test_http_header_claims_do_not_change_current_role"
+      ],
+      "browser_titles": [
+        "the real backend rejects an analyst even for an owned order"
+      ],
+      "evidence_tags": ["real_database", "real_local_browser", "role_boundary", "known_vector_fixture"],
+      "coverage_limitation": "Real local role checks use synthetic memberships and do not verify a cloud directory's provisioning or administrative process."
+    },
+    {
+      "id": "S1-05",
+      "title": "Missing, revoked or expired identity removes access and stale rendered evidence",
+      "category": "authorization",
+      "risk": "A cached session, previously rendered result, forged cookie or missing authentication configuration grants continuing access.",
+      "setup": "Remove browser cookies after a successful real request. Database tests revoke/expire the existing session or change the persisted role. Separate intercepted browser cases hold authentication status, inject an unavailable status, or report that sign-in is unconfigured.",
+      "oracle": "Missing/revoked/expired sessions cause 401 without evidence; a changed analyst role takes effect as 403 without a new login. Duplicate cookies and untrusted transport fail closed. The real browser clears prior citations and returns to sign-in. Intercepted cases display Checking your session, safe Session unavailable with deliberate recovery, or Sign-in is not configured without inventing a session or enabling an order form.",
+      "oracle_basis": "Direct fixture changes to persisted authority, actual endpoint status after cookie removal, and exact visible state labels. Failure body text containing private-host must not appear.",
+      "pytest_selectors": [
+        "backend/tests/database/test_authorization_routes.py::test_revocation_and_current_role_apply_without_ui",
+        "backend/tests/database/test_authorization_routes.py::test_expiry_denies_every_public_object_read",
+        "backend/tests/database/test_order_evidence.py::test_missing_session_transport_and_duplicate_cookie_fail_closed",
+        "backend/tests/database/test_retrieval_security.py::test_index_does_not_outlive_current_session_authority[revoke]",
+        "backend/tests/database/test_retrieval_security.py::test_index_does_not_outlive_current_session_authority[expire]"
+      ],
+      "browser_titles": [
+        "missing cookies cause actual endpoint 401 and clear previously rendered evidence",
+        "shows unconfigured access without a business query or invented session",
+        "announces session loading and recovers from a safe session error"
+      ],
+      "evidence_tags": ["real_database", "real_local_browser", "intercepted_ui_fault", "session_revocation"],
+      "coverage_limitation": "The missing-cookie browser case is a real endpoint check; configuration/loading/error browser cases intercept status responses. They do not prove live provider failure recovery."
+    },
+    {
+      "id": "S1-06",
+      "title": "Policy scope is enforced before nearest-neighbor ranking or client input",
+      "category": "authorization",
+      "risk": "Forbidden near-neighbor passages consume the result limit, leak across role/organization boundaries, or gain authority from SQL-like query text and caller-supplied scope.",
+      "setup": "Use known vectors with 75 deliberately nearer forbidden passages, four independently specified role/organization memberships and a hostile SQL-like question. Send all existing unsupported workbench authority, duplicate question and invalid limit variants.",
+      "oracle": "Authorized service results remain exactly service-current, shared-current and starts-now even with the 75 nearer denied candidates; top one is authorized. Each other role/organization gets its explicitly enumerated set and no forbidden marker. SQL-like text remains data. Request-supplied region, organization, user, role, time, index, duplicate question and out-of-range limits all return 422 without partial order or passages.",
+      "oracle_basis": "Manually enumerated allowed document sets, a unique forbidden passage marker and fixed nearer vector coordinates; status and absence assertions are independent of the production scope builder.",
+      "pytest_selectors": [
+        "backend/tests/database/test_retrieval_security.py::test_vector_results_follow_exact_current_role_and_organization[service-a-expected0]",
+        "backend/tests/database/test_retrieval_security.py::test_vector_results_follow_exact_current_role_and_organization[analyst-a-expected1]",
+        "backend/tests/database/test_retrieval_security.py::test_vector_results_follow_exact_current_role_and_organization[admin-a-expected2]",
+        "backend/tests/database/test_retrieval_security.py::test_vector_results_follow_exact_current_role_and_organization[service-b-expected3]",
+        "backend/tests/database/test_retrieval_security.py::test_denied_nearest_vectors_cannot_exhaust_authorized_top_k",
+        "backend/tests/database/test_retrieval_security.py::test_query_text_cannot_supply_sql_or_authority",
+        "backend/tests/database/test_order_evidence.py::test_evidence_route_rejects_request_supplied_authority_and_duplicate_inputs[&region=MY]",
+        "backend/tests/database/test_order_evidence.py::test_evidence_route_rejects_request_supplied_authority_and_duplicate_inputs[&org_id=org-b]",
+        "backend/tests/database/test_order_evidence.py::test_evidence_route_rejects_request_supplied_authority_and_duplicate_inputs[&user_id=service-b]",
+        "backend/tests/database/test_order_evidence.py::test_evidence_route_rejects_request_supplied_authority_and_duplicate_inputs[&role=admin]",
+        "backend/tests/database/test_order_evidence.py::test_evidence_route_rejects_request_supplied_authority_and_duplicate_inputs[&as_of=2027-01-01]",
+        "backend/tests/database/test_order_evidence.py::test_evidence_route_rejects_request_supplied_authority_and_duplicate_inputs[&index_id=other]",
+        "backend/tests/database/test_order_evidence.py::test_evidence_route_rejects_request_supplied_authority_and_duplicate_inputs[&q=duplicate]",
+        "backend/tests/database/test_order_evidence.py::test_evidence_route_rejects_request_supplied_authority_and_duplicate_inputs[&limit=0]",
+        "backend/tests/database/test_order_evidence.py::test_evidence_route_rejects_request_supplied_authority_and_duplicate_inputs[&limit=11]"
+      ],
+      "browser_titles": [],
+      "evidence_tags": ["real_database", "known_vector_fixture", "prefilter_scope", "parameter_bounds"],
+      "coverage_limitation": "Known vectors test scope enforcement rather than embedding quality or large-index performance. This group does not assert that every injection or permission case is covered."
+    },
+    {
+      "id": "S1-07",
+      "title": "No policy evidence is represented as unknown rather than an invented answer",
+      "category": "unknown",
+      "risk": "An empty evidence collection is displayed as a confident policy answer or as a nonexistent order.",
+      "setup": "Begin with an actual successful order response, then explicitly intercept that response and replace only passages with an empty list.",
+      "oracle": "The valid order remains visible under Order evidence ready; No policy passages found is announced and no Read passage 1 link exists.",
+      "oracle_basis": "The independent empty-list input and exact expected visible order/evidence state and zero citation links.",
+      "pytest_selectors": [],
+      "browser_titles": [
+        "keeps a valid order but states that empty policy evidence is unknown"
+      ],
+      "evidence_tags": ["intercepted_ui_fault", "unknown_state"],
+      "coverage_limitation": "This deliberately intercepted response proves the empty-evidence UI contract only. It is not an end-to-end proof that a real retrieval query returned zero candidates, or a model abstention-quality measurement."
+    },
+    {
+      "id": "S1-08",
+      "title": "An absent or incompatible index fails safely and permits an explicit recovery",
+      "category": "unknown",
+      "risk": "A broken index is mistaken for an empty successful result, partial order data escapes, or database details appear in the browser.",
+      "setup": "In real database tests delete the owned temporary index or replace its configuration hash. Separately intercept the browser evidence response with a 503 containing SQL and private-host text, then remove the interception and deliberately retry.",
+      "oracle": "The real endpoint returns 503 with SERVICE_UNAVAILABLE, no partial order/passages and no index/table detail. The browser shows an alert without SQL/private-host disclosure, and an explicit retry after recovery returns Order evidence ready.",
+      "oracle_basis": "Known missing/incompatible index states, literal 503 and fixed sensitive sentinel strings; no response-shape inference substitutes for the expected error contract.",
+      "pytest_selectors": [
+        "backend/tests/database/test_order_evidence.py::test_missing_index_returns_unavailable_without_partial_order",
+        "backend/tests/database/test_retrieval_security.py::test_unavailable_index_has_safe_failure_not_false_empty_success[missing]",
+        "backend/tests/database/test_retrieval_security.py::test_unavailable_index_has_safe_failure_not_false_empty_success[incompatible]"
+      ],
+      "browser_titles": [
+        "hides backend-sensitive failure bodies and recovers on retry"
+      ],
+      "evidence_tags": ["real_database", "intercepted_ui_fault", "safe_unavailability", "explicit_retry"],
+      "coverage_limitation": "Real database failure and intercepted browser rendering are complementary checks, not one end-to-end induced index-outage browser test. An intentional user retry is application behavior, not a retry-to-green test policy."
+    },
+    {
+      "id": "S1-09",
+      "title": "A real database lock is bounded and the session endpoint recovers",
+      "category": "timeout",
+      "risk": "A blocked identity row hangs a protected request or discloses SQL/session details.",
+      "setup": "Create the actual application-owned database engine, authenticate the synthetic fixture and hold the session row lock on another connection. Keep an independent 10-second blocker safety bound, then release the transaction.",
+      "oracle": "The blocked request returns 503 authentication_unavailable in less than 8 seconds with no-store/no-referrer and no session token, SQL or lock-timeout details. The next request after rollback returns 200 for auth-user.",
+      "oracle_basis": "An independently held real row lock, wall-clock observation, fixed 8-second threshold and literal denial/recovery identities and status codes.",
+      "pytest_selectors": [
+        "backend/tests/database/test_auth_timeout.py::test_owned_engine_lock_timeout_returns_private_503_then_recovers"
+      ],
+      "browser_titles": [],
+      "evidence_tags": ["real_database", "actual_row_lock", "bounded_timeout", "recovery"],
+      "coverage_limitation": "This exercises the real authentication session endpoint and application engine lock timeout. It is not a load test, a production latency percentile or proof that a browser timeout cancels server-side database work."
+    },
+    {
+      "id": "S1-10",
+      "title": "A stalled browser request times out without displaying stale evidence",
+      "category": "timeout",
+      "risk": "The user is left in an indefinite loading state or sees old results after a request deadline.",
+      "setup": "After a valid synthetic sign-in, explicitly intercept the evidence request and leave it unresolved. Observe the existing client deadline, remove the interception and deliberately retry once.",
+      "oracle": "Request timed out becomes visible within the test's 15-second observation bound and there is no citation link. A deliberate retry after removing the stall reaches Order evidence ready.",
+      "oracle_basis": "A request held by the browser test independently of application code, the pre-existing deadline observation bound and exact visible states.",
+      "pytest_selectors": [],
+      "browser_titles": [
+        "times out a stalled request and permits a deliberate retry"
+      ],
+      "evidence_tags": ["intercepted_ui_fault", "browser_deadline", "explicit_retry"],
+      "coverage_limitation": "The browser request is intentionally stalled; this does not prove a real backend lock timeout, server-side cancellation or a production response-time budget."
+    },
+    {
+      "id": "S1-11",
+      "title": "Duplicate submission is suppressed and cancellation restores usable focus",
+      "category": "usability",
+      "risk": "Repeated clicks launch duplicate work, cancellation leaves a stale result, or keyboard users lose focus.",
+      "setup": "Hold the intercepted evidence request, double-click Find evidence, press Enter in the form, then activate Cancel request using the keyboard. Remove interception and make a deliberate fresh submission.",
+      "oracle": "Only one request is observed, the loading button is disabled, Request cancelled is visible and focused, and no citation remains. The later explicit request succeeds.",
+      "oracle_basis": "An independently counted intercepted network request, exact disabled/focus assertions and citation absence.",
+      "pytest_selectors": [],
+      "browser_titles": [
+        "suppresses duplicate browser clicks, announces loading and returns focus on cancel"
+      ],
+      "evidence_tags": ["intercepted_ui_fault", "duplicate_suppression", "keyboard", "cancellation"],
+      "coverage_limitation": "Client-side request suppression/cancellation only; the read-only workflow has no payment, refund or ticket side effect, and this does not establish write idempotency or durable job cancellation."
+    },
+    {
+      "id": "S1-12",
+      "title": "Hostile source markup and mismatched evidence never become a trusted result",
+      "category": "unsafe_content",
+      "risk": "Untrusted policy text executes markup or external navigation, or a response for another order is displayed as the requested evidence.",
+      "setup": "Intercept a real response and insert explicit HTML/script/Markdown/javascript/external-link strings as source title/content. In a separate existing browser test change only the returned order ID to a foreign order.",
+      "oracle": "Hostile source content remains visible as inert text with no executable elements, javascript/external anchors, unsafeExecuted flag or external request. The mismatched order response instead displays Response could not be verified with zero citation links.",
+      "oracle_basis": "Literal hostile input, direct DOM inspection, independently observed external requests/window state, and a deliberately wrong fixed order ID.",
+      "pytest_selectors": [],
+      "browser_titles": [
+        "renders HTML, Markdown and dangerous links only as inert source text",
+        "rejects mismatched order evidence instead of displaying a partial result"
+      ],
+      "evidence_tags": ["intercepted_ui_fault", "inert_source_text", "response_scope_guard"],
+      "coverage_limitation": "These are explicit browser response-tampering tests. They do not replace backend authorization, a complete cross-site-scripting audit, or future language-model prompt-injection tests."
+    }
+  ]
+}

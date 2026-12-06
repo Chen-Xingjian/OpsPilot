@@ -1,0 +1,58 @@
+{
+  "name": "Cloud Proof CI",
+  "on": {
+    "pull_request": {
+      "branches": [
+        "main"
+      ]
+    },
+    "push": {
+      "branches": [
+        "main"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "proof-${{ github.workflow }}-${{ github.ref }}",
+    "cancel-in-progress": true
+  },
+  "jobs": {
+    "proof-checks": {
+      "name": "proof-checks",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 15,
+      "steps": [
+        {
+          "name": "Checkout candidate",
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Install pinned Terraform",
+          "uses": "hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e",
+          "with": {
+            "terraform_version": "1.16.5",
+            "terraform_wrapper": false
+          }
+        },
+        {
+          "name": "Install pinned Helm",
+          "uses": "azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310",
+          "with": {
+            "version": "v4.3.0"
+          }
+        },
+        {
+          "name": "Check the same local proof configuration without cloud credentials",
+          "run": "PROOF_TERRAFORM_BIN=\"$(command -v terraform)\" PROOF_HELM_BIN=\"$(command -v helm)\" bash infra/proof/check.sh"
+        }
+      ]
+    }
+  }
+}

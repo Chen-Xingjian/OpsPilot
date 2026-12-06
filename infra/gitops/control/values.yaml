@@ -1,0 +1,11 @@
+# Incomplete by design; requires exact reviewed repository and cluster identities.
+{
+  "repositoryUrl": "",
+  "deploymentCommit": "",
+  "clusterArn": "",
+  "imageSourceCommit": "",
+  "project": "opspilot",
+  "application": "opspilot",
+  "argoNamespace": "argocd",
+  "workloadNamespace": "opspilot"
+}

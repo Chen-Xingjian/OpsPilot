@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "repositoryUrl": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\\.git$"
+    },
+    "deploymentCommit": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "clusterArn": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^arn:aws:eks:ap-southeast-1:[0-9]{12}:cluster/[a-z][a-z0-9-]+$"
+    },
+    "imageSourceCommit": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "project": {
+      "const": "opspilot"
+    },
+    "application": {
+      "const": "opspilot"
+    },
+    "argoNamespace": {
+      "const": "argocd"
+    },
+    "workloadNamespace": {
+      "const": "opspilot"
+    }
+  },
+  "required": [
+    "repositoryUrl",
+    "deploymentCommit",
+    "clusterArn",
+    "imageSourceCommit",
+    "project",
+    "application",
+    "argoNamespace",
+    "workloadNamespace"
+  ],
+  "$schema": "https://json-schema.org/draft-07/schema#"
+}

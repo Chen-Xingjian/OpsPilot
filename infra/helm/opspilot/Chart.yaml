@@ -1,0 +1,6 @@
+apiVersion: v2
+name: opspilot
+description: Owned local container rehearsal; cloud ingress is an unverified draft.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
